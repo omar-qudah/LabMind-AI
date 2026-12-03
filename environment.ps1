@@ -1,0 +1,15 @@
+$env:HF_HOME='D:\LabMind\Cache\huggingface'
+$env:HF_HUB_CACHE='D:\LabMind\Cache\huggingface\hub'
+$env:PIP_CACHE_DIR='D:\LabMind\Cache\pip'
+$env:NUGET_PACKAGES='D:\LabMind\Cache\nuget'
+$env:TEMP='D:\LabMind\Temp'
+$env:TMP='D:\LabMind\Temp'
+$env:DOTNET_CLI_HOME='D:\LabMind\Tools\dotnet-home'
+$env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE='1'
+$env:DOTNET_CLI_TELEMETRY_OPTOUT='1'
+$env:PYTHONPYCACHEPREFIX='D:\LabMind\Cache\pycache'
+$env:DOTNET_GENERATE_ASPNET_CERTIFICATE='false'
+$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='false'
+$env:PYTHONUTF8='1'
+
+if(Test-Path 'D:\LabMind\Tools\dotnet\dotnet.exe'){$env:DOTNET_ROOT='D:\LabMind\Tools\dotnet';$env:PATH="$env:DOTNET_ROOT;$env:PATH"}

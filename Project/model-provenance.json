@@ -1,0 +1,79 @@
+[
+  {
+    "repository": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "license": "apache-2.0",
+    "files": [],
+    "status": "retired-baseline"
+  },
+  {
+    "repository": "bartowski/Qwen_Qwen3-0.6B-GGUF",
+    "revision": "60b85c0e3d8fe0f6474f406922a26d12aca4550d",
+    "license": null,
+    "files": [
+      {
+        "file": "Qwen_Qwen3-0.6B-Q4_K_M.gguf",
+        "expectedSha256": "9acfc1e001311f34b4252001b626f2e466d592a42065f66571bff3790d4e1b14",
+        "actualSha256": "9acfc1e001311f34b4252001b626f2e466d592a42065f66571bff3790d4e1b14",
+        "verified": true,
+        "bytes": 484220320
+      }
+    ],
+    "status": "retired-baseline"
+  },
+  {
+    "repository": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "license": "mit",
+    "files": [],
+    "status": "active"
+  },
+  {
+    "repository": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "license": null,
+    "files": [
+      {
+        "file": "onnx/model_quantized.onnx",
+        "expectedSha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+        "actualSha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+        "verified": true,
+        "bytes": 118308185
+      }
+    ],
+    "status": "active"
+  },
+  {
+    "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "expectedSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        "actualSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        "verified": true,
+        "bytes": 1117320736
+      }
+    ],
+    "reason": "Prior 0.6B model failed factual Arabic checks; 1.5B instruct model has 2 KV heads for lower cache memory.",
+    "status": "retired-trial"
+  },
+  {
+    "repository": "bartowski/Qwen_Qwen3-1.7B-GGUF",
+    "revision": "dcb19155b962dbb6389f4691a982043a8e651022",
+    "license": "apache-2.0",
+    "baseModel": "Qwen/Qwen3-1.7B",
+    "status": "active",
+    "files": [
+      {
+        "file": "Qwen_Qwen3-1.7B-Q4_K_M.gguf",
+        "expectedSha256": "72c5c3cb38fa32d5256e2fe30d03e7a64c6c79e668ad84057e3bd66e250b24fb",
+        "actualSha256": "72c5c3cb38fa32d5256e2fe30d03e7a64c6c79e668ad84057e3bd66e250b24fb",
+        "verified": true,
+        "bytes": 1282439584
+      }
+    ],
+    "reason": "Measured on-demand staging frees 2.6GB at idle; testing the requested 1.7B model after smaller models showed poor Arabic."
+  }
+]

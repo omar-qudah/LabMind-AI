@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+.packages/
+.local/
+.env
+*.user
+*.suo
+__pycache__/
+*.pyc

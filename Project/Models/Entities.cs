@@ -1,0 +1,32 @@
+using Microsoft.EntityFrameworkCore;
+namespace LabMind;
+public class Role {public int Id{get;set;} public string Name{get;set;}="";}
+public class User {public int Id{get;set;} public string Name{get;set;}=""; public string PasswordHash{get;set;}=""; public int RoleId{get;set;} public Role Role{get;set;}=null!; public int FailedAttempts{get;set;} public DateTime? LockedUntil{get;set;} public bool Enabled{get;set;}=true;}
+public class DocumentCategory {public int Id{get;set;} public string Name{get;set;}="";}
+public class DocumentSource {public int Id{get;set;} public string Organization{get;set;}="";public string Url{get;set;}="";public string License{get;set;}=""; public string LicenseUrl{get;set;}="";}
+public class Document {public int Id{get;set;} public string Title{get;set;}="";public string Path{get;set;}="";public string Hash{get;set;}="";public string Language{get;set;}="";public string Version{get;set;}="";public string PublicationDate{get;set;}="";public string Manufacturer{get;set;}="";public string EquipmentModel{get;set;}="";public DateTime Acquired{get;set;}=DateTime.UtcNow; public bool IsKnowledgeBase{get;set;} public int? OwnerId{get;set;} public User? Owner{get;set;}public int CategoryId{get;set;}public DocumentCategory Category{get;set;}=null!;public int? SourceId{get;set;}public DocumentSource? Source{get;set;}public string Status{get;set;}="Pending";public string Error{get;set;}="";public int PageCount{get;set;} public long Bytes{get;set;} public bool Deleted{get;set;} public List<DocumentChunk> Chunks{get;set;}=[];}
+public class DocumentChunk {public int Id{get;set;}public int DocumentId{get;set;}public Document Document{get;set;}=null!;public int Ordinal{get;set;}public string Text{get;set;}="";public int? Page{get;set;}public string Section{get;set;}="";public string VectorId{get;set;}="";}
+public class IndexingJob {public int Id{get;set;}public int DocumentId{get;set;}public Document Document{get;set;}=null!;public string Status{get;set;}="Pending";public string Error{get;set;}="";public DateTime Created{get;set;}=DateTime.UtcNow;public DateTime? Finished{get;set;}}
+public class ChatSession {public int Id{get;set;}public int UserId{get;set;}public User User{get;set;}=null!;public string Title{get;set;}="New conversation";public DateTime Created{get;set;}=DateTime.UtcNow;public List<ChatMessage> Messages{get;set;}=[];}
+public class ChatMessage {public int Id{get;set;}public int ChatSessionId{get;set;}public ChatSession ChatSession{get;set;}=null!;public string Role{get;set;}="";public string Content{get;set;}="";public string Question{get;set;}="";public string Mode{get;set;}="kb";public string Scope{get;set;}="";public bool Insufficient{get;set;}public double ElapsedMs{get;set;}public DateTime Created{get;set;}=DateTime.UtcNow;public List<MessageSource> Sources{get;set;}=[];}
+public class MessageSource {public int Id{get;set;}public int ChatMessageId{get;set;}public ChatMessage ChatMessage{get;set;}=null!;public int DocumentChunkId{get;set;}public DocumentChunk DocumentChunk{get;set;}=null!;public double Score{get;set;}public int CitationNumber{get;set;}}
+public class UploadedFile {public int Id{get;set;}public int DocumentId{get;set;}public Document Document{get;set;}=null!;public int UserId{get;set;}public string OriginalName{get;set;}="";public DateTime Created{get;set;}=DateTime.UtcNow;}
+public class UserFeedback {public int Id{get;set;}public int UserId{get;set;}public int ChatMessageId{get;set;}public ChatMessage ChatMessage{get;set;}=null!;public int Rating{get;set;}public string Comment{get;set;}="";}
+public class UnansweredQuestion {public int Id{get;set;}public int UserId{get;set;}public string Question{get;set;}="";public string Mode{get;set;}="";public DateTime Created{get;set;}=DateTime.UtcNow;}
+public class ApplicationSetting {public int Id{get;set;}public string Key{get;set;}="";public string Value{get;set;}="";}
+public class AuditLog {public int Id{get;set;}public int? UserId{get;set;}public string Action{get;set;}="";public string Detail{get;set;}="";public DateTime Created{get;set;}=DateTime.UtcNow;}
+public class LabDb(DbContextOptions<LabDb> options):DbContext(options){
+ public DbSet<User> Users=>Set<User>();public DbSet<Role> Roles=>Set<Role>();public DbSet<Document> Documents=>Set<Document>();public DbSet<DocumentCategory> DocumentCategories=>Set<DocumentCategory>();public DbSet<DocumentSource> DocumentSources=>Set<DocumentSource>();public DbSet<DocumentChunk> DocumentChunks=>Set<DocumentChunk>();public DbSet<IndexingJob> IndexingJobs=>Set<IndexingJob>();public DbSet<ChatSession> ChatSessions=>Set<ChatSession>();public DbSet<ChatMessage> ChatMessages=>Set<ChatMessage>();public DbSet<MessageSource> MessageSources=>Set<MessageSource>();public DbSet<UploadedFile> UploadedFiles=>Set<UploadedFile>();public DbSet<UserFeedback> UserFeedback=>Set<UserFeedback>();public DbSet<UnansweredQuestion> UnansweredQuestions=>Set<UnansweredQuestion>();public DbSet<ApplicationSetting> ApplicationSettings=>Set<ApplicationSetting>();public DbSet<AuditLog> AuditLogs=>Set<AuditLog>();
+ protected override void OnModelCreating(ModelBuilder b){
+ b.Entity<User>().HasIndex(x=>x.Name).IsUnique();b.Entity<User>().Property(x=>x.Name).HasMaxLength(80);
+ b.Entity<Role>().HasIndex(x=>x.Name).IsUnique();b.Entity<Role>().Property(x=>x.Name).HasMaxLength(40);
+ b.Entity<Document>().Property(x=>x.Hash).HasMaxLength(64);b.Entity<Document>().HasIndex(x=>new{x.Hash,x.OwnerId,x.IsKnowledgeBase});
+ b.Entity<DocumentChunk>().HasIndex(x=>new{x.DocumentId,x.Ordinal}).IsUnique();b.Entity<DocumentChunk>().Property(x=>x.VectorId).HasMaxLength(36);b.Entity<DocumentChunk>().HasIndex(x=>x.VectorId).IsUnique();
+ b.Entity<ApplicationSetting>().Property(x=>x.Key).HasMaxLength(100);b.Entity<ApplicationSetting>().HasIndex(x=>x.Key).IsUnique();
+ b.Entity<DocumentSource>().Property(x=>x.Url).HasMaxLength(1000);b.Entity<DocumentSource>().HasIndex(x=>x.Url);
+ b.Entity<ChatSession>().HasIndex(x=>new{x.UserId,x.Created});b.Entity<ChatMessage>().HasIndex(x=>new{x.ChatSessionId,x.Created});
+ b.Entity<Document>().HasOne(x=>x.Owner).WithMany().HasForeignKey(x=>x.OwnerId).OnDelete(DeleteBehavior.Restrict);
+ b.Entity<MessageSource>().HasOne(x=>x.DocumentChunk).WithMany().HasForeignKey(x=>x.DocumentChunkId).OnDelete(DeleteBehavior.Restrict);
+ b.Entity<UserFeedback>().HasOne(x=>x.ChatMessage).WithMany().HasForeignKey(x=>x.ChatMessageId).OnDelete(DeleteBehavior.Cascade);
+ }
+}
