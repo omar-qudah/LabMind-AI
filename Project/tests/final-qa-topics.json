@@ -1,0 +1,542 @@
+[
+  [
+    4,
+    "hematology",
+    "Which cell populations does a blood differential distinguish?",
+    "أي أنواع خلايا يميزها فحص العد التفريقي للدم؟",
+    "white blood|leukocyt",
+    "البيضاء|بيض",
+    "Differential distinguishes types of white blood cells."
+  ],
+  [
+    5,
+    "hematology",
+    "What features are inspected on a peripheral blood smear?",
+    "ما الذي يتم فحصه في لطاخة الدم المحيطية؟",
+    "size|shape",
+    "حجم|شكل",
+    "Smear examines cell number, size and shape microscopically."
+  ],
+  [
+    6,
+    "hematology",
+    "What fraction is represented by hematocrit?",
+    "ما النسبة التي يعبر عنها الهيماتوكريت؟",
+    "red blood|red cell",
+    "الحمراء",
+    "Hematocrit is the proportion of blood composed of red blood cells."
+  ],
+  [
+    9,
+    "hematology",
+    "What kind of red cells are reticulocytes?",
+    "ما نوع كريات الدم الحمراء التي تسمى الخلايا الشبكية؟",
+    "immature|young|new",
+    "غير ناضج|حديث|جديد|شابة",
+    "Reticulocytes are immature red blood cells."
+  ],
+  [
+    201,
+    "hematology",
+    "Which property of red blood cells is summarized by MCV?",
+    "أي خاصية لكريات الدم الحمراء يلخصها MCV؟",
+    "size|volume",
+    "حجم",
+    "MCV is the average red-cell size/volume."
+  ],
+  [
+    209,
+    "hematology",
+    "What does MPV describe about platelets?",
+    "ماذا يصف MPV عن الصفائح الدموية؟",
+    "size|volume",
+    "حجم",
+    "MPV is average platelet volume."
+  ],
+  [
+    245,
+    "hematology",
+    "Which infection-fighting cells are counted in a WBC test?",
+    "ما الخلايا التي تقاوم العدوى ويعدها فحص WBC؟",
+    "white blood",
+    "البيضاء",
+    "WBC counts infection-fighting white blood cells."
+  ],
+  [
+    231,
+    "hematology",
+    "What characteristics are reported by red blood cell indices?",
+    "أي صفات تعرضها مؤشرات كريات الدم الحمراء؟",
+    "size|hemoglobin",
+    "حجم|هيموغلوبين",
+    "RBC indices describe RBC size and hemoglobin measures."
+  ],
+  [
+    38,
+    "chemistry",
+    "What substance is quantified in an albumin blood test?",
+    "أي مادة يتم قياسها بفحص الألبومين في الدم؟",
+    "protein|albumin",
+    "بروتين|الألبومين",
+    "Albumin test measures albumin, a liver-made protein."
+  ],
+  [
+    69,
+    "chemistry",
+    "What breakdown product is measured by a bilirubin blood test?",
+    "أي ناتج تكسير يقيسه فحص البيليروبين في الدم؟",
+    "red blood|red cell|bilirubin",
+    "الحمراء|البيليروبين",
+    "Bilirubin is produced during breakdown of red blood cells."
+  ],
+  [
+    87,
+    "chemistry",
+    "What mineral does a calcium blood test quantify?",
+    "أي معدن يقيسه فحص الكالسيوم بالدم؟",
+    "calcium",
+    "الكالسيوم",
+    "Calcium blood test measures calcium."
+  ],
+  [
+    199,
+    "chemistry",
+    "What is measured by a magnesium blood test?",
+    "ما الذي يقيسه تحليل المغنيسيوم في الدم؟",
+    "magnesium",
+    "مغنيسيوم|مغنسيوم",
+    "Magnesium blood test measures magnesium."
+  ],
+  [
+    100,
+    "chemistry",
+    "Which electrolyte is assessed by a chloride blood test?",
+    "أي كهرل يتم قياسه بفحص الكلوريد في الدم؟",
+    "chloride",
+    "كلوريد",
+    "Chloride blood test measures chloride."
+  ],
+  [
+    133,
+    "chemistry",
+    "What is the purpose of an electrolyte panel?",
+    "ما الغرض من فحص لوحة الكهارل؟",
+    "electrolyt|mineral",
+    "كهارل|معادن|كهرل",
+    "Electrolyte panel measures electrically charged minerals."
+  ],
+  [
+    52,
+    "chemistry",
+    "What calculation is called the anion gap?",
+    "ما المقصود بحساب الفجوة الأنيونية؟",
+    "difference|negative|positive",
+    "فرق|سالب|سلب|موجب|إيجاب",
+    "Anion gap compares positively and negatively charged electrolytes."
+  ],
+  [
+    193,
+    "chemistry",
+    "What digestive enzyme is assessed by lipase testing?",
+    "أي إنزيم هضمي يقيسه فحص الليباز؟",
+    "lipase|fat",
+    "ليباز|دهون",
+    "Lipase test measures a fat-digesting enzyme."
+  ],
+  [
+    50,
+    "chemistry",
+    "What is amylase responsible for breaking down?",
+    "ما الذي يساعد الأميلاز على تكسيره؟",
+    "carbohydrat|starch|sugar",
+    "كربوهيدرات|نشا|سكر",
+    "Amylase assists carbohydrate/starch digestion."
+  ],
+  [
+    143,
+    "chemistry",
+    "How does ferritin relate to stored iron?",
+    "كيف يرتبط الفيريتين بمخزون الحديد؟",
+    "stor|iron",
+    "حديد",
+    "Ferritin binds and stores iron."
+  ],
+  [
+    32,
+    "microbiology",
+    "Why is a bacterial culture grown from a specimen?",
+    "لماذا تتم زراعة البكتيريا من عينة؟",
+    "bacter|infection",
+    "بكتير|عدوى",
+    "Culture seeks bacteria causing infection."
+  ],
+  [
+    31,
+    "microbiology",
+    "What can antibiotic susceptibility testing help determine?",
+    "ما الذي يساعد اختبار حساسية المضادات الحيوية على تحديده؟",
+    "antibiotic|medicine",
+    "مضاد|دواء|أدوية",
+    "Susceptibility testing assesses effective antibiotics against an isolate."
+  ],
+  [
+    33,
+    "microbiology",
+    "How does Gram staining help classify bacteria?",
+    "كيف تساعد صبغة غرام على تصنيف البكتيريا؟",
+    "color|purple|pink|gram",
+    "لون|بنفسج|وردي|غرام|جرام",
+    "Gram stain differentiates bacterial groups by staining response."
+  ],
+  [
+    150,
+    "microbiology",
+    "What organism group is investigated by a fungal culture?",
+    "أي مجموعة من الكائنات تبحث عنها مزرعة الفطريات؟",
+    "fung",
+    "فطر|فطري",
+    "Fungal culture investigates fungi."
+  ],
+  [
+    35,
+    "microbiology",
+    "What does AFB stand for in AFB testing?",
+    "ما المقصود باختصار AFB في فحص العصيات؟",
+    "acid.fast|tuberc",
+    "مقاوم|سل|حمض",
+    "AFB means acid-fast bacilli; TB organisms are examples."
+  ],
+  [
+    224,
+    "microbiology",
+    "What does an ova and parasite stool test look for?",
+    "ما الذي يبحث عنه فحص بيوض وطفيليات البراز؟",
+    "parasit|egg",
+    "طفيلي|طفيليات|بيض",
+    "Ova and parasite test looks for parasites and eggs in stool."
+  ],
+  [
+    55,
+    "immunology",
+    "What are antibody serology tests designed to detect?",
+    "ما الذي تكشفه فحوصات مصليات الأجسام المضادة؟",
+    "antibod",
+    "مضاد",
+    "Serology detects specific antibodies."
+  ],
+  [
+    179,
+    "immunology",
+    "What kinds of proteins are measured by immunoglobulin blood tests?",
+    "أي نوع من البروتينات تقيس فحوص الغلوبولينات المناعية؟",
+    "antibod|immunoglobulin",
+    "مضاد|مناعي",
+    "Immunoglobulins are antibodies."
+  ],
+  [
+    108,
+    "immunology",
+    "What immune-system proteins are assessed by a complement blood test?",
+    "ما بروتينات المناعة التي يفحصها تحليل المتممة؟",
+    "complement|protein",
+    "متمم|بروتين",
+    "Complement tests assess complement proteins/activity."
+  ],
+  [
+    51,
+    "immunology",
+    "What does ANA mean in an ANA blood test?",
+    "ما معنى ANA في فحص الأجسام المضادة للنواة؟",
+    "antinuclear|nucle",
+    "نووي|نواة|نوا",
+    "ANA are antinuclear antibodies."
+  ],
+  [
+    235,
+    "immunology",
+    "What do thyroid antibody tests look for?",
+    "عن ماذا تبحث فحوص الأجسام المضادة للغدة الدرقية؟",
+    "antibod|thyroid",
+    "مضاد|درقي",
+    "Thyroid antibody tests identify antibodies against thyroid components."
+  ],
+  [
+    239,
+    "hormones",
+    "Which hormone is quantified by a TSH test?",
+    "أي هرمون يقيسه فحص TSH؟",
+    "thyroid.stimulat|TSH",
+    "محفز|منبه|TSH",
+    "TSH test measures thyroid-stimulating hormone."
+  ],
+  [
+    236,
+    "hormones",
+    "Which thyroid hormone is also known as T4?",
+    "ما هرمون الغدة الدرقية المعروف باسم T4؟",
+    "thyroxine",
+    "ثيروكسين",
+    "T4 is thyroxine."
+  ],
+  [
+    238,
+    "hormones",
+    "Which hormone is commonly abbreviated T3?",
+    "ما الهرمون الذي يختصر عادة T3؟",
+    "triiodothyronine",
+    "يودوثيرونين|ثيرونين",
+    "T3 is triiodothyronine."
+  ],
+  [
+    111,
+    "hormones",
+    "What hormone is assessed by cortisol testing?",
+    "ما الهرمون الذي يتم تقييمه بفحص الكورتيزول؟",
+    "cortisol|stress",
+    "كورتيزول|توتر|إجهاد",
+    "Cortisol tests measure cortisol, involved in stress responses."
+  ],
+  [
+    37,
+    "hormones",
+    "What hormone is measured by an ACTH test?",
+    "أي هرمون يقيسه فحص ACTH؟",
+    "adrenocorticotropic|ACTH",
+    "كظر|ACTH",
+    "ACTH test measures adrenocorticotropic hormone."
+  ],
+  [
+    180,
+    "hormones",
+    "Which hormone helps glucose enter cells and is measured in an insulin test?",
+    "أي هرمون يساعد الجلوكوز على دخول الخلايا ويقاس بفحص الإنسولين؟",
+    "insulin",
+    "أنسولين|إنسولين|انسولين",
+    "Insulin helps glucose enter cells."
+  ],
+  [
+    229,
+    "urinalysis",
+    "What does a protein in urine test measure?",
+    "ما الذي يقيسه فحص البروتين في البول؟",
+    "protein",
+    "بروتين",
+    "Urine protein testing measures protein."
+  ],
+  [
+    185,
+    "urinalysis",
+    "Why can ketones appear when the body uses fat for energy?",
+    "لماذا قد تظهر الكيتونات عندما يستخدم الجسم الدهون للطاقة؟",
+    "fat|energy",
+    "دهون|دهن|طاقة",
+    "Ketones are formed when fat is broken down for energy."
+  ],
+  [
+    218,
+    "urinalysis",
+    "What can nitrites in urine indicate about bacteria?",
+    "على ماذا قد يدل النيتريت في البول بخصوص البكتيريا؟",
+    "bacter|infection",
+    "بكتير|عدوى",
+    "Some bacteria convert nitrate to nitrite; nitrite can suggest UTI."
+  ],
+  [
+    240,
+    "urinalysis",
+    "What substance is measured in a urobilinogen urine test?",
+    "ما المادة التي يقيسها فحص اليوروبيلينوجين في البول؟",
+    "urobilinogen|bilirubin",
+    "يوروبيلينوجين|بيليروبين",
+    "Urobilinogen is a bilirubin breakdown product."
+  ],
+  [
+    113,
+    "urinalysis",
+    "What are urinary crystals made from?",
+    "مم تتكون البلورات في البول؟",
+    "mineral|salt|crystal",
+    "معدن|معادن|ملح|أملاح|بلور",
+    "Urine crystals can form from dissolved minerals/salts."
+  ],
+  [
+    17,
+    "coagulation",
+    "What process does a partial thromboplastin time test evaluate?",
+    "ما العملية التي يقيمها فحص زمن الثرومبوبلاستين الجزئي؟",
+    "clot",
+    "تجلط|تخثر",
+    "PTT measures how long clot formation takes."
+  ],
+  [
+    103,
+    "coagulation",
+    "What role do coagulation factors play?",
+    "ما دور عوامل التخثر؟",
+    "clot|bleed",
+    "تخثر|تجلط|نزيف",
+    "Coagulation factors help blood clot."
+  ],
+  [
+    116,
+    "coagulation",
+    "What fragment is measured by a D-dimer test?",
+    "ما ناتج التفتت الذي يقيسه فحص دي دايمر؟",
+    "clot|protein|fragment",
+    "خثرة|تخثر|تجلط|بروتين|شظ",
+    "D-dimer is generated during clot breakdown."
+  ],
+  [
+    227,
+    "coagulation",
+    "Why are protein C and protein S described as natural anticoagulants?",
+    "لماذا يوصف البروتين C والبروتين S بأنهما مضادان طبيعيان للتخثر؟",
+    "clot|anticoagul",
+    "تخثر|تجلط",
+    "Protein C/S help control excessive clotting."
+  ],
+  [
+    47,
+    "liverkidney",
+    "What enzyme does an ALT blood test measure?",
+    "أي إنزيم يقيسه تحليل ALT؟",
+    "alanine|ALT",
+    "ألانين|الانين|ALT",
+    "ALT is alanine transaminase/aminotransferase."
+  ],
+  [
+    59,
+    "liverkidney",
+    "What does the abbreviation AST refer to in an AST test?",
+    "إلى ماذا يشير اختصار AST في هذا الفحص؟",
+    "aspartate|AST",
+    "أسبارتات|اسبارتات|AST",
+    "AST is aspartate aminotransferase."
+  ],
+  [
+    79,
+    "liverkidney",
+    "What waste product is measured by a BUN test?",
+    "ما الفضلات التي يقيسها فحص BUN؟",
+    "urea|nitrogen",
+    "يوريا|نيتروجين|نتروجين",
+    "BUN measures urea nitrogen."
+  ],
+  [
+    207,
+    "liverkidney",
+    "What two substances are compared by a urine microalbumin creatinine ratio?",
+    "ما المادتان اللتان يقارنهما فحص نسبة الألبومين إلى الكرياتينين في البول؟",
+    "albumin.*creatinine|creatinine.*albumin",
+    "ألبومين|البومين",
+    "Urine albumin/creatinine ratio compares albumin with creatinine."
+  ],
+  [
+    141,
+    "preparation",
+    "What drinks are normally allowed during fasting for a blood test?",
+    "ما المشروب المسموح عادة أثناء الصيام لفحص الدم؟",
+    "water",
+    "ماء|الماء",
+    "Plain water is normally allowed; follow provider's test-specific instructions."
+  ],
+  [
+    30,
+    "preparation",
+    "Why should a patient follow the laboratory preparation instructions?",
+    "لماذا يجب اتباع تعليمات التحضير للفحوص المخبرية؟",
+    "accurat|reliab|result",
+    "دق|نتائج|نتيجة|موثوق",
+    "Preparation helps produce accurate/reliable results."
+  ],
+  [
+    215,
+    "preparation",
+    "Where is a specimen collected for a nasal swab?",
+    "من أين تؤخذ عينة المسحة الأنفية؟",
+    "nose|nasal|nostril",
+    "أنف|انف",
+    "Nasal swab collects a specimen from the nose."
+  ],
+  [
+    246,
+    "quality",
+    "What are the three main components of an IQCP?",
+    "ما المكونات الثلاثة الرئيسية لخطة IQCP؟",
+    "risk|quality",
+    "مخاطر|جودة|نوعية",
+    "IQCP includes risk assessment, quality control plan and quality assessment."
+  ],
+  [
+    28,
+    "calibration",
+    "How does calibration verification differ from performing calibration?",
+    "كيف يختلف التحقق من المعايرة عن إجراء المعايرة؟",
+    "verif|calibrat|range",
+    "تحقق|معاير|مدى",
+    "Calibration verification checks accuracy across reportable range, rather than establishing calibration."
+  ],
+  [
+    29,
+    "equipment",
+    "Why are equipment maintenance records important in a laboratory?",
+    "لماذا تعد سجلات صيانة الأجهزة مهمة في المختبر؟",
+    "maint|equipment|record",
+    "صيان|جهاز|أجهزة|سجل",
+    "Equipment records document maintenance and equipment control."
+  ],
+  [
+    260,
+    "safety",
+    "Why is risk assessment needed before laboratory work?",
+    "لماذا يلزم تقييم المخاطر قبل العمل في المختبر؟",
+    "risk|hazard",
+    "خطر|مخاطر",
+    "Biosafety controls should be chosen on the basis of risk assessment."
+  ],
+  [
+    262,
+    "hl7",
+    "What transport is shown for HL7 v2 messages in HAPI examples?",
+    "ما وسيلة النقل المعروضة لرسائل HL7 v2 في أمثلة HAPI؟",
+    "MLLP|transport|message",
+    "MLLP|نقل|رسائل",
+    "HAPI HL7 v2 examples use MLLP/transport and messages."
+  ],
+  [
+    23,
+    "lis",
+    "What kind of clinical information does a FHIR Observation represent?",
+    "ما نوع المعلومات السريرية التي يمثلها FHIR Observation؟",
+    "measurement|assertion|observation|result",
+    "قياس|ملاحظة|نتيجة|نتائج",
+    "Observation represents measurements and simple assertions."
+  ],
+  [
+    24,
+    "lis",
+    "How does a FHIR DiagnosticReport relate to individual observations?",
+    "كيف يرتبط FHIR DiagnosticReport بالملاحظات الفردية؟",
+    "report|observation|result",
+    "تقرير|ملاحظة|نتيجة|نتائج",
+    "DiagnosticReport groups diagnostic findings and links observations."
+  ],
+  [
+    25,
+    "lis",
+    "What information is represented by the FHIR Specimen resource?",
+    "أي معلومات يمثلها مورد FHIR Specimen؟",
+    "sample|specimen",
+    "عينة|عينات",
+    "Specimen represents samples used for analysis."
+  ],
+  [
+    18,
+    "units",
+    "Why can a laboratory reference range differ between laboratories?",
+    "لماذا قد يختلف المجال المرجعي للفحص بين المختبرات؟",
+    "different|method|range|lab",
+    "مختبر|طرق|طريقة|مدى|مجال|نطاق",
+    "Laboratories can use different methods/ranges; interpret with the reporting lab's range."
+  ]
+]

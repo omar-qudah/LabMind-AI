@@ -1,14 +1,16 @@
 {
-  "date": "2026-12-06",
-  "version": "LabMind 2.1",
-  "trackedAndPendingFilesScanned": 136,
-  "actualPrivateTokensAndPasswords": "No matches",
-  "privateKeyAndCommonTokenPatterns": "No matches",
+  "date": "2026-12-07",
+  "version": "Final QA audit",
+  "trackedAndPendingFilesScanned": 158,
+  "actualCredentialsAndPrivateKeyPatterns": "No matches",
   "privateDataModelCacheBackupPaths": "Excluded",
-  "activeReadyKnowledgeDocuments": 209,
-  "sqlVectorCounts": "2294/2294",
-  "languageEvidenceChecks": "13/13",
-  "conversationContextChecks": "3/3",
-  "browserChecks": "18/18; zero JavaScript exceptions",
-  "notes": "Focused credential/privacy review; not a full penetration test or clinical validation."
+  "uiBrowserChecks": "24/24",
+  "adminBrowserChecks": "18/18",
+  "primaryCaseDefinitions": 280,
+  "broadMedicalAcceptance": "NOT PASSED; see QA-Report.md",
+  "activeReadyKB": 209,
+  "sharedVectors": 2292,
+  "totalActiveSqlChunksAndVectors": 2294,
+  "documentationLinks": "Pass",
+  "notes": "Focused credential/privacy and tested-scope security review. Not a penetration test or clinical certification. .NET 8 lifecycle limitation documented."
 }

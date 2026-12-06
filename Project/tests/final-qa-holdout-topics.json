@@ -1,0 +1,242 @@
+[
+  [
+    82,
+    "What does CRP testing reveal about inflammation?",
+    "شو علاقة تحليل CRP بالالتهاب؟",
+    "inflamm",
+    "التهاب",
+    "CRP measures a protein that increases with inflammation."
+  ],
+  [
+    136,
+    "What does ESR measure about red cells in a tube?",
+    "كيف يقيس ESR ترسب كريات الدم الحمراء في الأنبوب؟",
+    "settle|fall|bottom",
+    "ترسب|قاع|أسفل|تستقر",
+    "ESR measures how quickly red blood cells settle."
+  ],
+  [
+    182,
+    "Which body function needs iron to produce hemoglobin?",
+    "ليش الجسم بحاجة للحديد لإنتاج الهيموغلوبين؟",
+    "hemoglobin|red blood|oxygen",
+    "هيموغلوبين|الحمراء|أكسجين",
+    "Iron is needed for hemoglobin and oxygen transport."
+  ],
+  [
+    242,
+    "Which nutrient level is assessed by a vitamin D test?",
+    "أي مادة غذائية يفحصها تحليل فيتامين د؟",
+    "vitamin d",
+    "فيتامين",
+    "Vitamin D test measures vitamin D levels."
+  ],
+  [
+    241,
+    "What group of vitamins is investigated by vitamin B testing?",
+    "ما مجموعة الفيتامينات التي يفحصها تحليل فيتامين ب؟",
+    "vitamin b|b vitamin",
+    "فيتامين",
+    "Vitamin B tests measure one or more B vitamins."
+  ],
+  [
+    237,
+    "What proteins contribute to the A/G ratio?",
+    "ما البروتينات التي تدخل في حساب نسبة A/G؟",
+    "albumin|globulin",
+    "ألبومين|البومين|غلوبولين",
+    "A/G compares albumin and globulin."
+  ],
+  [
+    153,
+    "What enzyme is abbreviated GGT?",
+    "ما اسم الإنزيم المختصر GGT؟",
+    "gamma|glutamyl",
+    "جاما|غاما|غلوتاميل|جلوتاميل",
+    "GGT is gamma-glutamyl transferase."
+  ],
+  [
+    112,
+    "What does creatine kinase testing measure?",
+    "ما الذي يقيسه فحص إنزيم كرياتين كيناز؟",
+    "creatine kinase|CK",
+    "كرياتين|كيناز",
+    "CK is an enzyme found in muscle and other tissues."
+  ],
+  [
+    188,
+    "Where is LDH found within the body?",
+    "أين يوجد إنزيم LDH داخل الجسم؟",
+    "tissue|cell",
+    "نسيج|أنسجة|خلايا",
+    "LDH is found in many tissues/cells."
+  ],
+  [
+    189,
+    "What substance is measured in a lactate test?",
+    "ما المادة التي يتم قياسها في تحليل اللاكتات؟",
+    "lactate|lactic acid",
+    "لاكتات|لاكتيك",
+    "Lactate tests measure lactate/lactic acid."
+  ],
+  [
+    58,
+    "Which gases are assessed by arterial blood gas testing?",
+    "ما الغازات التي يتم قياسها بفحص غازات الدم الشرياني؟",
+    "oxygen|carbon dioxide",
+    "أكسجين|ثاني أكسيد",
+    "ABG measures oxygen, carbon dioxide and acid-base status."
+  ],
+  [
+    200,
+    "Which organism causes the disease targeted by malaria tests?",
+    "أي كائن يسبب المرض المستهدف بفحص الملاريا؟",
+    "parasit",
+    "طفيلي|طفيليات",
+    "Malaria is caused by a parasite."
+  ],
+  [
+    233,
+    "What material is sampled for a sputum culture?",
+    "ما المادة التي تؤخذ منها عينة مزرعة البلغم؟",
+    "mucus|sputum|lung",
+    "مخاط|بلغم|رئة|رئتين",
+    "Sputum is thick mucus from lungs."
+  ],
+  [
+    83,
+    "What type of organism is C. difficile?",
+    "ما نوع الكائن الحي المسمى C. difficile؟",
+    "bacter",
+    "بكتير",
+    "C. difficile is a bacterium."
+  ],
+  [
+    166,
+    "What organ is commonly affected by H. pylori infection?",
+    "أي عضو تصيبه عدوى جرثومة H. pylori عادة؟",
+    "stomach",
+    "معدة|المعدة",
+    "H. pylori can infect the stomach."
+  ],
+  [
+    168,
+    "What does the word hepatitis refer to?",
+    "ما المقصود بكلمة التهاب الكبد Hepatitis؟",
+    "liver|inflamm",
+    "كبد|التهاب",
+    "Hepatitis is inflammation of the liver."
+  ],
+  [
+    171,
+    "What infection does an HIV screening test look for?",
+    "ما العدوى التي يبحث عنها فحص HIV؟",
+    "human immunodeficiency|HIV",
+    "مناعة|HIV",
+    "HIV screening detects HIV infection."
+  ],
+  [
+    210,
+    "What does MRSA stand for?",
+    "ما معنى اختصار MRSA؟",
+    "methicillin|staphylococcus",
+    "ميثيسيلين|عنقودي|ميثيسلن",
+    "MRSA is methicillin-resistant Staphylococcus aureus."
+  ],
+  [
+    121,
+    "What does a DHEA sulfate blood test measure?",
+    "أي هرمون يقيسه تحليل DHEA sulfate؟",
+    "DHEA|dehydroepiandrosterone",
+    "DHEA|ديهيدرو",
+    "DHEA sulfate tests measure DHEAS."
+  ],
+  [
+    225,
+    "Which mineral level is regulated by parathyroid hormone?",
+    "أي معدن ينظم هرمون الغدة جار الدرقية مستواه؟",
+    "calcium",
+    "كالسيوم",
+    "PTH regulates calcium."
+  ],
+  [
+    147,
+    "What does FSH stand for in a hormone test?",
+    "ما معنى FSH في فحص الهرمونات؟",
+    "follicle.stimulat",
+    "جريب|حويصل",
+    "FSH is follicle-stimulating hormone."
+  ],
+  [
+    197,
+    "What hormone does an LH levels test quantify?",
+    "ما الهرمون الذي يقيسه فحص LH؟",
+    "luteiniz",
+    "ملوتن|لوتين|لوتن",
+    "LH is luteinizing hormone."
+  ],
+  [
+    192,
+    "What infection is investigated by Legionella testing?",
+    "عن أي عدوى يبحث فحص الليجيونيلا؟",
+    "legion|bacter",
+    "ليجيون|فيلق|بكتير",
+    "Legionella tests look for Legionella bacteria/infection."
+  ],
+  [
+    158,
+    "Why is glucose normally scarce in urine?",
+    "لماذا يكون الجلوكوز قليلا عادة في البول؟",
+    "kidney|blood|urine",
+    "كلية|كلى|بول",
+    "Kidneys normally return glucose to blood."
+  ],
+  [
+    70,
+    "What pigment should a bilirubin urine test detect if present?",
+    "ما الصبغة التي يكشفها فحص البيليروبين في البول إن وجدت؟",
+    "bilirubin",
+    "بيليروبين",
+    "Test detects bilirubin in urine."
+  ],
+  [
+    135,
+    "What are epithelial cells that may be found in urine?",
+    "ما الخلايا الطلائية التي يمكن وجودها في البول؟",
+    "surface|lining|skin|epithelial",
+    "سطح|بطان|جلد|طلائي|ظهاري",
+    "Epithelial cells cover/line body surfaces."
+  ],
+  [
+    186,
+    "What can the analysis of a kidney stone identify?",
+    "ما الذي يمكن أن يحدده تحليل حصوة الكلى؟",
+    "made|chemical|composition|mineral",
+    "تكوين|تتكون|معدن|كيميائي|تركيب",
+    "Stone analysis identifies its composition."
+  ],
+  [
+    174,
+    "What is one way to cope with anxiety before a medical test?",
+    "ما طريقة للتعامل مع القلق قبل الفحص الطبي؟",
+    "relax|breath|talk|distract",
+    "استرخ|تنفس|تحدث|تكل|تشتيت",
+    "Relaxation, breathing or discussing concerns may help."
+  ],
+  [
+    263,
+    "What is the role of HTTP in HAPI HL7 over HTTP?",
+    "ما دور HTTP في HAPI HL7 over HTTP؟",
+    "HTTP|transport|message",
+    "HTTP|نقل|رسالة|رسائل",
+    "HTTP is used as transport for HL7 messages."
+  ],
+  [
+    264,
+    "Which laboratory communication protocol is described by python-astm?",
+    "ما بروتوكول اتصال المختبرات الموصوف بمكتبة python-astm؟",
+    "ASTM|protocol",
+    "ASTM|بروتوكول",
+    "python-astm implements ASTM communication records/codec."
+  ]
+]

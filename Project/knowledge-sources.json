@@ -4113,8 +4113,8 @@
   },
   {
     "title": "WHO Laboratory biosafety manual fourth edition",
-    "url": "https://iris.who.int/server/api/core/bitstreams/41034b03-94b4-4fd6-9c6b-7662117127ac/content",
-    "acquisitionUrl": null,
+    "url": "https://www.who.int/publications/i/item/9789240011311",
+    "acquisitionUrl": "https://iris.who.int/server/api/core/bitstreams/41034b03-94b4-4fd6-9c6b-7662117127ac/content",
     "organization": "WHO",
     "license": "CC BY-NC-SA 3.0 IGO; third-party exclusions; local noncommercial education; no endorsement",
     "licenseUrl": "https://www.who.int/publications/b/55063",

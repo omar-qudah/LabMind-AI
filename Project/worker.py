@@ -119,6 +119,17 @@ def extract(path):
   ids=enc.ids
   for start in range(0,len(ids),320):
    end=min(start+400,len(ids));a=enc.offsets[start][0];b=enc.offsets[end-1][1]
+   # Move token-window edges to complete sentence/line boundaries where possible.
+   if start>0:
+    boundary=re.search(r'(?:[.!?؟]\s+|\n)',text[a:min(b,a+360)])
+    if boundary:a+=boundary.end()
+    else:
+     while a<b and a>0 and text[a-1].isalnum() and text[a].isalnum():a+=1
+   if end<len(ids):
+    boundaries=list(re.finditer(r'[.!?؟](?=\s)|\n',text[a:b]))
+    if boundaries and boundaries[-1].start()>max(80,(b-a)//2):b=a+boundaries[-1].end()
+    else:
+     while b>a and b<len(text) and text[b-1].isalnum() and text[b].isalnum():b-=1
    chunk=text[a:b].strip()
    if len(chunk)>35:chunks.append({'text':chunk,'page':s['page'],'section':s['section']})
    if end==len(ids):break

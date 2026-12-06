@@ -1,0 +1,592 @@
+[
+  {
+    "id": "fresh-en1",
+    "question": "Which medication level is checked in an acetaminophen blood test?",
+    "language": "en",
+    "expectedDocumentId": 34,
+    "requiredFacts": "Acetaminophen test measures the medicine acetaminophen/paracetamol.",
+    "supportingPassages": [
+      {
+        "text": "This test measures the amount of acetaminophen in your blood. Acetaminophen is a medicine used in many over-the-counter (OTC) and prescription medicines. It is used to relieve pain and reduce fever . It comes in liquid, chewable, capsule, or pill form. It is found in many brand name medicines, including Tylenol and Excedrin. Outside the U.S., it's called paracetamol. Acetaminophen can also be combined with other active ingredients in medicines that treat allergy, cough, colds, flu, and sleeplessness.\nAcetaminophen is safe when taken at the proper dose. However, taking too much of it can cause an acetaminophen overdose or toxicity. This may cause serious and sometimes deadly liver damage .\nUnfortunately, it's common for people to accidentally take too much and have an acetaminophen overdose. It can happen if you:\nTake more than one medicine that contains acetaminophen. For example, you may not realize that a cold, flu, allergy, or other medicine you are taking contains acetaminophen. If you take that medicine plus another medicine that contains acetaminophen, you may end up taking an unsafe dose.\nAren't following the dose recommendations in the instructions. For example, you might take more than the maximum dose or multiple doses more often than you are supposed to. The adult maximum dose is generally 4000 mgs in 24 hours. But that may be too much for some people. Check with your health care provider to see how much medicine is safe for you. Children's dosing recommendations depend on their weight, age, whether the medicine is in a liquid or solid form, if they are taking additional medicines that also have acetaminophen, and",
+        "page": null,
+        "section": "What is an acetaminophen level test?"
+      },
+      {
+        "text": ". The adult maximum dose is generally 4000 mgs in 24 hours. But that may be too much for some people. Check with your health care provider to see how much medicine is safe for you. Children's dosing recommendations depend on their weight, age, whether the medicine is in a liquid or solid form, if they are taking additional medicines that also have acetaminophen, and if they are taking any other medicines.\nGive a child an adult version of the medicine, rather than the children's version .\nCheck with your provider before taking medicines containing acetaminophen for more than ten days, or five days for your child. When you take most medicines, including acetaminophen, your liver breaks them down and filters out the toxins. It may be hard for your liver to keep up if you're taking medicines containing acetaminophen for an extended time.\nOther names: acetaminophen drug test, acetaminophen blood test, Paracetamol test, Tylenol drug test",
+        "page": null,
+        "section": "What is an acetaminophen level test?"
+      },
+      {
+        "text": "The test is used to find out if you or your child has taken too much acetaminophen. It may also be used to monitor how well the treatment of an overdose is working.",
+        "page": null,
+        "section": "What is it used for?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Acetaminophen Level",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/acetaminophen-level/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar1",
+    "question": "ما الدواء الذي يقيس مستواه فحص Acetaminophen Level؟",
+    "language": "ar",
+    "expectedDocumentId": 34,
+    "requiredFacts": "Acetaminophen test measures the medicine acetaminophen/paracetamol.",
+    "supportingPassages": [
+      {
+        "text": "This test measures the amount of acetaminophen in your blood. Acetaminophen is a medicine used in many over-the-counter (OTC) and prescription medicines. It is used to relieve pain and reduce fever . It comes in liquid, chewable, capsule, or pill form. It is found in many brand name medicines, including Tylenol and Excedrin. Outside the U.S., it's called paracetamol. Acetaminophen can also be combined with other active ingredients in medicines that treat allergy, cough, colds, flu, and sleeplessness.\nAcetaminophen is safe when taken at the proper dose. However, taking too much of it can cause an acetaminophen overdose or toxicity. This may cause serious and sometimes deadly liver damage .\nUnfortunately, it's common for people to accidentally take too much and have an acetaminophen overdose. It can happen if you:\nTake more than one medicine that contains acetaminophen. For example, you may not realize that a cold, flu, allergy, or other medicine you are taking contains acetaminophen. If you take that medicine plus another medicine that contains acetaminophen, you may end up taking an unsafe dose.\nAren't following the dose recommendations in the instructions. For example, you might take more than the maximum dose or multiple doses more often than you are supposed to. The adult maximum dose is generally 4000 mgs in 24 hours. But that may be too much for some people. Check with your health care provider to see how much medicine is safe for you. Children's dosing recommendations depend on their weight, age, whether the medicine is in a liquid or solid form, if they are taking additional medicines that also have acetaminophen, and",
+        "page": null,
+        "section": "What is an acetaminophen level test?"
+      },
+      {
+        "text": ". The adult maximum dose is generally 4000 mgs in 24 hours. But that may be too much for some people. Check with your health care provider to see how much medicine is safe for you. Children's dosing recommendations depend on their weight, age, whether the medicine is in a liquid or solid form, if they are taking additional medicines that also have acetaminophen, and if they are taking any other medicines.\nGive a child an adult version of the medicine, rather than the children's version .\nCheck with your provider before taking medicines containing acetaminophen for more than ten days, or five days for your child. When you take most medicines, including acetaminophen, your liver breaks them down and filters out the toxins. It may be hard for your liver to keep up if you're taking medicines containing acetaminophen for an extended time.\nOther names: acetaminophen drug test, acetaminophen blood test, Paracetamol test, Tylenol drug test",
+        "page": null,
+        "section": "What is an acetaminophen level test?"
+      },
+      {
+        "text": "The test is used to find out if you or your child has taken too much acetaminophen. It may also be used to monitor how well the treatment of an overdose is working.",
+        "page": null,
+        "section": "What is it used for?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Acetaminophen Level",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/acetaminophen-level/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en2",
+    "question": "What protective protein is measured in alpha-1 antitrypsin testing?",
+    "language": "en",
+    "expectedDocumentId": 45,
+    "requiredFacts": "Alpha-1 antitrypsin tests measure AAT, which helps protect lungs.",
+    "supportingPassages": [
+      {
+        "text": "Alpha-1 antitrypsin (AAT) testing uses a sample of blood or a cheek swab to diagnose a condition called alpha-1 antitrypsin deficiency (AAT deficiency). This condition is sometimes known as \"alpha-.\" or AATD. If you have AAT deficiency, your body doesn't make enough AAT.\nAAT is made by your liver. It helps protect your lungs from inflammation and irritating substances you might breathe in, such as smoke. If your liver doesn't make enough AAT, your lungs may be more easily damaged from smoking , pollution , or dust from the environment. This can lead to a serious lung condition called chronic obstructive pulmonary disease ( COPD ). AAT deficiency may also cause a liver disease called cirrhosis . This is more common in children who have AAT deficiency.\nAAT deficiency is a genetic disorder . That means it's caused by changes in your genes, which may also be called gene variants or mutations.\nGenes carry information that controls what you look like and how your body works. AAT deficiency is caused by changes in the SERPINA1 gene , which carries instructions for making the AAT protein. These gene changes are inherited from your parents, so AAT deficiency tends to run in families.\nIf you have two mutated copies of the gene , it means you have a condition called AAT deficiency. People with this disorder have a higher risk of getting lung disease or liver damage before the age of 45.\nIf you have one mutated copy of the gene , you are a carrier of AAT deficiency. In these cases, this means you are at slightly higher",
+        "page": null,
+        "section": "What is alpha-1 antitrypsin (AAT) testing?"
+      },
+      {
+        "text": "ed copies of the gene , it means you have a condition called AAT deficiency. People with this disorder have a higher risk of getting lung disease or liver damage before the age of 45.\nIf you have one mutated copy of the gene , you are a carrier of AAT deficiency. In these cases, this means you are at slightly higher risk of developing lung disease, especially if you other risk factors, such as being a smoker. You could pass the mutated gene on to your children.\nThere are a few gene changes that cause AAT deficiency. These gene changes can:\nDecrease the amount of AAT protein your liver makes.\nPrevent your liver from making any AAT.\nAffect the shape of the AAT protein so that it can't move out of your liver to protect your lungs. Over time, AAT builds up in your liver and causes damage.\nA genetic test can help you find out whether you have the gene change that increases your risk for lung and liver disease.\nThere are three types of testing to help diagnose AAT deficiency:\nThe AAT blood level test measures the amount of protein found in your blood to see if your AAT levels are abnormal. If your AAT levels are abnormally low, a genetic test (either a genotype test or a phenotype test) is needed to confirm a diagnosis of AAT deficiency.\nThe genotype test looks for the more common types of gene changes that can cause AAT deficiency.\nThe phenotype test checks for changes in the AAT protein that change how it would normally work.\nOther names: A1AT, AAT, alpha-1-antiprotease deficiency, α1-antitrypsin, serum AAT test, AAT phenotyping",
+        "page": null,
+        "section": "What is alpha-1 antitrypsin (AAT) testing?"
+      },
+      {
+        "text": "more common types of gene changes that can cause AAT deficiency.\nThe phenotype test checks for changes in the AAT protein that change how it would normally work.\nOther names: A1AT, AAT, alpha-1-antiprotease deficiency, α1-antitrypsin, serum AAT test, AAT phenotyping, AAT genotyping, AAT deficiency test, AAT DNA sequencing test, AAT isoelectric focusing test, A1AT test, AATD test, alpha-1 protease inhibitor deficiency test",
+        "page": null,
+        "section": "What is alpha-1 antitrypsin (AAT) testing?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Alpha-1 Antitrypsin Testing",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/alpha-1-antitrypsin-testing/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar2",
+    "question": "ما البروتين الذي يقيسه فحص Alpha-1 Antitrypsin؟",
+    "language": "ar",
+    "expectedDocumentId": 45,
+    "requiredFacts": "Alpha-1 antitrypsin tests measure AAT, which helps protect lungs.",
+    "supportingPassages": [
+      {
+        "text": "Alpha-1 antitrypsin (AAT) testing uses a sample of blood or a cheek swab to diagnose a condition called alpha-1 antitrypsin deficiency (AAT deficiency). This condition is sometimes known as \"alpha-.\" or AATD. If you have AAT deficiency, your body doesn't make enough AAT.\nAAT is made by your liver. It helps protect your lungs from inflammation and irritating substances you might breathe in, such as smoke. If your liver doesn't make enough AAT, your lungs may be more easily damaged from smoking , pollution , or dust from the environment. This can lead to a serious lung condition called chronic obstructive pulmonary disease ( COPD ). AAT deficiency may also cause a liver disease called cirrhosis . This is more common in children who have AAT deficiency.\nAAT deficiency is a genetic disorder . That means it's caused by changes in your genes, which may also be called gene variants or mutations.\nGenes carry information that controls what you look like and how your body works. AAT deficiency is caused by changes in the SERPINA1 gene , which carries instructions for making the AAT protein. These gene changes are inherited from your parents, so AAT deficiency tends to run in families.\nIf you have two mutated copies of the gene , it means you have a condition called AAT deficiency. People with this disorder have a higher risk of getting lung disease or liver damage before the age of 45.\nIf you have one mutated copy of the gene , you are a carrier of AAT deficiency. In these cases, this means you are at slightly higher",
+        "page": null,
+        "section": "What is alpha-1 antitrypsin (AAT) testing?"
+      },
+      {
+        "text": "ed copies of the gene , it means you have a condition called AAT deficiency. People with this disorder have a higher risk of getting lung disease or liver damage before the age of 45.\nIf you have one mutated copy of the gene , you are a carrier of AAT deficiency. In these cases, this means you are at slightly higher risk of developing lung disease, especially if you other risk factors, such as being a smoker. You could pass the mutated gene on to your children.\nThere are a few gene changes that cause AAT deficiency. These gene changes can:\nDecrease the amount of AAT protein your liver makes.\nPrevent your liver from making any AAT.\nAffect the shape of the AAT protein so that it can't move out of your liver to protect your lungs. Over time, AAT builds up in your liver and causes damage.\nA genetic test can help you find out whether you have the gene change that increases your risk for lung and liver disease.\nThere are three types of testing to help diagnose AAT deficiency:\nThe AAT blood level test measures the amount of protein found in your blood to see if your AAT levels are abnormal. If your AAT levels are abnormally low, a genetic test (either a genotype test or a phenotype test) is needed to confirm a diagnosis of AAT deficiency.\nThe genotype test looks for the more common types of gene changes that can cause AAT deficiency.\nThe phenotype test checks for changes in the AAT protein that change how it would normally work.\nOther names: A1AT, AAT, alpha-1-antiprotease deficiency, α1-antitrypsin, serum AAT test, AAT phenotyping",
+        "page": null,
+        "section": "What is alpha-1 antitrypsin (AAT) testing?"
+      },
+      {
+        "text": "more common types of gene changes that can cause AAT deficiency.\nThe phenotype test checks for changes in the AAT protein that change how it would normally work.\nOther names: A1AT, AAT, alpha-1-antiprotease deficiency, α1-antitrypsin, serum AAT test, AAT phenotyping, AAT genotyping, AAT deficiency test, AAT DNA sequencing test, AAT isoelectric focusing test, A1AT test, AATD test, alpha-1 protease inhibitor deficiency test",
+        "page": null,
+        "section": "What is alpha-1 antitrypsin (AAT) testing?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Alpha-1 Antitrypsin Testing",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/alpha-1-antitrypsin-testing/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en3",
+    "question": "What chemical waste is assessed by ammonia testing?",
+    "language": "en",
+    "expectedDocumentId": 48,
+    "requiredFacts": "Ammonia testing measures ammonia, a protein-breakdown waste.",
+    "supportingPassages": [
+      {
+        "text": "An ammonia levels test measures the amount of ammonia (also called NH3) in a sample of your blood. Ammonia is a normal waste product in your body made by healthy bacteria in your intestines whenever they help you digest proteins in the foods you eat.\nHigh levels of ammonia (also called hyperammonemia) in your blood can cause serious health problems. This is because ammonia is toxic (poisonous) to your brain. Even small increases in the level of ammonia in your blood can cause brain damage. If levels stay high for too long, it can even lead to death.\nThe most common cause of hyperammonemia is liver disease . This can include cirrhosis , hepatitis , or liver failure. Your liver processes ammonia. Liver diseases damage your liver's ability to do this job. So, if you have liver disease, especially if it's severe, you may have higher ammonia levels. Your levels can also go up if you have liver disease and experience something called a “triggering event.” These are events that can suddenly worsen your liver's health and include:\nAn infection\nBleeding in the digestive system\nDehydration\nOther causes of high ammonia levels include kidney failure or kidney disease and genetic disorders called urea cycle disorders.\nIf you have a urea cycle disorder, you lack enzymes in your liver that change ammonia into another waste product called urea. Enzymes are proteins that speed up certain chemical reactions in your body. The process of turning ammonia into urea is called the urea cycle. Once the enzymes in your liver turn ammonia into urea, your kidneys can get rid of it in your urine (pee).\nWithout these enzymes in your liver to turn am",
+        "page": null,
+        "section": "What is an ammonia levels test?"
+      },
+      {
+        "text": "called urea. Enzymes are proteins that speed up certain chemical reactions in your body. The process of turning ammonia into urea is called the urea cycle. Once the enzymes in your liver turn ammonia into urea, your kidneys can get rid of it in your urine (pee).\nWithout these enzymes in your liver to turn ammonia into urea, ammonia will build up in your blood.\nOther names: NH3 test, blood ammonia test, serum ammonia, ammonia; plasma",
+        "page": null,
+        "section": "What is an ammonia levels test?"
+      },
+      {
+        "text": "An ammonia levels test checks how well your body can get rid of ammonia. The results can then be used to help diagnose hyperammonemia (high ammonia levels) in people who have symptoms. They can also help a health care provider diagnose conditions that could be causing hyperammonemia. These include:\nHepatic encephalopathy. This condition happens when toxins, including ammonia, build up in your brain because your liver is unable to break them down. It can cause memory loss, confusion, loss of consciousness, and coma .\nReye syndrome . This rare disease damages the brain and liver. Without treatment, it causes death. It mostly happens in children younger than 15 who have had a viral infection that causes a fever, such as chickenpox or the flu. Taking aspirin during a viral illness may increase the risk of Reye syndrome.\nUrea cycle disorders (UCDs) . This is a group of rare genetic conditions that you inherit from your parents. If you have a UCD, you lack the enzymes that help change ammonia into urea. Symptoms may show up shortly after birth or later in life. Newborns are tested for certain UCDs as part of routine newborn screening . Your child's provider can explain more about which UCD screening tests are used in your state.\nAmmonia levels tests alone can't diagnose conditions that increase the amount of ammonia in your blood. But they may be used with other tests to help find the cause.\nThese tests can also help a provider monitor treatment for conditions that cause high ammonia levels, such as liver failure and hepatic encephalopathy.",
+        "page": null,
+        "section": "What is an ammonia levels test used for?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Ammonia Levels",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/ammonia-levels/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar3",
+    "question": "ما الفضلات الكيميائية التي يقيسها فحص Ammonia Levels؟",
+    "language": "ar",
+    "expectedDocumentId": 48,
+    "requiredFacts": "Ammonia testing measures ammonia, a protein-breakdown waste.",
+    "supportingPassages": [
+      {
+        "text": "An ammonia levels test measures the amount of ammonia (also called NH3) in a sample of your blood. Ammonia is a normal waste product in your body made by healthy bacteria in your intestines whenever they help you digest proteins in the foods you eat.\nHigh levels of ammonia (also called hyperammonemia) in your blood can cause serious health problems. This is because ammonia is toxic (poisonous) to your brain. Even small increases in the level of ammonia in your blood can cause brain damage. If levels stay high for too long, it can even lead to death.\nThe most common cause of hyperammonemia is liver disease . This can include cirrhosis , hepatitis , or liver failure. Your liver processes ammonia. Liver diseases damage your liver's ability to do this job. So, if you have liver disease, especially if it's severe, you may have higher ammonia levels. Your levels can also go up if you have liver disease and experience something called a “triggering event.” These are events that can suddenly worsen your liver's health and include:\nAn infection\nBleeding in the digestive system\nDehydration\nOther causes of high ammonia levels include kidney failure or kidney disease and genetic disorders called urea cycle disorders.\nIf you have a urea cycle disorder, you lack enzymes in your liver that change ammonia into another waste product called urea. Enzymes are proteins that speed up certain chemical reactions in your body. The process of turning ammonia into urea is called the urea cycle. Once the enzymes in your liver turn ammonia into urea, your kidneys can get rid of it in your urine (pee).\nWithout these enzymes in your liver to turn am",
+        "page": null,
+        "section": "What is an ammonia levels test?"
+      },
+      {
+        "text": "called urea. Enzymes are proteins that speed up certain chemical reactions in your body. The process of turning ammonia into urea is called the urea cycle. Once the enzymes in your liver turn ammonia into urea, your kidneys can get rid of it in your urine (pee).\nWithout these enzymes in your liver to turn ammonia into urea, ammonia will build up in your blood.\nOther names: NH3 test, blood ammonia test, serum ammonia, ammonia; plasma",
+        "page": null,
+        "section": "What is an ammonia levels test?"
+      },
+      {
+        "text": "An ammonia levels test checks how well your body can get rid of ammonia. The results can then be used to help diagnose hyperammonemia (high ammonia levels) in people who have symptoms. They can also help a health care provider diagnose conditions that could be causing hyperammonemia. These include:\nHepatic encephalopathy. This condition happens when toxins, including ammonia, build up in your brain because your liver is unable to break them down. It can cause memory loss, confusion, loss of consciousness, and coma .\nReye syndrome . This rare disease damages the brain and liver. Without treatment, it causes death. It mostly happens in children younger than 15 who have had a viral infection that causes a fever, such as chickenpox or the flu. Taking aspirin during a viral illness may increase the risk of Reye syndrome.\nUrea cycle disorders (UCDs) . This is a group of rare genetic conditions that you inherit from your parents. If you have a UCD, you lack the enzymes that help change ammonia into urea. Symptoms may show up shortly after birth or later in life. Newborns are tested for certain UCDs as part of routine newborn screening . Your child's provider can explain more about which UCD screening tests are used in your state.\nAmmonia levels tests alone can't diagnose conditions that increase the amount of ammonia in your blood. But they may be used with other tests to help find the cause.\nThese tests can also help a provider monitor treatment for conditions that cause high ammonia levels, such as liver failure and hepatic encephalopathy.",
+        "page": null,
+        "section": "What is an ammonia levels test used for?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Ammonia Levels",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/ammonia-levels/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en4",
+    "question": "Which mineral is carried by ceruloplasmin in the blood?",
+    "language": "en",
+    "expectedDocumentId": 97,
+    "requiredFacts": "Ceruloplasmin carries copper.",
+    "supportingPassages": [
+      {
+        "text": "A ceruloplasmin test measures the amount of ceruloplasmin in a sample of your blood. Your liver makes ceruloplasmin by attaching copper to a protein. Your liver releases the ceruloplasmin into your bloodstream so it can carry copper to the parts of your body that need it.\nCopper is a mineral that your body uses for many important processes, including making energy, blood vessels, and melanin (the substance that gives your skin and eyes their color). Copper helps your body use iron , and it supports brain development. It helps keep your nervous and immune systems healthy, too.\nYou need only small amounts of copper to stay healthy. Most people get enough copper from the foods they eat. Good sources of copper include shellfish, nuts and seeds, beef liver and other organ meats, wheat-bran cereals, and chocolate.\nNormally, most of the copper in your blood is part of ceruloplasmin. So, ceruloplasmin testing can help diagnose conditions that involve having too much or too little copper in your body.\nOther names: CP, ceruloplasmin blood test, ceruloplasmin, serum, copper oxidase, ferroxidase",
+        "page": null,
+        "section": "What is a ceruloplasmin test?"
+      },
+      {
+        "text": "A ceruloplasmin test is most often used with other tests to help diagnose Wilson disease . Wilson disease is a rare genetic disorder that prevents the body from removing extra copper.\nWilson disease can lead to a harmful buildup of copper in the liver, brain, eyes, and other organs. The high levels of copper can severely damage organs and become life-threatening\nCeruloplasmin tests may also be used to help diagnose conditions that cause low levels of copper. Although low levels of copper are uncommon, they may be caused by conditions such as:\nMalnutrition , a condition that happens if your diet doesn't include enough vitamins, minerals, and other key nutrients.\nMalabsorption , a condition in which your body has trouble absorbing nutrients from the food you eat. Many diseases can cause malabsorption, including celiac disease.\nMenkes syndrome, also called Menkes disease , a rare, incurable genetic disease that affects the body's ability to use copper. Symptoms usually show up in the first few months of life.\nTaking too many zinc supplements, which can affect how well your body can use copper\nIf a person has been diagnosed with too much or too little copper in their blood, regular ceruloplasmin testing may be used to monitor their condition and to check whether treatment is working.\nCeruloplasmin tests are mostly used with tests that measure copper levels in blood and/or urine (pee).",
+        "page": null,
+        "section": "What is it used for?"
+      },
+      {
+        "text": "Your health care provider may order a ceruloplasmin test if you have symptoms of Wilson disease. Even though people are born with the disease, the symptoms don't appear until copper builds up in your liver, brain, or other organs. This usually happens between ages 4 and 40, but symptoms can appear earlier or later in life.\nWilson disease can cause many types of symptoms depending on which parts of your body are affected. For example:\nNausea and vomiting\nPain in your upper abdomen (belly)\nUrine that's a darker color than usual and/or stool (poop) that's a lighter color\nJaundice , a condition that causes your skin and eyes to turn yellow\nA type of anemia , called hemolytic anemia, that destroys red blood cells faster than your body can make them\nSwelling from fluid buildup in your belly, lower legs, or feet\nItchy skin\nTrouble with speech , swallowing , or physical coordination\nTremors\nStiff muscles and/or sudden jerky movements you can't control\nMental health disorders , including anxiety , depression , or psychosis\nGreen, gold, or brown rings around your irises (the colored part of your eyes)\nIf you have a family history of Wilson disease, you may need a test even if you don't have symptoms.\nYou may also need this test if you have symptoms that could be a sign of too little copper, such as:\nAbnormally low levels of white blood cells called neutrophils\nOsteoporosis , a condition that causes bones to become weak and break easily\nFatigue\nTingling in your hands and feet\nPale skin\nYour baby may need a ceruloplasmin test if they have symptoms of Menkes syndrome. Symptoms usually show up when babies are about two",
+        "page": null,
+        "section": "Why do I need a ceruloplasmin test?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Ceruloplasmin Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/ceruloplasmin-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar4",
+    "question": "أي معدن يحمله بروتين Ceruloplasmin في الدم؟",
+    "language": "ar",
+    "expectedDocumentId": 97,
+    "requiredFacts": "Ceruloplasmin carries copper.",
+    "supportingPassages": [
+      {
+        "text": "A ceruloplasmin test measures the amount of ceruloplasmin in a sample of your blood. Your liver makes ceruloplasmin by attaching copper to a protein. Your liver releases the ceruloplasmin into your bloodstream so it can carry copper to the parts of your body that need it.\nCopper is a mineral that your body uses for many important processes, including making energy, blood vessels, and melanin (the substance that gives your skin and eyes their color). Copper helps your body use iron , and it supports brain development. It helps keep your nervous and immune systems healthy, too.\nYou need only small amounts of copper to stay healthy. Most people get enough copper from the foods they eat. Good sources of copper include shellfish, nuts and seeds, beef liver and other organ meats, wheat-bran cereals, and chocolate.\nNormally, most of the copper in your blood is part of ceruloplasmin. So, ceruloplasmin testing can help diagnose conditions that involve having too much or too little copper in your body.\nOther names: CP, ceruloplasmin blood test, ceruloplasmin, serum, copper oxidase, ferroxidase",
+        "page": null,
+        "section": "What is a ceruloplasmin test?"
+      },
+      {
+        "text": "A ceruloplasmin test is most often used with other tests to help diagnose Wilson disease . Wilson disease is a rare genetic disorder that prevents the body from removing extra copper.\nWilson disease can lead to a harmful buildup of copper in the liver, brain, eyes, and other organs. The high levels of copper can severely damage organs and become life-threatening\nCeruloplasmin tests may also be used to help diagnose conditions that cause low levels of copper. Although low levels of copper are uncommon, they may be caused by conditions such as:\nMalnutrition , a condition that happens if your diet doesn't include enough vitamins, minerals, and other key nutrients.\nMalabsorption , a condition in which your body has trouble absorbing nutrients from the food you eat. Many diseases can cause malabsorption, including celiac disease.\nMenkes syndrome, also called Menkes disease , a rare, incurable genetic disease that affects the body's ability to use copper. Symptoms usually show up in the first few months of life.\nTaking too many zinc supplements, which can affect how well your body can use copper\nIf a person has been diagnosed with too much or too little copper in their blood, regular ceruloplasmin testing may be used to monitor their condition and to check whether treatment is working.\nCeruloplasmin tests are mostly used with tests that measure copper levels in blood and/or urine (pee).",
+        "page": null,
+        "section": "What is it used for?"
+      },
+      {
+        "text": "Your health care provider may order a ceruloplasmin test if you have symptoms of Wilson disease. Even though people are born with the disease, the symptoms don't appear until copper builds up in your liver, brain, or other organs. This usually happens between ages 4 and 40, but symptoms can appear earlier or later in life.\nWilson disease can cause many types of symptoms depending on which parts of your body are affected. For example:\nNausea and vomiting\nPain in your upper abdomen (belly)\nUrine that's a darker color than usual and/or stool (poop) that's a lighter color\nJaundice , a condition that causes your skin and eyes to turn yellow\nA type of anemia , called hemolytic anemia, that destroys red blood cells faster than your body can make them\nSwelling from fluid buildup in your belly, lower legs, or feet\nItchy skin\nTrouble with speech , swallowing , or physical coordination\nTremors\nStiff muscles and/or sudden jerky movements you can't control\nMental health disorders , including anxiety , depression , or psychosis\nGreen, gold, or brown rings around your irises (the colored part of your eyes)\nIf you have a family history of Wilson disease, you may need a test even if you don't have symptoms.\nYou may also need this test if you have symptoms that could be a sign of too little copper, such as:\nAbnormally low levels of white blood cells called neutrophils\nOsteoporosis , a condition that causes bones to become weak and break easily\nFatigue\nTingling in your hands and feet\nPale skin\nYour baby may need a ceruloplasmin test if they have symptoms of Menkes syndrome. Symptoms usually show up when babies are about two",
+        "page": null,
+        "section": "Why do I need a ceruloplasmin test?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Ceruloplasmin Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/ceruloplasmin-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en5",
+    "question": "Why is C-peptide useful as a marker of insulin production?",
+    "language": "en",
+    "expectedDocumentId": 81,
+    "requiredFacts": "C-peptide and insulin are released from the pancreas together.",
+    "supportingPassages": [
+      {
+        "text": "This test measures the level of C-peptide in a sample of your blood or urine (pee). C-peptide is a chain of amino acids (the building blocks of proteins) that your pancreas makes in the process of making insulin. Insulin is a hormone that your pancreas makes to help blood glucose (blood sugar) get into your cells, where it can be used for energy. This helps keep your blood glucose at healthy levels.\nC-peptide and insulin enter your bloodstream at the same time and in equal amounts, but C-peptide stays in your blood longer. It is also unaffected by outside sources of insulin such as the medicines involved in diabetes treatment. In other words, C-peptide can give an accurate picture of how much insulin your body is making naturally.\nBecause of this, health care providers may rely on a C-peptide test to measure insulin levels rather than testing insulin levels directly.\nOther names: insulin C-peptide, connecting peptide insulin, proinsulin C-peptide",
+        "page": null,
+        "section": "What is a C-peptide test?"
+      },
+      {
+        "text": "A C-peptide test can provide important information to help:\nFind the cause of hypoglycemia (low blood glucose). Some types of hypoglycemia are linked to high insulin levels. By checking your C-peptide levels, your provider can tell whether this is the case. Some causes of this kind of hypoglycemia include: Liver or kidney disease . Malnutrition . Drinking too much alcohol without eating. A tumor in your pancreas (uncommon). Side effects from certain diabetes medicines , including insulin.\nManage diabetes treatment. If you have type 1 or type 2 diabetes, treatment decisions may depend on knowing how much insulin your pancreas is making. A C-peptide test can provide an accurate measurement, even if you take insulin for diabetes. That's because your C-peptide levels depend only on how much insulin your pancreas makes.\nMonitor treatment for a tumor in your pancreas, called an insulinoma (uncommon). These tumors make too much insulin and cause low blood glucose. They are almost always benign (not cancer) and can usually be removed with surgery.\nFind out whether you have type 1 or type 2 diabetes if your diagnosis is uncertain. Usually, your health care provider can diagnose which type of diabetes you have without this test. But in certain cases, your provider may need to use a C-peptide test to make their diagnosis.",
+        "page": null,
+        "section": "What is it used for?"
+      },
+      {
+        "text": "You may need a C-peptide test if you have been diagnosed with a pancreatic tumor (insulinoma) or hypoglycemia (low blood glucose) without a clear cause.\nHypoglycemia is a condition in which your blood glucose is lower than what is healthy for you. If you have hypoglycemia, you may experience:\nShakiness\nSweating\nHeadache\nHunger or nausea\nAn irregular or fast heartbeat (called arrhythmia )\nDizziness\nFatigue\nIn more extreme cases, hypoglycemia can cause confusion, coma , and seizures .\nYou may also need the test if you have diabetes and:\nTake insulin, and your provider is considering changing your treatment.\nHave type 2 diabetes, and your provider wants to see if you need to start taking insulin.\nHave hypoglycemia, which could be caused by taking too much diabetes medicines.",
+        "page": null,
+        "section": "Why do I need a C-peptide test?"
+      }
+    ],
+    "sourceReference": {
+      "title": "C-Peptide Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/c-peptide-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar5",
+    "question": "كيف يرتبط C-peptide بإنتاج الإنسولين؟",
+    "language": "ar",
+    "expectedDocumentId": 81,
+    "requiredFacts": "C-peptide and insulin are released from the pancreas together.",
+    "supportingPassages": [
+      {
+        "text": "This test measures the level of C-peptide in a sample of your blood or urine (pee). C-peptide is a chain of amino acids (the building blocks of proteins) that your pancreas makes in the process of making insulin. Insulin is a hormone that your pancreas makes to help blood glucose (blood sugar) get into your cells, where it can be used for energy. This helps keep your blood glucose at healthy levels.\nC-peptide and insulin enter your bloodstream at the same time and in equal amounts, but C-peptide stays in your blood longer. It is also unaffected by outside sources of insulin such as the medicines involved in diabetes treatment. In other words, C-peptide can give an accurate picture of how much insulin your body is making naturally.\nBecause of this, health care providers may rely on a C-peptide test to measure insulin levels rather than testing insulin levels directly.\nOther names: insulin C-peptide, connecting peptide insulin, proinsulin C-peptide",
+        "page": null,
+        "section": "What is a C-peptide test?"
+      },
+      {
+        "text": "A C-peptide test can provide important information to help:\nFind the cause of hypoglycemia (low blood glucose). Some types of hypoglycemia are linked to high insulin levels. By checking your C-peptide levels, your provider can tell whether this is the case. Some causes of this kind of hypoglycemia include: Liver or kidney disease . Malnutrition . Drinking too much alcohol without eating. A tumor in your pancreas (uncommon). Side effects from certain diabetes medicines , including insulin.\nManage diabetes treatment. If you have type 1 or type 2 diabetes, treatment decisions may depend on knowing how much insulin your pancreas is making. A C-peptide test can provide an accurate measurement, even if you take insulin for diabetes. That's because your C-peptide levels depend only on how much insulin your pancreas makes.\nMonitor treatment for a tumor in your pancreas, called an insulinoma (uncommon). These tumors make too much insulin and cause low blood glucose. They are almost always benign (not cancer) and can usually be removed with surgery.\nFind out whether you have type 1 or type 2 diabetes if your diagnosis is uncertain. Usually, your health care provider can diagnose which type of diabetes you have without this test. But in certain cases, your provider may need to use a C-peptide test to make their diagnosis.",
+        "page": null,
+        "section": "What is it used for?"
+      },
+      {
+        "text": "You may need a C-peptide test if you have been diagnosed with a pancreatic tumor (insulinoma) or hypoglycemia (low blood glucose) without a clear cause.\nHypoglycemia is a condition in which your blood glucose is lower than what is healthy for you. If you have hypoglycemia, you may experience:\nShakiness\nSweating\nHeadache\nHunger or nausea\nAn irregular or fast heartbeat (called arrhythmia )\nDizziness\nFatigue\nIn more extreme cases, hypoglycemia can cause confusion, coma , and seizures .\nYou may also need the test if you have diabetes and:\nTake insulin, and your provider is considering changing your treatment.\nHave type 2 diabetes, and your provider wants to see if you need to start taking insulin.\nHave hypoglycemia, which could be caused by taking too much diabetes medicines.",
+        "page": null,
+        "section": "Why do I need a C-peptide test?"
+      }
+    ],
+    "sourceReference": {
+      "title": "C-Peptide Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/c-peptide-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en6",
+    "question": "What does occult mean in a fecal occult blood test?",
+    "language": "en",
+    "expectedDocumentId": 142,
+    "requiredFacts": "Occult blood is hidden/not visible to the eye.",
+    "supportingPassages": [
+      {
+        "text": "A fecal occult blood test (FOBT) checks for blood in a sample of your stool (poop). It's called occult (hidden) blood because you can't see it just by looking at it. And fecal means that it is in your stool.\nBlood in your stool means there is bleeding in the digestive tract . The bleeding can be caused by a variety of conditions, including:\nPolyps , abnormal growths on the lining of your colon or rectum\nHemorrhoids , swollen veins in your anus or rectum\nDiverticulosis , a condition in which you have small pouches in the inside wall of your colon\nUlcers , sores in the lining of your digestive tract\nUlcerative colitis , a type of inflammatory bowel disease\nColorectal cancer , a type of cancer that starts in your colon or rectum\nColorectal cancer is one of the most common types of cancer in the United States. A fecal occult blood test can screen for colorectal cancer to help find the disease early, when treatment may be most effective.\nOther names: FOBT, stool occult blood, occult blood test, Hemoccult test, guaiac smear test, gFOBT, immunochemical FOBT, iFOBT; FIT",
+        "page": null,
+        "section": "What is a fecal occult blood test?"
+      },
+      {
+        "text": "A fecal occult blood test is commonly used as a screening test to help find colorectal cancer before you have symptoms. The test may also be used to check for other conditions that can cause gastrointestinal (GI) bleeding.\nIn certain cases, the test is used to help find the cause of anemia . It can also help tell the difference between irritable bowel syndrome (IBS), which usually doesn't cause bleeding, and inflammatory bowel disease (IBD), which is likely to cause bleeding.\nBut a fecal occult blood test alone cannot diagnose any condition. If your test results show blood in your stool, you will likely need other tests to find the exact cause.",
+        "page": null,
+        "section": "What is it used for?"
+      },
+      {
+        "text": "Your health care provider may order a fecal occult blood test if you have symptoms of a condition that could involve bleeding in your digestive tract. Or you may have the test to screen for colorectal cancer when you don't have any symptoms.\nRegular screening tests for colorectal cancer can detect colon polyps and colorectal cancer. If you aren't at higher risk for colorectal cancer, your provider will likely recommend you start screenings at age 45. If you are at higher risk, you may need to start getting screened for colorectal cancer earlier. Talk with your provider about when to start, how often to get screened, and which type of test you should have.\nA fecal occult blood test is one of several types of colorectal screening tests. Other tests include:\nA stool DNA test (FIT-DNA test). This test checks for genetic changes in your stool that may be signs of colorectal polyps or cancer.\nColonoscopy or sigmoidoscopy. Both tests use a thin tube with a camera to look inside your colon. A colonoscopy allows your provider to see your entire colon. A sigmoidoscopy shows only the lower part of your colon.\nCT colonography, also called \"virtual colonoscopy.\" For this test, you usually drink a liquid containing contrast dye before having a CT scan . The CT scan uses x-rays to take detailed 3-dimensional pictures of your entire colon and rectum. The contrast dye makes your colon and rectum show up more clearly on the x-rays.\nEach type of test has pros and cons. Your provider can help you decide which test is right for you.",
+        "page": null,
+        "section": "Why do I need a fecal occult blood test?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Fecal Occult Blood Test (FOBT)",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/fecal-occult-blood-test-fobt/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar6",
+    "question": "ما المقصود بالدم الخفي في فحص Fecal Occult Blood؟",
+    "language": "ar",
+    "expectedDocumentId": 142,
+    "requiredFacts": "Occult blood is hidden/not visible to the eye.",
+    "supportingPassages": [
+      {
+        "text": "A fecal occult blood test (FOBT) checks for blood in a sample of your stool (poop). It's called occult (hidden) blood because you can't see it just by looking at it. And fecal means that it is in your stool.\nBlood in your stool means there is bleeding in the digestive tract . The bleeding can be caused by a variety of conditions, including:\nPolyps , abnormal growths on the lining of your colon or rectum\nHemorrhoids , swollen veins in your anus or rectum\nDiverticulosis , a condition in which you have small pouches in the inside wall of your colon\nUlcers , sores in the lining of your digestive tract\nUlcerative colitis , a type of inflammatory bowel disease\nColorectal cancer , a type of cancer that starts in your colon or rectum\nColorectal cancer is one of the most common types of cancer in the United States. A fecal occult blood test can screen for colorectal cancer to help find the disease early, when treatment may be most effective.\nOther names: FOBT, stool occult blood, occult blood test, Hemoccult test, guaiac smear test, gFOBT, immunochemical FOBT, iFOBT; FIT",
+        "page": null,
+        "section": "What is a fecal occult blood test?"
+      },
+      {
+        "text": "A fecal occult blood test is commonly used as a screening test to help find colorectal cancer before you have symptoms. The test may also be used to check for other conditions that can cause gastrointestinal (GI) bleeding.\nIn certain cases, the test is used to help find the cause of anemia . It can also help tell the difference between irritable bowel syndrome (IBS), which usually doesn't cause bleeding, and inflammatory bowel disease (IBD), which is likely to cause bleeding.\nBut a fecal occult blood test alone cannot diagnose any condition. If your test results show blood in your stool, you will likely need other tests to find the exact cause.",
+        "page": null,
+        "section": "What is it used for?"
+      },
+      {
+        "text": "Your health care provider may order a fecal occult blood test if you have symptoms of a condition that could involve bleeding in your digestive tract. Or you may have the test to screen for colorectal cancer when you don't have any symptoms.\nRegular screening tests for colorectal cancer can detect colon polyps and colorectal cancer. If you aren't at higher risk for colorectal cancer, your provider will likely recommend you start screenings at age 45. If you are at higher risk, you may need to start getting screened for colorectal cancer earlier. Talk with your provider about when to start, how often to get screened, and which type of test you should have.\nA fecal occult blood test is one of several types of colorectal screening tests. Other tests include:\nA stool DNA test (FIT-DNA test). This test checks for genetic changes in your stool that may be signs of colorectal polyps or cancer.\nColonoscopy or sigmoidoscopy. Both tests use a thin tube with a camera to look inside your colon. A colonoscopy allows your provider to see your entire colon. A sigmoidoscopy shows only the lower part of your colon.\nCT colonography, also called \"virtual colonoscopy.\" For this test, you usually drink a liquid containing contrast dye before having a CT scan . The CT scan uses x-rays to take detailed 3-dimensional pictures of your entire colon and rectum. The contrast dye makes your colon and rectum show up more clearly on the x-rays.\nEach type of test has pros and cons. Your provider can help you decide which test is right for you.",
+        "page": null,
+        "section": "Why do I need a fecal occult blood test?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Fecal Occult Blood Test (FOBT)",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/fecal-occult-blood-test-fobt/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en7",
+    "question": "What inflammation-related protein is checked in a calprotectin stool test?",
+    "language": "en",
+    "expectedDocumentId": 89,
+    "requiredFacts": "Calprotectin stool test measures calprotectin, released with inflammation.",
+    "supportingPassages": [
+      {
+        "text": "A calprotectin stool test measures a protein called calprotectin in a sample of your stool (poop). The test is also called a fecal calprotectin test. It's used to check for inflammation (swelling and irritation) in your intestines.\nIt's normal to have a small amount of calprotectin in your stool. But high levels are a sign that your intestines are inflamed. When you have inflammation in your intestines, your immune system sends certain types of white blood cells (neutrophils) to the inflamed area. These white blood cells release calprotectin into your intestines where it mixes with your stool.\nInflammation in your intestines can cause severe watery or bloody diarrhea with abdominal (belly) pain and/or cramping that last for more than a few days. Other types of digestive conditions can also cause these symptoms. If these symptoms last a long time or come and go, it's important to know if your intestines are inflamed. That's because inflammation can damage the lining of your intestines and lead to other serious health conditions over time.\nA calprotectin test can find out whether your intestinal condition involves inflammation. But it can't diagnose the specific cause. Knowing whether your intestines are inflamed helps your health care provider decide what other tests you may need and what treatments are best for you.\nOther names: Fecal calprotectin",
+        "page": null,
+        "section": "What is a calprotectin stool test?"
+      },
+      {
+        "text": "Calprotectin stool testing is used to check for inflammation in the intestines. In most cases, providers use calprotectin stool testing to help tell the difference between inflammatory bowel disease (IBD) and irritable bowel syndrome (IBS) .\nIBD and IBS are both chronic (long-lasting) conditions that affect adults and children. They cause similar symptoms that can come and go, including diarrhea, belly pain, and cramps. But only IBD involves inflammation:\nIBD is a group of digestive diseases. It may cause watery and/or bloody diarrhea. Over time, inflammation from IBD damages the lining of the intestines. Symptoms may disappear for weeks or years and then come back. Experts think IBD may have many causes, including autoimmune disorders and genes . The main types of IBD are: Crohn's disease Ulcerative colitis\nIBS is a group of symptoms that happen together. They include bloating, pain and/or cramps when you have bowel movements, and diarrhea, constipation , or both. Researchers think IBS may be caused by a problem with how your brain and intestines (gut) work together. IBS does not damage your intestines and tests do not show inflammation.\nDepending on your symptoms and medical history, a calprotectin in stool test may be used with other stool tests that can help find the cause of long-lasting diarrhea. These include tests for fecal occult blood , bacteria in stool , parasites and eggs , and/or a white blood cell (WBC) in stool test .\nIf a person has been diagnosed with IBD , a calprotectin stool test",
+        "page": null,
+        "section": "What is it used for?"
+      },
+      {
+        "text": "used with other stool tests that can help find the cause of long-lasting diarrhea. These include tests for fecal occult blood , bacteria in stool , parasites and eggs , and/or a white blood cell (WBC) in stool test .\nIf a person has been diagnosed with IBD , a calprotectin stool test may be used to help:\nFind out how severe the inflammation is\nGuide treatment choices\nCheck to see if IBD is getting better or worse\nPredict the chance that IBD symptoms will return, including after surgery to treat IBD",
+        "page": null,
+        "section": "What is it used for?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Calprotectin Stool Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/calprotectin-stool-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar7",
+    "question": "أي بروتين يقيسه فحص Calprotectin Stool Test؟",
+    "language": "ar",
+    "expectedDocumentId": 89,
+    "requiredFacts": "Calprotectin stool test measures calprotectin, released with inflammation.",
+    "supportingPassages": [
+      {
+        "text": "A calprotectin stool test measures a protein called calprotectin in a sample of your stool (poop). The test is also called a fecal calprotectin test. It's used to check for inflammation (swelling and irritation) in your intestines.\nIt's normal to have a small amount of calprotectin in your stool. But high levels are a sign that your intestines are inflamed. When you have inflammation in your intestines, your immune system sends certain types of white blood cells (neutrophils) to the inflamed area. These white blood cells release calprotectin into your intestines where it mixes with your stool.\nInflammation in your intestines can cause severe watery or bloody diarrhea with abdominal (belly) pain and/or cramping that last for more than a few days. Other types of digestive conditions can also cause these symptoms. If these symptoms last a long time or come and go, it's important to know if your intestines are inflamed. That's because inflammation can damage the lining of your intestines and lead to other serious health conditions over time.\nA calprotectin test can find out whether your intestinal condition involves inflammation. But it can't diagnose the specific cause. Knowing whether your intestines are inflamed helps your health care provider decide what other tests you may need and what treatments are best for you.\nOther names: Fecal calprotectin",
+        "page": null,
+        "section": "What is a calprotectin stool test?"
+      },
+      {
+        "text": "Calprotectin stool testing is used to check for inflammation in the intestines. In most cases, providers use calprotectin stool testing to help tell the difference between inflammatory bowel disease (IBD) and irritable bowel syndrome (IBS) .\nIBD and IBS are both chronic (long-lasting) conditions that affect adults and children. They cause similar symptoms that can come and go, including diarrhea, belly pain, and cramps. But only IBD involves inflammation:\nIBD is a group of digestive diseases. It may cause watery and/or bloody diarrhea. Over time, inflammation from IBD damages the lining of the intestines. Symptoms may disappear for weeks or years and then come back. Experts think IBD may have many causes, including autoimmune disorders and genes . The main types of IBD are: Crohn's disease Ulcerative colitis\nIBS is a group of symptoms that happen together. They include bloating, pain and/or cramps when you have bowel movements, and diarrhea, constipation , or both. Researchers think IBS may be caused by a problem with how your brain and intestines (gut) work together. IBS does not damage your intestines and tests do not show inflammation.\nDepending on your symptoms and medical history, a calprotectin in stool test may be used with other stool tests that can help find the cause of long-lasting diarrhea. These include tests for fecal occult blood , bacteria in stool , parasites and eggs , and/or a white blood cell (WBC) in stool test .\nIf a person has been diagnosed with IBD , a calprotectin stool test",
+        "page": null,
+        "section": "What is it used for?"
+      },
+      {
+        "text": "used with other stool tests that can help find the cause of long-lasting diarrhea. These include tests for fecal occult blood , bacteria in stool , parasites and eggs , and/or a white blood cell (WBC) in stool test .\nIf a person has been diagnosed with IBD , a calprotectin stool test may be used to help:\nFind out how severe the inflammation is\nGuide treatment choices\nCheck to see if IBD is getting better or worse\nPredict the chance that IBD symptoms will return, including after surgery to treat IBD",
+        "page": null,
+        "section": "What is it used for?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Calprotectin Stool Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/calprotectin-stool-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en8",
+    "question": "What genetic change is targeted in a BCR-ABL1 test?",
+    "language": "en",
+    "expectedDocumentId": 67,
+    "requiredFacts": "BCR-ABL1 is a fusion gene formed by a chromosome rearrangement.",
+    "supportingPassages": [
+      {
+        "text": "A BCR-ABL1 genetic test uses a sample of blood or bone marrow to look for an abnormal gene called BCR-ABL1. This abnormal gene is found in certain types of blood cancer , such as chronic myeloid leukemia (CML).\nGenes are parts of DNA in your cells that you inherit from your parents. You inherit two copies of each gene, one from each parent. Genes carry information that controls what you look like and how your body works. They also provide instructions for your cells to make proteins, which your body needs to work correctly.\nHowever, some genes, including abnormal genes, can develop during your lifetime. These are called acquired gene changes. They can happen if cells make a mistake when dividing to make new cells or if your DNA is damaged from exposure to substances that cause cancer. Other times, the cause is unknown. The changes often show up only in certain types of cells. Changes in your genes are also called mutations or variants .\nThe BCR-ABL1 gene is an example of an acquired gene change. This means you don't inherit it from your parents, and you can't pass it down to your children. It forms when a piece of one chromosome (chromosome 9) breaks off and fuses to another (chromosome 22). Chromosomes are tiny “packages” in your cells that contain your genes. Normally, you're born with a set of 46 chromosomes in each cell. The chromosomes are grouped into 23 pairs. Each pair has two chromosomes, one inherited from each parent.\nChromosome 9 contains the ABL1 gene. Chromosome 22 contains the",
+        "page": null,
+        "section": "What is a BCR-ABL1 genetic test?"
+      },
+      {
+        "text": "” in your cells that contain your genes. Normally, you're born with a set of 46 chromosomes in each cell. The chromosomes are grouped into 23 pairs. Each pair has two chromosomes, one inherited from each parent.\nChromosome 9 contains the ABL1 gene. Chromosome 22 contains the BCR gene. So, when a piece of chromosome 9 breaks off and fuses to chromosome 22, part of the ABL1 gene fuses to the BCR gene, creating BCR-ABL1. The changed chromosome 22 is called a “Philadelphia chromosome” after the city where researchers discovered it.\nThe abnormal BCR-ABL1 gene carries instructions for an abnormal protein called the BCR-ABL1 protein. This protein is too active and causes cells in your bone marrow to make large numbers of abnormal white blood cells. These cells grow and divide too much. When this happens, they can build up in the blood and bone marrow and crowd out healthy blood cells, leading to leukemia.\nYour health care provider can use different types of BCR-ABL1 tests to see if you have the abnormal BCR-ABL1 gene. These check your blood or bone marrow and include:\nMolecular tests, such as PCR tests . These can look for genetic material made from the BCR-ABL1 gene in a sample of blood or bone marrow. They are sometimes called quantitative tests because they can measure how much of the BCR-ABL1 gene's material is in your blood or bone marrow.\nChromosome testing . This test can look for the Philadelphia chromosome.\nFISH (fluorescence in situ hybridization) testing . This test",
+        "page": null,
+        "section": "What is a BCR-ABL1 genetic test?"
+      },
+      {
+        "text": "gene in a sample of blood or bone marrow. They are sometimes called quantitative tests because they can measure how much of the BCR-ABL1 gene's material is in your blood or bone marrow.\nChromosome testing . This test can look for the Philadelphia chromosome.\nFISH (fluorescence in situ hybridization) testing . This test looks for specific changes in chromosomes or genes, including the change that forms BCR-ABL1 .\nOther names: BCR-ABL , BCR-ABL fusion, Philadelphia chromosome, B-cell acute lymphoblastic leukemia (B-ALL), chronic myelogenous leukemia (CML), t(9;22), BCR-ABL1 Transcript Detection by RT-PCR, Quantitative BCR-ABL1 Translocation Detection by RT-PCR",
+        "page": null,
+        "section": "What is a BCR-ABL1 genetic test?"
+      }
+    ],
+    "sourceReference": {
+      "title": "BCR-ABL1 Genetic Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/bcr-abl1-genetic-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar8",
+    "question": "ما التغير الجيني الذي يبحث عنه فحص BCR-ABL1؟",
+    "language": "ar",
+    "expectedDocumentId": 67,
+    "requiredFacts": "BCR-ABL1 is a fusion gene formed by a chromosome rearrangement.",
+    "supportingPassages": [
+      {
+        "text": "A BCR-ABL1 genetic test uses a sample of blood or bone marrow to look for an abnormal gene called BCR-ABL1. This abnormal gene is found in certain types of blood cancer , such as chronic myeloid leukemia (CML).\nGenes are parts of DNA in your cells that you inherit from your parents. You inherit two copies of each gene, one from each parent. Genes carry information that controls what you look like and how your body works. They also provide instructions for your cells to make proteins, which your body needs to work correctly.\nHowever, some genes, including abnormal genes, can develop during your lifetime. These are called acquired gene changes. They can happen if cells make a mistake when dividing to make new cells or if your DNA is damaged from exposure to substances that cause cancer. Other times, the cause is unknown. The changes often show up only in certain types of cells. Changes in your genes are also called mutations or variants .\nThe BCR-ABL1 gene is an example of an acquired gene change. This means you don't inherit it from your parents, and you can't pass it down to your children. It forms when a piece of one chromosome (chromosome 9) breaks off and fuses to another (chromosome 22). Chromosomes are tiny “packages” in your cells that contain your genes. Normally, you're born with a set of 46 chromosomes in each cell. The chromosomes are grouped into 23 pairs. Each pair has two chromosomes, one inherited from each parent.\nChromosome 9 contains the ABL1 gene. Chromosome 22 contains the",
+        "page": null,
+        "section": "What is a BCR-ABL1 genetic test?"
+      },
+      {
+        "text": "” in your cells that contain your genes. Normally, you're born with a set of 46 chromosomes in each cell. The chromosomes are grouped into 23 pairs. Each pair has two chromosomes, one inherited from each parent.\nChromosome 9 contains the ABL1 gene. Chromosome 22 contains the BCR gene. So, when a piece of chromosome 9 breaks off and fuses to chromosome 22, part of the ABL1 gene fuses to the BCR gene, creating BCR-ABL1. The changed chromosome 22 is called a “Philadelphia chromosome” after the city where researchers discovered it.\nThe abnormal BCR-ABL1 gene carries instructions for an abnormal protein called the BCR-ABL1 protein. This protein is too active and causes cells in your bone marrow to make large numbers of abnormal white blood cells. These cells grow and divide too much. When this happens, they can build up in the blood and bone marrow and crowd out healthy blood cells, leading to leukemia.\nYour health care provider can use different types of BCR-ABL1 tests to see if you have the abnormal BCR-ABL1 gene. These check your blood or bone marrow and include:\nMolecular tests, such as PCR tests . These can look for genetic material made from the BCR-ABL1 gene in a sample of blood or bone marrow. They are sometimes called quantitative tests because they can measure how much of the BCR-ABL1 gene's material is in your blood or bone marrow.\nChromosome testing . This test can look for the Philadelphia chromosome.\nFISH (fluorescence in situ hybridization) testing . This test",
+        "page": null,
+        "section": "What is a BCR-ABL1 genetic test?"
+      },
+      {
+        "text": "gene in a sample of blood or bone marrow. They are sometimes called quantitative tests because they can measure how much of the BCR-ABL1 gene's material is in your blood or bone marrow.\nChromosome testing . This test can look for the Philadelphia chromosome.\nFISH (fluorescence in situ hybridization) testing . This test looks for specific changes in chromosomes or genes, including the change that forms BCR-ABL1 .\nOther names: BCR-ABL , BCR-ABL fusion, Philadelphia chromosome, B-cell acute lymphoblastic leukemia (B-ALL), chronic myelogenous leukemia (CML), t(9;22), BCR-ABL1 Transcript Detection by RT-PCR, Quantitative BCR-ABL1 Translocation Detection by RT-PCR",
+        "page": null,
+        "section": "What is a BCR-ABL1 genetic test?"
+      }
+    ],
+    "sourceReference": {
+      "title": "BCR-ABL1 Genetic Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/bcr-abl1-genetic-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en9",
+    "question": "What features of chromosomes can a karyotype show?",
+    "language": "en",
+    "expectedDocumentId": 183,
+    "requiredFacts": "Karyotype examines chromosome number, size and shape.",
+    "supportingPassages": [
+      {
+        "text": "A karyotype test is a type of genetic testing . It looks at the size, shape, and number of chromosomes in a sample of cells from your body. Chromosomes are tiny \"packages\" in your cells that contain your genes . Genes carry information, called DNA , that controls what you look like and how your body works.\nNormally, all your cells (except for egg and sperm cells) have a set of the same 46 chromosomes. The chromosomes are grouped into 23 pairs. Each pair has two chromosomes, one coming from each parent. A karyotype test checks the chromosomes in your cells to:\nSee whether you have a full set of 46 chromosomes. Having too many or too few chromosomes can cause serious problems with health, growth, and normal development, such as Down syndrome (extra chromosome 21), Turner syndrome (missing X chromosome), and various genetic disorders .\nLook for changes in the structure of chromosomes , such as broken, missing, or extra parts. These changes may cause a wide variety of problems depending on which chromosome is affected. But some changes in chromosomes don't cause problems.\nCertain chromosome problems are present from birth , while others can develop in certain cells later in life. Those that develop later in life can cause specific types of cancer.\nOther names: genetic testing, chromosome testing, chromosome studies, cytogenetic analysis",
+        "page": null,
+        "section": "What is a karyotype test?"
+      },
+      {
+        "text": "A normal or negative result means that there were 46 chromosomes in the sample without any unusual changes in their structure.\nAn abnormal or positive result means that unusual changes in the number or structure of chromosomes were found.\nAbnormal results can mean many things about your health or your child's health depending on the chromosome changes that were found. Talk with your provider to learn what your results mean.\nLearn more about laboratory tests, reference ranges, and understanding results .",
+        "page": null,
+        "section": "What do the results mean?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Karyotype Genetic Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/karyotype-genetic-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar9",
+    "question": "ما صفات الكروموسومات التي يعرضها فحص Karyotype؟",
+    "language": "ar",
+    "expectedDocumentId": 183,
+    "requiredFacts": "Karyotype examines chromosome number, size and shape.",
+    "supportingPassages": [
+      {
+        "text": "A karyotype test is a type of genetic testing . It looks at the size, shape, and number of chromosomes in a sample of cells from your body. Chromosomes are tiny \"packages\" in your cells that contain your genes . Genes carry information, called DNA , that controls what you look like and how your body works.\nNormally, all your cells (except for egg and sperm cells) have a set of the same 46 chromosomes. The chromosomes are grouped into 23 pairs. Each pair has two chromosomes, one coming from each parent. A karyotype test checks the chromosomes in your cells to:\nSee whether you have a full set of 46 chromosomes. Having too many or too few chromosomes can cause serious problems with health, growth, and normal development, such as Down syndrome (extra chromosome 21), Turner syndrome (missing X chromosome), and various genetic disorders .\nLook for changes in the structure of chromosomes , such as broken, missing, or extra parts. These changes may cause a wide variety of problems depending on which chromosome is affected. But some changes in chromosomes don't cause problems.\nCertain chromosome problems are present from birth , while others can develop in certain cells later in life. Those that develop later in life can cause specific types of cancer.\nOther names: genetic testing, chromosome testing, chromosome studies, cytogenetic analysis",
+        "page": null,
+        "section": "What is a karyotype test?"
+      },
+      {
+        "text": "A normal or negative result means that there were 46 chromosomes in the sample without any unusual changes in their structure.\nAn abnormal or positive result means that unusual changes in the number or structure of chromosomes were found.\nAbnormal results can mean many things about your health or your child's health depending on the chromosome changes that were found. Talk with your provider to learn what your results mean.\nLearn more about laboratory tests, reference ranges, and understanding results .",
+        "page": null,
+        "section": "What do the results mean?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Karyotype Genetic Test",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/karyotype-genetic-test/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-en10",
+    "question": "Which milk sugar is involved in lactose intolerance testing?",
+    "language": "en",
+    "expectedDocumentId": 190,
+    "requiredFacts": "Lactose is the sugar in milk.",
+    "supportingPassages": [
+      {
+        "text": "Lactose tolerance tests measure your body's ability to break down lactose. Lactose is a type of sugar found in milk, cheese, ice cream, and other dairy products. Normally, an enzyme (a protein that speeds up certain chemical reactions in your body) called lactase breaks down lactose into simpler sugars. These sugars are absorbed by your body and turned into energy. If your body doesn't make enough lactase, you won't be able to properly digest foods that contain lactose.\nWhen you can't digest all of the lactose you eat or drink and it passes into your colon, it's called lactose malabsorption .\nLactose malabsorption can cause uncomfortable symptoms such as gas , bloating, and diarrhea within 30 minutes to 2 hours after drinking milk or eating other dairy products.\nGetting the symptoms of lactose malabsorption after you eat or drink products with lactose is called lactose intolerance .\nThere are two types of lactose tolerance tests:\nHydrogen breath test. This test measures the amount of hydrogen gas in your breath before and after you drink a liquid containing lactose. If you can't digest all the lactose, it gets broken down by bacteria in your large intestine. This creates extra hydrogen gas, which you breathe out. This is the most common way to test for lactose intolerance.\nGlucose blood test. This test involves a series of blood tests that measure the level of glucose (a type of sugar) in your blood before and after you drink a liquid containing lactose. If you are lactose intolerant, you usually won't have an increase in blood glucose",
+        "page": null,
+        "section": "What are lactose tolerance tests?"
+      },
+      {
+        "text": "This is the most common way to test for lactose intolerance.\nGlucose blood test. This test involves a series of blood tests that measure the level of glucose (a type of sugar) in your blood before and after you drink a liquid containing lactose. If you are lactose intolerant, you usually won't have an increase in blood glucose.\nOther names: hydrogen breath test, oral lactose tolerance, lactose tolerance serum test, lactose intolerance test, lactose breath test, disaccharide absorption test",
+        "page": null,
+        "section": "What are lactose tolerance tests?"
+      },
+      {
+        "text": "Lactose tolerance tests are used to:\nDiagnose lactose intolerance\nCheck for other health conditions that may cause similar symptoms, such as: Irritable bowel syndrome Celiac disease Small intestinal bacterial overgrowth (SIBO) Crohn's disease Ulcerative colitis",
+        "page": null,
+        "section": "What are they used for?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Lactose Tolerance Tests",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/lactose-tolerance-tests/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  },
+  {
+    "id": "fresh-ar10",
+    "question": "ما سكر الحليب الذي يستهدفه فحص Lactose Tolerance؟",
+    "language": "ar",
+    "expectedDocumentId": 190,
+    "requiredFacts": "Lactose is the sugar in milk.",
+    "supportingPassages": [
+      {
+        "text": "Lactose tolerance tests measure your body's ability to break down lactose. Lactose is a type of sugar found in milk, cheese, ice cream, and other dairy products. Normally, an enzyme (a protein that speeds up certain chemical reactions in your body) called lactase breaks down lactose into simpler sugars. These sugars are absorbed by your body and turned into energy. If your body doesn't make enough lactase, you won't be able to properly digest foods that contain lactose.\nWhen you can't digest all of the lactose you eat or drink and it passes into your colon, it's called lactose malabsorption .\nLactose malabsorption can cause uncomfortable symptoms such as gas , bloating, and diarrhea within 30 minutes to 2 hours after drinking milk or eating other dairy products.\nGetting the symptoms of lactose malabsorption after you eat or drink products with lactose is called lactose intolerance .\nThere are two types of lactose tolerance tests:\nHydrogen breath test. This test measures the amount of hydrogen gas in your breath before and after you drink a liquid containing lactose. If you can't digest all the lactose, it gets broken down by bacteria in your large intestine. This creates extra hydrogen gas, which you breathe out. This is the most common way to test for lactose intolerance.\nGlucose blood test. This test involves a series of blood tests that measure the level of glucose (a type of sugar) in your blood before and after you drink a liquid containing lactose. If you are lactose intolerant, you usually won't have an increase in blood glucose",
+        "page": null,
+        "section": "What are lactose tolerance tests?"
+      },
+      {
+        "text": "This is the most common way to test for lactose intolerance.\nGlucose blood test. This test involves a series of blood tests that measure the level of glucose (a type of sugar) in your blood before and after you drink a liquid containing lactose. If you are lactose intolerant, you usually won't have an increase in blood glucose.\nOther names: hydrogen breath test, oral lactose tolerance, lactose tolerance serum test, lactose intolerance test, lactose breath test, disaccharide absorption test",
+        "page": null,
+        "section": "What are lactose tolerance tests?"
+      },
+      {
+        "text": "Lactose tolerance tests are used to:\nDiagnose lactose intolerance\nCheck for other health conditions that may cause similar symptoms, such as: Irritable bowel syndrome Celiac disease Small intestinal bacterial overgrowth (SIBO) Crohn's disease Ulcerative colitis",
+        "page": null,
+        "section": "What are they used for?"
+      }
+    ],
+    "sourceReference": {
+      "title": "Lactose Tolerance Tests",
+      "organization": "MedlinePlus, National Library of Medicine",
+      "url": "https://medlineplus.gov/lab-tests/lactose-tolerance-tests/",
+      "license": "Public domain US government medical test text; references excluded"
+    }
+  }
+]

@@ -8,22 +8,31 @@ VERSIONS={'en-ar':'034a684356c19021a187cda4d7f823298b913921','ar-en':'09c7556866
 MEDICAL_AR={
  'red blood cells':'كريات الدم الحمراء','white blood cells':'كريات الدم البيضاء','blood cells':'خلايا الدم','platelet function':'وظيفة الصفائح الدموية','platelet count':'عدد الصفائح الدموية','platelets':'الصفائح الدموية','thrombocytes':'الصفيحات الدموية','bone marrow':'نخاع العظم','blood clotting':'تخثر الدم','blood clot':'خثرة دموية','hemoglobin a1c':'الهيموغلوبين السكري (HbA1c)','hba1c':'HbA1c','a1c':'A1c','hemoglobin':'الهيموغلوبين','hematocrit':'الهيماتوكريت','complete blood count':'تعداد الدم الكامل','blood glucose':'جلوكوز الدم','blood sugar':'سكر الدم','glucose':'الجلوكوز','insulin':'الإنسولين','diabetes':'السكري','creatinine':'الكرياتينين','ferritin':'الفيريتين','cholesterol':'الكوليسترول','triglycerides':'الدهون الثلاثية','bilirubin':'البيليروبين','albumin':'الألبومين','potassium':'البوتاسيوم','sodium':'الصوديوم','calcium':'الكالسيوم','thyroid':'الغدة الدرقية','oxygen':'الأكسجين','carbon dioxide':'ثاني أكسيد الكربون','antibodies':'الأجسام المضادة','antigens':'المستضدات','fasting':'الصيام','reference range':'المجال المرجعي','negative result':'نتيجة سلبية','positive result':'نتيجة إيجابية','quality control':'ضبط الجودة','quality assurance':'ضمان الجودة','calibration':'المعايرة'
 }
+MEDICAL_AR.update({'neutrophils': 'العدلات', 'lymphocytes': 'الخلايا اللمفاوية', 'monocytes': 'الخلايا الوحيدة', 'eosinophils': 'الحمضات', 'basophils': 'الخلايا القاعدية', 'reticulocytes': 'الخلايا الشبكية', 'immature': 'غير ناضجة', 'inflammation': 'الالتهاب', 'swelling': 'التورم', 'magnesium': 'المغنيسيوم', 'chloride': 'الكلوريد', 'electrolytes': 'الكهارل', 'electrolyte panel': 'لوحة الكهارل', 'anion gap': 'الفجوة الأنيونية', 'amylase': 'الأميلاز', 'lipase': 'الليباز', 'carbohydrates': 'الكربوهيدرات', 'immunoglobulins': 'الغلوبولينات المناعية', 'complement': 'المتممة', 'antinuclear antibodies': 'الأجسام المضادة للنواة', 'cortisol': 'الكورتيزول', 'thyroxine': 'الثيروكسين', 'triiodothyronine': 'ثلاثي يودوثيرونين', 'adrenocorticotropic hormone': 'الهرمون الموجه لقشر الكظر', 'thyroid-stimulating hormone': 'الهرمون المنبه للغدة الدرقية', 'pituitary gland': 'الغدة النخامية', 'adrenal glands': 'الغدد الكظرية', 'ketones': 'الكيتونات', 'nitrites': 'النيتريت', 'urobilinogen': 'اليوروبيلينوجين', 'urea nitrogen': 'نيتروجين اليوريا', 'urea': 'اليوريا', 'alanine aminotransferase': 'ناقلة أمين الألانين', 'aspartate aminotransferase': 'ناقلة أمين الأسبارتات', 'blood smear': 'لطاخة الدم', 'blood differential': 'العد التفريقي للدم', 'nasal swab': 'المسحة الأنفية', 'coagulation factors': 'عوامل التخثر', 'clotting factors': 'عوامل التخثر', 'coagulation': 'التخثر', 'D-dimer': 'دي دايمر', 'bacteria': 'البكتيريا', 'bacterial': 'بكتيري', 'fungi': 'الفطريات', 'fungal': 'فطري', 'parasites': 'الطفيليات', 'antibiotic': 'مضاد حيوي', 'antibiotics': 'المضادات الحيوية', 'antibiotic sensitivity': 'حساسية المضادات الحيوية', 'susceptibility': 'الحساسية للمضادات', 'nucleic acid': 'الحمض النووي', 'protein': 'بروتين', 'proteins': 'بروتينات', 'FDA': 'إدارة الغذاء والدواء الأمريكية'})
+
+MEDICAL_AR.update({'urine':'البول','saliva':'اللعاب','sputum':'البلغم','stool':'البراز','pus':'القيح','mucus':'المخاط','tissue':'نسيج','tissues':'أنسجة'})
+
+# Common grammatical nouns do not need placeholder protection; excessive placeholders reduced reliable decoding.
+for _term in ['protein','proteins','tissue','tissues']:
+ MEDICAL_AR.pop(_term,None)
+
 def protected_sentence(model,text,target,cancel):
  if target!='ar':return model.translate(text,cancel)
+ text=re.sub(r'\b(urine|saliva|stool)\s*\((?:pee|spit|poop)\)',r'\1',text,flags=re.I)
  replacements={};indefinite=set();counter=[0];original=text
  def allocate(value):
   while 'ZX-'+str(9001+counter[0]) in original:counter[0]+=1
   marker='ZX-'+str(9001+counter[0]);counter[0]+=1;replacements[marker]=value;return marker
  unit_pattern=r'(?<![\w.])[-+]?\d+(?:\.\d+)?\s*(?:mmol/L|mg/dL|g/dL|mmHg|mIU/L|IU/L|mL|mg|kg|cm|mm|mEq/L|°C|°F|C|F|%)(?![A-Za-z])'
 
- pattern=r'(?<![A-Za-z])(?P<term>'+'|'.join(re.escape(x) for x in sorted(MEDICAL_AR,key=len,reverse=True))+r')(?![A-Za-z])'
+ pattern=r'(?<![A-Za-z])(?:(?P<term>'+'|'.join(re.escape(x) for x in sorted(MEDICAL_AR,key=len,reverse=True))+r')|(?P<abbr>(?-i:[A-Z][A-Z0-9]{1,7}(?:-[A-Z0-9]{1,6})?)))(?![A-Za-z])'
  matches=list(re.finditer(pattern,text,flags=re.I));chunks=[];position=0;i=0
  while i<len(matches):
-  m=matches[i];start,end=m.span();term=MEDICAL_AR[m.group('term').lower()]
+  m=matches[i];start,end=m.span();term=MEDICAL_AR[m.group('term').lower()] if m.group('term') else m.group('abbr')
   if i+1<len(matches):
    following=matches[i+1];between=text[end:following.start()]
    if re.fullmatch(r'\s*(?:\(|,\s*also (?:called|known as)\s*)',between,re.I):
-    other=MEDICAL_AR[following.group('term').lower()]
+    other=MEDICAL_AR[following.group('term').lower()] if following.group('term') else following.group('abbr')
     if other.lower() not in term.lower():term+=' ('+other+')'
     end=following.end()
     if between.strip()=='(' and text[end:end+1]==')':end+=1
@@ -92,11 +101,12 @@ def numbers(s):
 def translate(text,target,scope,cancel=None):
  start=time.perf_counter();source='ar' if len(re.findall('[\u0600-\u06ff]',text))>len(re.findall('[A-Za-z]',text))*.5 else 'en'
  if source==target:return {'text':text,'translated':False,'cached':False,'elapsedMs':0}
- pair=source+'-'+target;key=hashlib.sha256((str(scope)+'|'+pair+'|'+VERSIONS[pair]+'|terminology-checked-units-v9|'+text).encode()).hexdigest()
+ pair=source+'-'+target;key=hashlib.sha256((str(scope)+'|'+pair+'|'+VERSIONS[pair]+'|terminology-checked-units-v13|'+text).encode()).hexdigest()
  cached=CACHE.execute('SELECT text FROM translations WHERE cache_key=?',(key,)).fetchone()
  if cached:return {'text':cached[0],'translated':True,'cached':True,'elapsedMs':(time.perf_counter()-start)*1000}
- segments=[x.strip() for x in re.split(r'(?<=[.!?؟])\s+|,\s+(?=(?:with|and with|at a|using|while)\b)',text) if x.strip()]
+ segments=[x.strip() for x in re.split(r'(?<!\b[A-Za-z]\.)(?<=[.!?؟])\s+|,\s+(?=(?:with|and with|at a|using|while)\b)',text) if x.strip()]
  result=' '.join(protected_sentence(get(pair),segment,target,cancel) for segment in segments)
+ if re.search(r'(?<!\w)([\w]+(?:\s+[\w]+){0,3})(?:\s+\1){2,}(?!\w)',result,re.I):raise ValueError('Translation contains a repeated phrase')
  if target=='ar':result=result.replace('عدد الدم الكامل','تعداد الدم الكامل')
  identifiers=re.findall(r'\b[A-Za-z]{1,12}[-_]\d+[A-Za-z0-9_-]*\b|\b[A-Z]{2,}_[A-Za-z0-9_]+\b',text)
  missing=[x for x in dict.fromkeys(identifiers) if x not in result]

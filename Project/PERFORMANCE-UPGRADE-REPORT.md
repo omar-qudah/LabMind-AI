@@ -1,3 +1,5 @@
+> Historical report. See [the final QA audit](../QA-Report.md) for the broader measured results and unresolved bilingual medical limitations.
+
 # LabMind AI performance, Identity and hybrid retrieval upgrade
 
 Deployment: second computer, D:\LabMind. Report date: 6 December 2026 (Asia/Amman). Port remains localhost:5103. No existing Luma/Folio source or unrelated SQL database was changed.

@@ -39,6 +39,16 @@ def search(db,models,embed,d,cache,revision):
  if mode!='keyword':
   t=time.perf_counter();v=embed([query],True)[0];embMs=(time.perf_counter()-t)*1000;t=time.perf_counter()
   sem=[{'vectorId':str(h.id),'documentId':h.payload['documentId'],'semanticScore':float(h.score)} for h in db.query_points('labmind',query=v,query_filter=filt,limit=n).points]
+  # Re-score the authorized lexical union with the same query vector.
+  # Both components of hybrid fusion must be measured for every candidate.
+  semantic_ids={x['vectorId'] for x in sem}
+  missing=[x['vectorId'] for x in lexical if x['vectorId'] not in semantic_ids] if mode=='hybrid' else []
+  if missing:
+   import numpy as np
+   for point in db.retrieve('labmind',ids=missing,with_vectors=True,with_payload=True):
+    vec=np.asarray(point.vector,dtype=np.float32);queryvec=np.asarray(v,dtype=np.float32)
+    cosine=float(np.dot(vec,queryvec)/(max(float(np.linalg.norm(vec)*np.linalg.norm(queryvec)),1e-12)))
+    sem.append({'vectorId':str(point.id),'documentId':point.payload['documentId'],'semanticScore':cosine})
   vectorMs=(time.perf_counter()-t)*1000
  t=time.perf_counter();merged={};maxlex=max([x['keywordRaw'] for x in lexical] or [1])
  for x in lexical:

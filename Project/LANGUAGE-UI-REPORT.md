@@ -1,3 +1,5 @@
+> Historical report. See [the final QA audit](../QA-Report.md) for the broader measured results and unresolved bilingual medical limitations.
+
 # LabMind 2.1: answer language, source precision and administration UI
 
 Implemented on the second computer only, under D:\LabMind. Existing application/database architecture, branding, localhost:5103, accounts, documents and original model weights are retained.

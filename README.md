@@ -1,5 +1,18 @@
 # LabMind AI
 
+## Final QA audit — 7 December 2026
+
+**Broad bilingual medical release acceptance did not pass.** This running academic demo must not be described as clinically validated or 95% accurate.
+
+See [QA-Report.md](QA-Report.md), [actual cases](QA-Cases.md), and [machine-readable results](QA-Results.json). The audit executed 280 primary case definitions plus functional/security/UI regressions. The main automated screen improved from 98/200 to 145/200, but the final strict source-based review found only 8/20 fully correct answers (6/10 English, 2/10 Arabic). Automated pattern/source presence is not factual accuracy. Rare medical terminology, Arabic relationships and wrong-purpose excerpts remain limitations.
+
+The final 20 source latency probes averaged 1.13 seconds (median 0.60, p95 3.04, maximum 3.96); this sample includes first translations and repeat requests and is not a universal guarantee. Four generated-mode probes averaged 21.69 seconds, with mean real first-token time 12.81 seconds. The original local models were retained. Source mode is the practical default; free-form generation remains slower and requires source verification.
+
+Current interface checks passed 24/24, including laptop/mobile sidebar visibility, conversation search, inline Remember me, sign-in actions, copy-handler content, real regeneration, sanitization and Arabic RTL. Existing administration checks passed 18/18. All original 209 active KB documents remain Ready, with 2,292 shared vectors and 2,294 total vectors including the two existing private uploads.
+
+Run start.bat on the second computer and open http://localhost:5103. Use Ctrl+F5 after this update. Reproducible scripts and the exact evaluation methodology are linked in the report. Older performance/language reports below describe earlier, narrower checks and do not supersede the final QA findings.
+
+
 Local laboratory document retrieval with **concise source-based answers in the question language** and optional **streamed local-model drafts**. The existing ASP.NET Core application, SQL Server database, documents, conversations and models are retained.
 
 Educational and technical use only. Retrieved text, model output and source citations are not independent clinical validation.

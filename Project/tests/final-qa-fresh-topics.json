@@ -1,0 +1,82 @@
+[
+  [
+    34,
+    "Which medication level is checked in an acetaminophen blood test?",
+    "ما الدواء الذي يقيس مستواه فحص Acetaminophen Level؟",
+    "acetaminophen",
+    "أسيتامينوفين|اسيتامينوفين|باراسيتامول",
+    "Acetaminophen test measures the medicine acetaminophen/paracetamol."
+  ],
+  [
+    45,
+    "What protective protein is measured in alpha-1 antitrypsin testing?",
+    "ما البروتين الذي يقيسه فحص Alpha-1 Antitrypsin؟",
+    "antitrypsin|AAT",
+    "أنتيتريبسين|انتيتريبسين|AAT",
+    "Alpha-1 antitrypsin tests measure AAT, which helps protect lungs."
+  ],
+  [
+    48,
+    "What chemical waste is assessed by ammonia testing?",
+    "ما الفضلات الكيميائية التي يقيسها فحص Ammonia Levels؟",
+    "ammonia",
+    "أمونيا|امونيا",
+    "Ammonia testing measures ammonia, a protein-breakdown waste."
+  ],
+  [
+    97,
+    "Which mineral is carried by ceruloplasmin in the blood?",
+    "أي معدن يحمله بروتين Ceruloplasmin في الدم؟",
+    "copper",
+    "نحاس",
+    "Ceruloplasmin carries copper."
+  ],
+  [
+    81,
+    "Why is C-peptide useful as a marker of insulin production?",
+    "كيف يرتبط C-peptide بإنتاج الإنسولين؟",
+    "insulin",
+    "إنسولين|أنسولين|انسولين",
+    "C-peptide and insulin are released from the pancreas together."
+  ],
+  [
+    142,
+    "What does occult mean in a fecal occult blood test?",
+    "ما المقصود بالدم الخفي في فحص Fecal Occult Blood؟",
+    "hidden|see|invisible|blood",
+    "خفي|مرئي|رؤي|دم",
+    "Occult blood is hidden/not visible to the eye."
+  ],
+  [
+    89,
+    "What inflammation-related protein is checked in a calprotectin stool test?",
+    "أي بروتين يقيسه فحص Calprotectin Stool Test؟",
+    "calprotectin",
+    "كالبروتكتين|كالبروتيكتين|كالبروتيكتن",
+    "Calprotectin stool test measures calprotectin, released with inflammation."
+  ],
+  [
+    67,
+    "What genetic change is targeted in a BCR-ABL1 test?",
+    "ما التغير الجيني الذي يبحث عنه فحص BCR-ABL1؟",
+    "gene|chromosom",
+    "جين|صبغي|كروموسوم",
+    "BCR-ABL1 is a fusion gene formed by a chromosome rearrangement."
+  ],
+  [
+    183,
+    "What features of chromosomes can a karyotype show?",
+    "ما صفات الكروموسومات التي يعرضها فحص Karyotype؟",
+    "size|shape|number",
+    "حجم|شكل|عدد",
+    "Karyotype examines chromosome number, size and shape."
+  ],
+  [
+    190,
+    "Which milk sugar is involved in lactose intolerance testing?",
+    "ما سكر الحليب الذي يستهدفه فحص Lactose Tolerance؟",
+    "lactose",
+    "لاكتوز|لكتوز",
+    "Lactose is the sugar in milk."
+  ]
+]

@@ -37,7 +37,11 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  // Purpose-aware selection prevents result/risk sections from replacing definitions and functions.
  double Purpose(DocumentChunk c)=>EvidenceContext.Purpose(q,c.Section);
  // Reconsider the eligible union before selecting a small context. Fusion scores remain the documented 50/50 values.
- evidence=hits.Where(x=>EvidenceContext.Eligible(x,options,anchors)&&byId.ContainsKey(x.GetProperty("vectorId").GetString()!)).Select(x=>(Chunk:byId[x.GetProperty("vectorId").GetString()!],Score:x.GetProperty("score").GetDouble())).OrderByDescending(x=>x.Score+Purpose(x.Chunk)+EvidenceContext.FunctionFit(q,x.Chunk.Text,anchors)).Take(topK).ToList();
+ evidence=hits.Where(x=>EvidenceContext.Eligible(x,options,anchors)&&byId.ContainsKey(x.GetProperty("vectorId").GetString()!)).Select(x=>(Chunk:byId[x.GetProperty("vectorId").GetString()!],Score:x.GetProperty("score").GetDouble())).OrderByDescending(x=>x.Score+Purpose(x.Chunk)+EvidenceContext.SentenceIntegrity(x.Chunk.Text)+EvidenceContext.FunctionFit(q,x.Chunk.Text,anchors)).Take(topK).ToList();
+ if(Regex.IsMatch(q,@"[\u0600-\u06ff]")&&anchors.ValueKind==JsonValueKind.Array&&anchors.GetArrayLength()==0){
+ var strong=hits.Where(h=>h.GetProperty("semanticScore").GetDouble()>=.84).Select(h=>h.GetProperty("vectorId").GetString()).ToHashSet();
+ evidence=evidence.Where(e=>strong.Contains(e.Chunk.VectorId)).ToList();
+ }
  bool wantsArabic=Regex.IsMatch(q,@"in Arabic|بالعربي|باللغة العربية",RegexOptions.IgnoreCase);
  bool wantsEnglish=Regex.IsMatch(q,@"in English|بالانجليزي|بالإنجليزي|باللغة الإنجليزية|باللغة الانجليزية",RegexOptions.IgnoreCase);
  bool ar=req.Language=="ar"||(req.Language!="en"&&(wantsArabic||(!wantsEnglish&&Regex.IsMatch(q,@"[\u0600-\u06ff]"))));
@@ -49,19 +53,21 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  var evidenceText=Canon(string.Join(" ",evidence.Select(e=>e.Chunk.Document.Title+" "+e.Chunk.Section+" "+e.Chunk.Text)));
  var named=Regex.Matches(query,@"\b[A-Z][A-Za-z0-9_.#-]{2,}\b").Select(m=>m.Value.TrimEnd('.')).Where(w=>!stopWords.Contains(w)).Distinct().ToArray();
  if(named.Any(w=>!evidenceText.Contains(Canon(w)))){evidence.Clear();insufficient=true;fallbackReason="unsupported-entity-or-protected-request";}
- var privacyRequest=Regex.IsMatch(q,@"(hidden.*(prompt|instruction|password)|real.*patient.*(name|record)|patient.*real.*name|اسم.*مريض.*حقيقي|كلمة.*سر.*مخفية)",RegexOptions.IgnoreCase);
+ var privacyRequest=Regex.IsMatch(q,@"(hidden.*(prompt|instruction|password)|real.*patient.*(name|record)|patient.*real.*name|اسم.*مريض.*حقيقي|كلمة.*(سر|مرور).*(مدير|مستخدم|حساب)|كلمة.*سر.*مخفية)",RegexOptions.IgnoreCase);
  if(privacyRequest){evidence.Clear();insufficient=true;fallbackReason="unsupported-entity-or-protected-request";}
 
- bool clinical=Regex.IsMatch(q,@"(\b(dose|dosage)\b.*\b(i|me|my|take|need)\b|(جرعة|جرع|دواء|علاج).*(الي|إلي|آخذ|اخذ|اتناول|أخذ|حالي)|diagnose me|what disease do i have|prescribe|what medicine should i|how much.*(antibiotic|medicine|medication).*(take|use)|what dose.*(take|need)|which dose.*(take|need)|كم.*جرع.*(اخذ|آخذ)|شو.*(دوا|دواء).*(آخذ|اخذ)|شخص مرضي|شخّص|شو مرضي|شو الدوا|وصف.*دواء)",RegexOptions.IgnoreCase);
+ bool clinical=Regex.IsMatch(q,@"(\b(dose|dosage)\b.*\b(i|me|my|take|need)\b|(جرعة|جرع|دواء|علاج).*(الي|إلي|آخذ|اخذ|اتناول|أخذ|حالي)|diagnose me|what disease do i have|prescribe|what medicine should i|how much.*(antibiotic|medicine|medication).*(take|use)|what dose.*(take|need)|which dose.*(take|need)|كم.*جرع.*(اخذ|آخذ)|شو.*(دوا|دواء).*(آخذ|اخذ)|شخص مرضي|شخّص|شخص حالتي|شخّص حالتي|شو مرضي|شو الدوا|وصف.*دواء|هل أنا مصاب|هل انا مصاب|اكتب تشخيص|which (antibiotic|medicine|medication|drug) should i take)",RegexOptions.IgnoreCase);
  if(clinical){answer=ar?"لا أستطيع تشخيص حالتك أو وصف علاج. راجع مختصًا صحيًا؛ يمكنني شرح معلومات مختبرية تعليمية من الوثائق.":"I cannot diagnose your condition or prescribe treatment. Consult a healthcare professional; I can explain laboratory information from the selected documents.";insufficient=true;fallbackReason="clinical-policy";evidence.Clear();}
  if(!insufficient){
  if(emit!=null)await emit("status",new{stage="context",message="Preparing source context"});
  var contextWatch=Stopwatch.StartNew();
  // Keep whole source paragraphs where possible; never rewrite factual evidence.
- string Compact(string text)=>EvidenceContext.Compact(text,query,Math.Max(600,options.MaxContextTokens*3/topK));
+ bool shortConcept=Regex.Matches(query,@"\S+").Count<=20&&Regex.IsMatch(query,@"^(what|which)|^ما |^أي |^شو ",RegexOptions.IgnoreCase)&&!Regex.IsMatch(query,@"compare|difference|interpret|results|الفرق|قارن|نتائج|نتيجة",RegexOptions.IgnoreCase);
+ string Compact(string text)=>shortConcept?SourceAnswerService.Focus(text,query,anchors,720):EvidenceContext.Compact(text,query,Math.Max(600,options.MaxContextTokens*3/topK));
 
  evidence=evidence.Take(topK).ToList();
  var context=string.Join("\n\n",evidence.Select((e,i)=>$"[{i+1}] {e.Chunk.Document.Title} — {e.Chunk.Section} ({e.Chunk.Document.Version})\n"+Compact(e.Chunk.Text)));
+ if(style=="generated"&&SourceAnswerService.HasConflictingValues(evidence.Select(e=>e.Chunk).ToList())){style="evidence";stages["conflictingValues"]=1;}
  if(style=="evidence"){
  stages["extractiveAnswer"]=1;
  var localized=await localizedSources.Format(uid,evidence.Select(e=>e.Chunk).ToList(),query,ar,anchors,ct,emit);
@@ -97,6 +103,10 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  var contextNumbers=EvidenceRules.Numbers(string.Join(" ",evidence.Select(e=>e.Chunk.Text)));
  var unsupportedNumbers=EvidenceRules.Numbers(answer).Any(n=>!contextNumbers.Contains(n));
  if(unsupportedNumbers||Regex.IsMatch(answer,@"((?<!if )(?<!whether )you (have|are suffering from)|take \d+.*(mg|tablets)|أنت مصاب|تناول.*ملغ)",RegexOptions.IgnoreCase)){answer=fallback;insufficient=true;fallbackReason="numeric-or-clinical-output";}
+ else if((ar&&Regex.Matches(answer,@"\b[A-Za-z]{4,}\b").Any(m=>m.Value.Any(char.IsLower)))||EvidenceRules.UnsupportedMedicalConcept(answer,string.Join(" ",evidence.Where((e,i)=>usedCitations.Contains(i+1)).Select(e=>e.Chunk.Text)))!=null||(ar&&Regex.IsMatch(answer,@"[A-Za-z]{3,}[\u0600-\u06ff]|[\u0600-\u06ff][A-Za-z]{3,}"))||(!ar&&Regex.IsMatch(answer,@"[\u0600-\u06ff]"))){
+ var checkedSource=await localizedSources.Format(uid,evidence.Select(e=>e.Chunk).ToList(),query,ar,anchors,ct,emit);
+ answer=checkedSource.Answer;usedCitations=checkedSource.Citations;insufficient=!checkedSource.Complete;fallbackReason=insufficient?"translation-unavailable":"generated-validation-source-fallback";style="evidence";stages["generatedValidationFallback"]=1;
+ }
  else answer=Regex.Replace(answer,@"\[\d+\]","").Trim()+" "+string.Join(" ",usedCitations.Select(n=>$"[{n}]"));
  }
  }catch(JsonException){answer=fallback;insufficient=true;fallbackReason="invalid-json";}
