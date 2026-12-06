@@ -67,3 +67,6 @@ Automatic approval review rejected the browser-opening launcher with “blocked 
 
 
 Final live Arabic check: HTTP services 5101, 5102 and 5103 returned 200. The final red-blood-cell response correctly mentioned oxygen transport but incorrectly claimed oxygen production. This is a factual generation failure. No 80% accuracy claim is supported; source citations do not guarantee factual correctness. Final request took about 125 seconds. The application remains running at the owner's request to stop extended work for submission.
+
+
+December 6, 2026: this historical report is superseded for current runtime/authentication/performance behavior by PERFORMANCE-UPGRADE-REPORT.md. The earlier generation failures remain historical evidence, not current accuracy claims.

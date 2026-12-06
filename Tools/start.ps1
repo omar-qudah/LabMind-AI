@@ -12,7 +12,7 @@ $sql=New-Object System.Data.SqlClient.SqlConnection($config.ConnectionStrings.La
 try{$sql.Open()}finally{$sql.Dispose()}
 foreach($name in @('LabMind-Worker','LabMind-LLM','LabMind-App')){
  $task=Get-ScheduledTask -TaskName $name -ErrorAction Stop
- if($task.State -ne 'Running'){Start-ScheduledTask -TaskName $name}
+ if($task.State -eq 'Disabled'){Enable-ScheduledTask -TaskName $name | Out-Null};if($task.State -ne 'Running'){Start-ScheduledTask -TaskName $name}
 }
 $ready=$false
 for($i=0;$i -lt 90;$i++){
@@ -20,4 +20,12 @@ for($i=0;$i -lt 90;$i++){
  Start-Sleep 2
 }
 if(-not $ready){throw 'Services not ready. See D:\LabMind\Logs and run health-check.bat.'}
+
+# Genuine warm-up; private service credentials never leave loopback.
+if(-not $config.LowMemoryMode){
+ $wh=@{'X-Worker-Key'=$config.WorkerToken}
+ $worker=Invoke-RestMethod http://127.0.0.1:5113/health -Headers $wh -TimeoutSec 10
+ if(-not $worker.embeddingLoaded){Invoke-RestMethod http://127.0.0.1:5113/warmup -Method Post -ContentType 'application/json' -Body '{}' -Headers $wh -TimeoutSec 90 | Out-Null}
+}
+
 Write-Output 'LabMind AI ready. Open http://localhost:5103 in your browser.'

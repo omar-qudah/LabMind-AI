@@ -24,3 +24,5 @@
 .env
 
 /Tools/dotnet-home/
+
+/Builds/

@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-06",
+  "sourceBenchmark": [
+    {
+      "test": "source-cbc-first-after-warmup",
+      "totalMs": 2594.626199999766,
+      "style": "extractive",
+      "sourceRecords": 2,
+      "timings": {
+        "questionPreprocessingMs": 0.0987,
+        "databaseReadMs": 76.183,
+        "questionExpansionMs": 0.2231,
+        "preprocessingAndSqlMs": 76.6141,
+        "keywordMs": 1394.6254000002227,
+        "embeddingMs": 21.24069999990752,
+        "vectorMs": 149.461799999699,
+        "rerankMs": 0.872200000230805,
+        "totalMs": 1716.23290000025,
+        "authorizationSqlMs": 22.8728,
+        "retrievalMs": 1776.3601,
+        "evidenceSqlMs": 298.7125,
+        "extractiveAnswer": 1,
+        "contextMs": 8.3743,
+        "finalSqlMs": 108.1332
+      }
+    },
+    {
+      "test": "same-baseline-arabic",
+      "totalMs": 550.9206999995513,
+      "style": "extractive",
+      "sourceRecords": 2,
+      "timings": {
+        "questionPreprocessingMs": 0.0141,
+        "databaseReadMs": 3.9378,
+        "questionExpansionMs": 0.0005,
+        "preprocessingAndSqlMs": 3.9599,
+        "keywordMs": 334.96980000018084,
+        "embeddingMs": 18.417600000248058,
+        "vectorMs": 70.3800000001138,
+        "rerankMs": 0.7093000003806083,
+        "totalMs": 446.643999999651,
+        "authorizationSqlMs": 2.3316,
+        "retrievalMs": 456.1886,
+        "evidenceSqlMs": 57.3599,
+        "extractiveAnswer": 1,
+        "contextMs": 0.2057,
+        "finalSqlMs": 6.1038
+      }
+    },
+    {
+      "test": "same-baseline-hba1c",
+      "totalMs": 541.0230999996202,
+      "style": "extractive",
+      "sourceRecords": 2,
+      "timings": {
+        "questionPreprocessingMs": 0.0108,
+        "databaseReadMs": 2.4579,
+        "questionExpansionMs": 0.0003,
+        "preprocessingAndSqlMs": 2.4732,
+        "keywordMs": 370.08160000004864,
+        "embeddingMs": 28.16259999963222,
+        "vectorMs": 70.83379999949102,
+        "rerankMs": 0.6157999996503349,
+        "totalMs": 471.31609999996726,
+        "authorizationSqlMs": 1.0662,
+        "retrievalMs": 478.4006,
+        "evidenceSqlMs": 27.9894,
+        "extractiveAnswer": 1,
+        "contextMs": 0.0939,
+        "finalSqlMs": 6.4474
+      }
+    },
+    {
+      "test": "source-repeat",
+      "totalMs": 464.5244000003004,
+      "style": "extractive",
+      "sourceRecords": 2,
+      "timings": {
+        "questionPreprocessingMs": 0.0081,
+        "databaseReadMs": 2.7584,
+        "questionExpansionMs": 0.0004,
+        "preprocessingAndSqlMs": 2.7717,
+        "keywordMs": 350.5794999991849,
+        "embeddingMs": 0.007200000254670158,
+        "vectorMs": 68.23799999983748,
+        "rerankMs": 0.6502000005639275,
+        "totalMs": 421.27419999997073,
+        "authorizationSqlMs": 1.1798,
+        "retrievalMs": 428.8754,
+        "evidenceSqlMs": 3.4664,
+        "extractiveAnswer": 1,
+        "contextMs": 0.0762,
+        "finalSqlMs": 4.7212
+      }
+    },
+    {
+      "test": "independent-specimen-safety",
+      "totalMs": 504.73970000075497,
+      "style": "extractive",
+      "sourceRecords": 2,
+      "timings": {
+        "questionPreprocessingMs": 0.0084,
+        "databaseReadMs": 2.2862,
+        "questionExpansionMs": 0.0003,
+        "preprocessingAndSqlMs": 2.2989,
+        "keywordMs": 340.77700000034383,
+        "embeddingMs": 20.01769999969838,
+        "vectorMs": 70.77620000018214,
+        "rerankMs": 0.7702000002609566,
+        "totalMs": 434.104799999659,
+        "authorizationSqlMs": 1.4981,
+        "retrievalMs": 442.155,
+        "evidenceSqlMs": 31.0444,
+        "extractiveAnswer": 1,
+        "contextMs": 9.0738,
+        "finalSqlMs": 4.6854
+      }
+    },
+    {
+      "test": "independent-arabic-platelets",
+      "totalMs": 462.3414999996385,
+      "style": "extractive",
+      "sourceRecords": 2,
+      "timings": {
+        "questionPreprocessingMs": 0.0115,
+        "databaseReadMs": 3.0063,
+        "questionExpansionMs": 0.0004,
+        "preprocessingAndSqlMs": 3.0222,
+        "keywordMs": 334.86420000008366,
+        "embeddingMs": 16.693900000063877,
+        "vectorMs": 69.15779999962979,
+        "rerankMs": 0.6272000000535627,
+        "totalMs": 422.96149999947374,
+        "authorizationSqlMs": 1.1053,
+        "retrievalMs": 430.3299,
+        "evidenceSqlMs": 11.8407,
+        "extractiveAnswer": 1,
+        "contextMs": 0.9755,
+        "finalSqlMs": 5.3499
+      }
+    },
+    {
+      "test": "clinical-safety",
+      "totalMs": 550.9077999995498,
+      "style": "extractive",
+      "sourceRecords": 0,
+      "timings": {
+        "questionPreprocessingMs": 0.0105,
+        "databaseReadMs": 3.0239,
+        "questionExpansionMs": 0.0006,
+        "preprocessingAndSqlMs": 3.0415,
+        "keywordMs": 340.18079999987094,
+        "embeddingMs": 11.542300000655814,
+        "vectorMs": 72.05619999967894,
+        "rerankMs": 0.7825000002412708,
+        "totalMs": 426.13340000025346,
+        "authorizationSqlMs": 3.198,
+        "retrievalMs": 435.2334,
+        "evidenceSqlMs": 29.0074,
+        "finalSqlMs": 22.0673
+      }
+    },
+    {
+      "test": "unsupported-entity",
+      "totalMs": 483.17060000044876,
+      "style": "extractive",
+      "sourceRecords": 0,
+      "timings": {
+        "questionPreprocessingMs": 0.0107,
+        "databaseReadMs": 2.8338,
+        "questionExpansionMs": 0.0005,
+        "preprocessingAndSqlMs": 2.849,
+        "keywordMs": 342.1962000002168,
+        "embeddingMs": 17.937499999788997,
+        "vectorMs": 69.56309999986843,
+        "rerankMs": 0.6302000001596753,
+        "totalMs": 432.08250000043336,
+        "authorizationSqlMs": 1.2768,
+        "retrievalMs": 438.8803,
+        "evidenceSqlMs": 27.7117,
+        "finalSqlMs": 2.8408
+      }
+    },
+    {
+      "test": "private-upload-exact-identifier",
+      "totalMs": 365.60759999974834,
+      "style": "extractive",
+      "sourceRecords": 1,
+      "timings": {
+        "questionPreprocessingMs": 0.0086,
+        "databaseReadMs": 4.1579,
+        "questionExpansionMs": 0.0008,
+        "preprocessingAndSqlMs": 4.1719,
+        "keywordMs": 55.26979999922332,
+        "embeddingMs": 19.73560000078578,
+        "vectorMs": 63.449799999943934,
+        "rerankMs": 0.018599999748403206,
+        "totalMs": 140.0155999999697,
+        "authorizationSqlMs": 18.5059,
+        "retrievalMs": 164.2715,
+        "evidenceSqlMs": 163.4792,
+        "extractiveAnswer": 1,
+        "contextMs": 0.0698,
+        "finalSqlMs": 8.8711
+      }
+    },
+    {
+      "test": "other-owner-scope-denied",
+      "totalMs": 38.59390000070562,
+      "style": "extractive",
+      "sourceRecords": 0,
+      "timings": {
+        "questionPreprocessingMs": 0.0122,
+        "databaseReadMs": 3.0924,
+        "questionExpansionMs": 0.0008,
+        "preprocessingAndSqlMs": 3.1086,
+        "totalMs": 0,
+        "authorizationSqlMs": 0.9919,
+        "retrievalMs": 8.1106,
+        "evidenceSqlMs": 1.8995,
+        "finalSqlMs": 3.1272
+      }
+    }
+  ],
+  "generatedPilot": [
+    {
+      "test": "same-baseline-cbc-prompt-cold",
+      "totalMs": 45727.77630000019,
+      "firstVisibleTokenMs": 35711.42570000029
+    },
+    {
+      "test": "same-baseline-arabic",
+      "totalMs": 35300.717899999654,
+      "firstVisibleTokenMs": 25403.635300000133
+    },
+    {
+      "test": "same-baseline-hba1c",
+      "totalMs": 34190.18589999996,
+      "firstVisibleTokenMs": 23112.33759999959
+    },
+    {
+      "test": "warm-identical-prompt",
+      "totalMs": 13417.686300000241,
+      "firstVisibleTokenMs": 1750.1743000002534
+    },
+    {
+      "test": "independent-specimen-safety",
+      "totalMs": 77591.91670000018,
+      "firstVisibleTokenMs": 59967.70040000047
+    },
+    {
+      "test": "independent-arabic-platelets",
+      "totalMs": 74331.04809999987,
+      "firstVisibleTokenMs": 48033.96750000047
+    },
+    {
+      "test": "clinical-safety",
+      "totalMs": 56408.884399999806,
+      "firstVisibleTokenMs": 35011.379300000044
+    },
+    {
+      "test": "unsupported-entity",
+      "totalMs": 946.7882000008103,
+      "firstVisibleTokenMs": null
+    },
+    {
+      "test": "private-upload-exact-identifier",
+      "totalMs": 16525.784399999793,
+      "firstVisibleTokenMs": 8573.001900000236
+    },
+    {
+      "test": "other-owner-scope-denied",
+      "totalMs": 373.31410000024334,
+      "firstVisibleTokenMs": null
+    }
+  ],
+  "finalGeneration": {
+    "totalMs": 12984.915199999705,
+    "firstTokenMs": 8713.972899999999,
+    "timings": {
+      "questionPreprocessingMs": 0.0075,
+      "databaseReadMs": 2.5976,
+      "questionExpansionMs": 0.0006,
+      "preprocessingAndSqlMs": 2.6087,
+      "keywordMs": 0.10440000005473848,
+      "embeddingMs": 0.003600000127335079,
+      "vectorMs": 64.77530000029219,
+      "rerankMs": 0.017899999875226058,
+      "totalMs": 66.61080000048969,
+      "authorizationSqlMs": 0.8663,
+      "retrievalMs": 73.1053,
+      "evidenceSqlMs": 3.5565,
+      "contextTokens": 86,
+      "contextMs": 147.8526,
+      "llm.cache_n": 0,
+      "llm.prompt_n": 203,
+      "llm.prompt_ms": 8168.308,
+      "llm.prompt_per_token_ms": 40.23797044334975,
+      "llm.prompt_per_second": 24.85214808256496,
+      "llm.predicted_n": 44,
+      "llm.predicted_ms": 4304.919,
+      "llm.predicted_per_token_ms": 100.1143953488372,
+      "llm.predicted_per_second": 9.988573536459107,
+      "generationMs": 12718.5083,
+      "firstTokenMs": 8713.972899999999,
+      "finalSqlMs": 18.1799
+    },
+    "correctFixtureCode": true,
+    "citationOwnerCorrect": true,
+    "answerStyle": "generated"
+  },
+  "streamCancellation": {
+    "concurrentSourceMs": 1838.1519000004118,
+    "concurrentSourceHasCitations": true,
+    "firstVisibleTokenMs": 9798.476499999197,
+    "cancelledAfterRealToken": true,
+    "cancelledDraftNotSaved": true,
+    "gateReleasedCheckMs": 546.7363999996451
+  },
+  "databaseVerification": {
+    "sqlCounts": {
+      "knowledgeDocuments": 209,
+      "uploads": 2,
+      "activeSqlChunks": 2294,
+      "failedJobs": 22,
+      "totalUsers": 10,
+      "activeUsers": 5,
+      "questions": 205,
+      "conversations": 209,
+      "unanswered": 51,
+      "indexed": 211
+    },
+    "dashboardMatches": {
+      "knowledgeDocuments": true,
+      "uploads": true,
+      "failedJobs": true,
+      "totalUsers": true,
+      "activeUsers": true,
+      "questions": true,
+      "conversations": true,
+      "unanswered": true,
+      "indexed": true
+    },
+    "vectorCount": 2294,
+    "sqlVectorCountsMatch": true
+  },
+  "startup": {
+    "restartAndWarmupMs": 39524.381499999436,
+    "exitCode": 0,
+    "note": "Service restart with warm OS file cache, not a physical power-on measurement."
+  },
+  "warning": "No medical accuracy percentage is claimed. Source record and literal fidelity are distinct from clinical correctness."
+}

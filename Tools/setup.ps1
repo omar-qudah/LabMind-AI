@@ -12,7 +12,7 @@ foreach($d in 'Project','Models','Documents','Uploads','VectorDatabase','SQLData
 if(-not(Get-Command dotnet -ErrorAction SilentlyContinue)){& D:\LabMind\Tools\bootstrap-dotnet.ps1}
 if(-not(dotnet --list-sdks | Select-String '^8\.')){& D:\LabMind\Tools\bootstrap-dotnet.ps1}
 if(-not(Test-Path "$root\private.settings.json")){
- $cfg=@{ModelPath="D:\LabMind\Models\Qwen3-1.7B-Q4_K_M.gguf";ModelName="Qwen3-1.7B Q4_K_M - local CPU, staged memory";ModelContextTokens=3072;LowMemoryMode=$true;DebugPublicKnowledge=$false;ConnectionStrings=@{LabMind="Server=$SqlInstance;Database=LabMindDB;Integrated Security=True;TrustServerCertificate=True;Encrypt=True;"};WorkerToken=([guid]::NewGuid().ToString('N')+[guid]::NewGuid().ToString('N'));LlmToken=([guid]::NewGuid().ToString('N')+[guid]::NewGuid().ToString('N'))}
+ $cfg=@{ModelPath="D:\LabMind\Models\Qwen3-1.7B-Q4_K_M.gguf";ModelName="Qwen3-1.7B Q4_K_M - local CPU, staged memory";ModelContextTokens=3072;LowMemoryMode=$false;DebugPublicKnowledge=$false;ConnectionStrings=@{LabMind="Server=$SqlInstance;Database=LabMindDB;Integrated Security=True;TrustServerCertificate=True;Encrypt=True;"};WorkerToken=([guid]::NewGuid().ToString('N')+[guid]::NewGuid().ToString('N'));LlmToken=([guid]::NewGuid().ToString('N')+[guid]::NewGuid().ToString('N'))}
  $cfg|ConvertTo-Json -Depth 5|Set-Content "$root\private.settings.json" -Encoding UTF8
 }
 icacls.exe "$root\private.settings.json" /inheritance:r /grant:r '*S-1-5-32-544:F' '*S-1-5-18:F' "$($env:USERDOMAIN)\$($env:USERNAME):F" | Out-Null

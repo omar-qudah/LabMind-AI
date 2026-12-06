@@ -1,200 +1,156 @@
 # LabMind AI
 
-A local, document-grounded laboratory knowledge assistant for Windows. ASP.NET Core, SQL Server, multilingual embeddings, persistent Qdrant, and a Hugging Face language model run on the same computer. This is a genuine retrieval-and-generation application, not a predefined FAQ chatbot.
+Local laboratory document retrieval with **fast original-source answers** and optional **streamed local-model drafts**. The existing ASP.NET Core application, SQL Server database, documents, conversations and models are retained.
 
-**Educational and technical use only. This application is not clinically validated and must not be used to diagnose, prescribe, or replace laboratory procedures or professional judgment.**
+Educational and technical use only. Retrieved text, model output and source citations are not independent clinical validation.
 
-## Open the application
-
-On the configured computer:
+## Start on the configured computer
 
 ```powershell
 cd D:\LabMind
 .\start.bat
 ```
 
-Open **http://localhost:5103** manually. The bootstrap administrator credentials are in `D:\LabMind\admin-access.txt`; keep that file private and change the password from the account menu. New accounts are created by an administrator. There is no public default password.
+After the services finish warming up, open **http://localhost:5103** manually. Initial administrator credentials remain in the private `D:\LabMind\admin-access.txt` file. There is no public default password. Users can register; registration always assigns the **User** role.
 
-`stop.bat` stops verified LabMind tasks and processes only. It leaves SQL Server, Luma (5101), Folio (5102), and other applications running. `health-check.bat` reports service readiness. After Windows restarts, sign in to the configured Windows account and run `start.bat` again.
+Administration: **http://localhost:5103/admin.html**. After restarting Windows, sign in to the configured Windows account and run `start.bat` again. SQL records, uploaded files and vectors persist on D.
 
-Automatic browser opening was excluded after automatic approval review rejected that launcher. Starting the services and opening the URL manually are separate steps.
+`stop.bat` stops verified LabMind processes only. It does not stop SQL Server or modify Luma/Folio. `health-check.bat` checks the local services. Normal startup does not download dependencies again.
+
+## Answer styles and measured speed
+
+- **Source answer · fast** is the default. It returns literal indexed passages with server-built citations, without LLM paraphrasing. It supports Arabic/English queries and original Arabic uploads. An English source remains English, including for an Arabic question; the Arabic introduction identifies this explicitly.
+- **Generated draft · slower** uses the unchanged local Qwen model. Actual SSE tokens are relayed while the model generates them. The UI labels live text as a draft, then replaces it after citation/numeric/safety checks. Stop cancels inference and discards the unverified draft.
+- Searching, context preparation, generation and validation status events reflect actual work. Completed answers are never animated to imitate generation.
+
+On the configured i5-3470 / 8GB CPU-only computer, the final ten-case source benchmark returned in **0.04–2.60 seconds after warm-up**. This is extractive retrieval, **not a five-second LLM claim**. A final short generated file answer took **12.98 seconds**, with an internally measured first token at **8.71 seconds**. Longer generated answers can take considerably longer.
+
+See [the detailed performance and implementation report](Project/PERFORMANCE-UPGRADE-REPORT.md) for baseline comparisons, timing stages, test definitions, hardware pressure and remaining limitations.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  UI[Browser on localhost:5103] --> API[ASP.NET Core 8 API]
-  API --> SQL[(SQL Server: LabMindDB)]
-  API --> Worker[Local Python worker :5113]
-  Worker --> E5[Multilingual E5 INT8 embeddings]
-  Worker --> Qdrant[(Persistent Qdrant local mode)]
-  API --> Llama[llama.cpp :5114]
-  Llama --> Qwen[Qwen3 1.7B Q4_K_M]
+ UI[Browser :5103] --> API[ASP.NET Core 8]
+ API --> SQL[(LabMindDB)]
+ API --> Worker[Python worker :5113]
+ Worker --> BM25[Scoped BM25 index]
+ Worker --> E5[Multilingual E5 INT8]
+ E5 --> Qdrant[(Persistent Qdrant local mode)]
+ API --> Extract[Original source answer]
+ API --> Llama[llama.cpp :5114]
+ Llama --> Qwen[Qwen3 1.7B Q4_K_M]
 ```
 
-The API handles authentication, ownership, uploads, conversations, SQL records, and orchestration. A serialized Python worker performs extraction, token-aware chunking, embeddings, and Qdrant operations. Only authorized, ready SQL records can be used after vector retrieval; ownership is checked again before generation. The local LLM generates the answer from retrieved passages. Citation titles, URLs, pages, sections, and passages are built by the server from real records.
+The API validates users, sessions, ownership, knowledge mode and document state. It passes only authorized active/Ready document IDs to retrieval, then rechecks the returned evidence against SQL. The Python worker handles extraction, ingestion embeddings, BM25 and Qdrant. Documents are embedded during ingestion/reindexing, never again for each question.
 
-Code is organized into `Project/Controllers`, `Services`, `Repositories`, `Models`, `Migrations`, `wwwroot`, and `tests`. EF Core provides the unit of work and relational persistence.
+The optional local generator receives bounded evidence and a small amount of relevant conversation context. Source titles, URLs, pages, sections and text always come from authorized SQL records.
 
-## Configured hardware and models
+### Models and runtime
 
-The deployment computer has an Intel Core i5-3470 (4 cores, AVX), approximately 8GB RAM, and integrated Intel HD graphics. It has no NVIDIA/CUDA GPU. Shared graphics memory is not treated as dedicated usable CUDA VRAM.
+- Generation: [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [Q4_K_M conversion](https://huggingface.co/bartowski/Qwen_Qwen3-1.7B-GGUF), 1,282,439,584 bytes; original Apache-2.0.
+- Embeddings: [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), [Xenova ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small), 118,308,185-byte INT8 model; original MIT; 384 dimensions.
+- llama.cpp b12948: CPU, four threads, one generation slot, 3,072-token context, batch 256 / microbatch 128, resident model and prompt-prefix caching.
+- ONNX Runtime CPU: resident tokenizer/session, two intra-op threads. Startup warms the embedding model.
+- Keep `LowMemoryMode=false` with this resident startup configuration.
 
-- **Generation:** [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [bartowski Q4_K_M conversion](https://huggingface.co/bartowski/Qwen_Qwen3-1.7B-GGUF), 1,282,439,584 bytes, original Apache-2.0 license.
-- **Embeddings:** [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), [Xenova ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small), INT8 ONNX weights 118,308,185 bytes, original MIT license; 384 dimensions and a 512-token input limit.
-- **Inference:** official llama.cpp Windows CPU build b12948, four generation threads at below-normal priority, one inference slot, 3,072-token context, CPU-only execution.
-- **Embedding runtime:** ONNX Runtime CPU, two intra-op threads, batching of two passages.
+No model replacement, training, paid API or cloud AI inference was introduced. See [model provenance](Project/model-provenance.json). The legacy i5 and limited free RAM still constrain generation; unavailable GPU/VRAM measurements are not invented.
 
-The initial 0.6B model failed Arabic checks. The selected 1.7B model uses staged loading: embeddings and generation run in separate memory phases, and llama.cpp unloads the model on idle. Larger 4B/8B models were not downloaded. This choice limits reasoning, completeness, and Arabic fluency. See the actual evaluation report rather than assuming medical accuracy from model size or retrieval scores.
+## Hybrid retrieval
 
-Model revisions, upstream weight hashes, and verified local hashes are recorded in `Project/model-provenance.json`. No model training, fine-tuning, paid API, OpenAI API, or external model inference is used.
+Default ranking:
 
-## D-drive storage
+```text
+score = 0.50 × normalized BM25 + 0.50 × normalized semantic
+normalized BM25 = scoped BM25 / highest candidate BM25
+normalized semantic = clamp((E5 cosine - 0.50) / 0.50, 0, 1)
+```
 
-Everything added for LabMind is rooted at `D:\LabMind`:
+Both methods operate on the same authorized document IDs. Their candidate union is deduplicated by vector ID and retains one-method matches. Raw BM25 and cosine values are never added directly. Keyword-only and semantic-only modes are available.
 
-| Directory | Contents |
+Arabic normalization folds diacritics and alef variants. Curated bilingual medical aliases and exact equipment identifiers expand queries; these are terminology labels, **not stored FAQ answers**. Explicit topic guards reject passages missing the requested recognized concepts. Purpose selection favors relevant definition/function/preparation/result sections after fusion; it does not change the displayed fusion formula.
+
+The normal semantic threshold remains 0.77. Hybrid mode also accepts strong lexical evidence when normalized BM25 is at least 0.90 and every recognized concept/identifier occurs in the authorized passage. A separate test verifies this lexical-only path without lowering the semantic threshold.
+
+Query embedding caches are bounded and keyed by user. Corpus caches include user, authorized IDs and vector revision. Document mutations invalidate corpus caches; authorization is reapplied on every request. Rankings/settings are recomputed, and no final answers or private conversations are cached across users.
+
+Terminology reference resources: [NLM MeSH](https://www.nlm.nih.gov/mesh/meshhome.html), [MedlinePlus Arabic resources](https://medlineplus.gov/languages/arabic.html). No third-party translated leaflet or new MeSH dataset was copied in this upgrade.
+
+## Identity, permissions and recovery
+
+ASP.NET Core Identity `UserManager`, password policies and data-protected reset tokens use a custom store over the existing Users table. Existing compatible PBKDF2 hashes, IDs and roles are preserved.
+
+- Sign in/up/out, Remember Me, profile editing and password changes.
+- Expiring cookie sessions, security stamps, individual/all-session revocation and last-login tracking.
+- Login throttling and temporary account lockout after five failed attempts.
+- Administrator account creation, profile/access/role editing and suspension.
+- Transactional protection for the last active administrator.
+- Permission changes invalidate existing sessions.
+- Offline recovery: an administrator issues a private, single-use reset link that expires after 30 minutes. No SMTP server or email verification service is configured; the application does not claim to send recovery emails.
+
+Regular users can access their own conversations and uploads plus active shared knowledge. Backend authorization applies independently of frontend visibility. Administrative analytics/debugging exclude private document passages and conversation/question text by default.
+
+HTTP-only SameSite cookies, custom-header/origin CSRF checks, EF parameterization, HTML sanitization, CSP, upload validation, private service keys and bounded chat concurrency remain enabled. Deployment is bound to localhost; expose it elsewhere only with an appropriate separate hosting/security configuration.
+
+## Administration
+
+The separate responsive light/dark administration layout includes:
+
+Overview; Users; Roles and Permissions; Knowledge Base; Document Management; Indexing Jobs; Usage Analytics; User Feedback; Unanswered Questions; RAG Settings; Retrieval Testing; System Monitoring; Audit Logs.
+
+User management supports search/filter/sort/pagination, edits, suspension, reset links and session revocation. Shared document management supports metadata, activation/deactivation, deletion, reindexing and retrying failed documents. Vector counts are read from Qdrant. Deactivation removes vectors; reactivation queues indexing.
+
+Charts use actual SQL records and UTC date filters. Definitions are returned by the analytics API. Existing registration dates that were not recorded remain unknown. Historical failures include attempts later retried/deleted. Source and generated response averages are displayed separately. Answered/unanswered charts are request outcomes, not measured medical accuracy.
+
+Monitoring reports model/service health, CPU/RAM/storage, vectors, jobs and actual request/inference timings. Unsupported GPU/VRAM values are unavailable. There is no expensive continuous inference monitor.
+
+RAG settings are SQL-backed and validated: answer style, search mode, equal/default weights, candidates, TopK, relevance thresholds, context/output limits, history, timeout, temperature, caching and streaming. Weights must sum to one. Model tokenization enforces generated-context limits.
+
+## Documents, data and storage
+
+The existing shared corpus contains **209 active knowledge documents**. Existing private uploads and database history are preserved. See [source metadata](Project/knowledge-sources.json), [data licenses](Project/DATA-LICENSE.md) and the historical implementation report for acquisition details.
+
+Supported uploads: searchable PDF, DOCX, XLSX, TXT, Markdown, HTML and CSV. Limits: 30MB/file, ten files/batch, 60MB/request. Scanned PDFs need a text layer; OCR is not included. Complex/rotated tables and some PDF layouts can extract imperfectly.
+
+All project additions are under `D:\LabMind`:
+
+| Path | Contents |
 |---|---|
-| Project | ASP.NET source, frontend, migrations, tests, documentation |
-| Models | One GGUF LLM and one multilingual ONNX embedding model |
-| Documents | Original acquired sources, provenance manifest, extracted chunks |
-| Uploads | Files isolated under each user's numeric ID |
-| VectorDatabase | Persistent Qdrant local-mode data |
-| SQLData | LabMindDB MDF and LDF |
-| Tools | Portable llama.cpp, EF tool, setup and management scripts |
-| Python | Project-specific portable CPython and libraries |
-| Cache | Hugging Face, pip, NuGet, Python bytecode, data-protection keys |
-| Temp | Project process temporary files and private test state |
-| Logs | Service logs and actual test results |
-| Backups | Private SQL backups |
+| Project | Source, frontend, migrations, tests, reports |
+| Models | GGUF and ONNX weights |
+| Documents / Uploads | Acquired originals, extracted text, private uploads |
+| VectorDatabase | Persistent Qdrant data |
+| SQLData | LabMindDB MDF/LDF |
+| Tools / Python | Portable runtimes and management scripts |
+| Cache / Temp / Logs | Dependency/model caches, temporary files, diagnostics |
+| Backups | Private pre-upgrade SQL/application backups |
+| Builds | Ignored deployment staging |
 
-`environment.ps1` sets project-specific HF_HOME, HF_HUB_CACHE, PIP_CACHE_DIR, NUGET_PACKAGES, TEMP, TMP, PYTHONPYCACHEPREFIX, and DOTNET_CLI_HOME. No Docker Desktop or WSL was installed. Existing SQL Server, .NET, Git, and other working projects are reused. Portable Python 3.12 was added on D because it provides a stable binary runtime for these inference packages; the existing Python 3.14 installation was left unchanged.
+`environment.ps1` directs project caches, NuGet/pip/Hugging Face paths, Python bytecode, temporary files and .NET CLI state to D. Existing Windows/software may still write their own OS metadata or paging data to C. No large C-drive component was installed for this upgrade.
 
-Windows and existing software may still write their own metadata, logs, certificate-store records, or paging data to C. Free-space deltas on a running system do not prove which process caused them. LabMind's application assets, models, packages, documents, database files, and configured temporary paths are on D.
+SQL changes reuse LabMindDB and existing entities, add UserSessions/RequestMetrics and necessary fields/indexes, and preserve existing records. The pre-upgrade backup passed checksum verification. No unrelated database was changed.
 
-## Setup and reproducibility
+## Setup, build and tests
 
-Run `setup.bat` **as administrator** only when provisioning or restoring this deployment. Normal startup reuses the installed components and does not download them again.
-
-Setup validates D-space and .NET, configures storage, creates only LabMindDB, installs portable dependencies, downloads models and frontend assets, builds the app, registers only LabMind tasks, and downloads the initial document batch. It never reinstalls SQL Server or Visual Studio.
-
-The initial setup uses Windows integrated SQL authentication against `.\SQLEXPRESS2025`. The signed-in deployment account already has access. No SQL passwords are included in tracked files. Adjust only `private.settings.json` for a different authorized instance.
+On an already provisioned deployment, use `start.bat`. For provisioning, run `setup.bat` as administrator after reviewing local prerequisites and source-license conditions. Normal startup reuses the installed components. Private settings and keys are generated locally and never committed.
 
 ```powershell
-# Additional corpus acquisition, with original license validation
-D:\LabMind\Python\python.exe -X utf8 D:\LabMind\Tools\download-documents.py 230
-D:\LabMind\Python\python.exe -X utf8 D:\LabMind\Tools\download-pmc.py
-
-# Import acquired sources using an administrator login
-.\import-documents.bat
+. D:\LabMind\environment.ps1
+Set-Location D:\LabMind\Project
+dotnet restore --locked-mode
+dotnet build -c Release --no-restore
 ```
 
-Import can also be triggered in Administration. Repeated imports skip duplicate content hashes. Missing original files are reacquired by the download workflow rather than generating fake documents.
+Deployment should stop only verified LabMind processes before replacing runtime files, then restart the services with `start.bat`.
 
-## SQL and vectors
+Independent test scripts are in `Project/tests`. Run `upgrade-integration.py` first to generate private synthetic fixture state; then the source, hybrid, lifecycle, final-delivery and streaming/cancellation checks. They create QA users/documents and should be run on a backed-up development deployment. Test result files and fixture credentials stay under ignored Logs; public reports contain aggregate results.
 
-`LabMindDB` is independent of existing databases. Its files are:
+Screenshots: [chat](Project/docs/upgrade-screenshots/chat.png), [administration](Project/docs/upgrade-screenshots/overview.png).
 
-- `D:\LabMind\SQLData\LabMindDB.mdf`
-- `D:\LabMind\SQLData\LabMindDB_log.ldf`
+## Limits
 
-Tables cover Users, Roles, Documents, DocumentCategories, DocumentSources, DocumentChunks, IndexingJobs, ChatSessions, ChatMessages, MessageSources, UploadedFiles, UserFeedback, UnansweredQuestions, ApplicationSettings, and AuditLogs. EF migrations are committed. Database creation grants the existing SQL Server service account access only to the new database directory, not to other projects.
+Generated Arabic wording and factual synthesis remain unreliable on this small model. The fast default deliberately quotes the indexed evidence rather than inventing a translation. Retrieval can miss relevant passages, and source content itself may be incomplete, historical or inappropriate for a particular situation. Original-source fidelity does not prove clinical correctness.
 
-Qdrant runs in its officially documented **persistent local mode**, embedded in the Python worker, with a cosine collection named `labmind` and 384-dimensional vectors. This avoids Docker/WSL overhead on the older Windows system. Operations are serialized through one worker. It is suitable for this small local corpus; it is not a clustered production Qdrant server.
+The five-second source-answer target assumes warmed services. A measured service restart/warm-up took about 40 seconds with a warm OS file cache; physical power-on time was not measured. Generation time depends on prompt length, memory pressure and other applications.
 
-Vector payloads contain document ID, owner ID, knowledge-base flag, category ID, and text. All three knowledge modes apply filters during vector retrieval and SQL validation. The collection is never searched without the active user's source restrictions.
-
-## Documents and ingestion
-
-Supported upload formats: PDF with a text layer, DOCX, TXT, Markdown, HTML, CSV, and XLSX. Limits: 30MB per file, up to ten files in a request, 60MB total multipart request. Office archives are checked for file-type signatures and expanded-size limits.
-
-The pipeline validates and hashes the file, extracts text and available page/section information, removes HTML scripts/navigation, retains table rows where supported, generates chunks and embeddings, persists vectors, and marks the document ready only after successful indexing. Jobs survive restarts, failed documents show errors, and uploads/re-indexing can be retried. Private uploads receive priority over bulk knowledge-base jobs.
-
-Chunks use approximately **400 E5 wordpiece tokens with an 80-token overlap**. The requested larger 500–800-token chunks would exceed this embedding model's 512-token limit after prefixes and metadata. PDF layout extraction and simple Office/HTML tables are supported, but complex table structure, merged cells, and scanned PDFs are not guaranteed. OCR is not installed; scanned PDFs without text are rejected clearly.
-
-Document deletion immediately excludes SQL records from retrieval and removes associated vectors. Re-indexing rebuilds stable document-chunk vector IDs. Original documents and extracted text stay on D. The corpus contains actual source text, not synthetic FAQ seed questions.
-
-## Knowledge modes and conversations
-
-1. **Laboratory knowledge base:** the administrator's prepared, source-attributed references.
-2. **My uploaded documents:** only the signed-in user's uploads; these may concern any subject.
-3. **All knowledge sources:** prepared references plus that user's uploads.
-
-Users can select categories and individual documents. They can create, rename, revisit, and delete conversations, ask follow-up questions, and switch topics. Context is limited to relevant previous questions in the same knowledge scope. User conversations and upload previews are access-controlled.
-
-The UI supports English, Arabic, mixed terminology, automatic message direction, dark/light themes, responsive layouts, Markdown, tables, code, copying, feedback, document status, source expansion, and model health. JavaScript/CSS libraries are vendored locally; the interface does not depend on a CDN at runtime.
-
-Answers are displayed after generation and citation validation. Token-by-token answer streaming is not implemented. Cancellation aborts the pending generation request.
-
-## Retrieval and grounding
-
-Questions are embedded with the E5 `query:` prefix; document passages use `passage:`. Dense cosine retrieval is combined with lexical overlap inside the authorized candidate set. Top-K and minimum similarity can be configured in Administration within bounded ranges.
-
-The LLM receives actual retrieved text and returns structured JSON with its answer and selected evidence number. The API rejects invalid source numbers, empty answers, unsupported numeric tokens, and certain diagnostic/prescribing phrasing. It builds citations using only authorized document records. It does not display invented model quotations, titles, URLs, or page numbers.
-
-A retrieval score is **not** an accuracy percentage. A valid citation proves that the cited record exists and was retrieved; it does not automatically prove every generated claim is entailed. The small model can still omit information, confuse related concepts, or add unsupported statements. Read the passages and seek professional verification.
-
-When evidence is missing, the assistant returns an explicit insufficient-evidence response. Manufacturer instructions and study findings must retain their context. Reference ranges are method-, population-, equipment-, and laboratory-dependent.
-
-## Sources and redistribution
-
-See `Project/knowledge-sources.json`, `Project/DATA-LICENSE.md`, and the final implementation report for actual acquired/imported/rejected counts.
-
-The source collection includes MedlinePlus medical-test text, HL7 FHIR R5, CMS CLIA educational materials, FDA laboratory guidance, and selected licensed PubMed Central research. Source organizations, URLs, licenses, retrieval dates, and available publication/version metadata are retained.
-
-MedlinePlus medical-test information is government-produced public-domain text; its separately copyrighted encyclopedia/drug material is excluded. FHIR R5 is CC0. Government source text does not imply that third-party images are reusable. PMC article-specific terms vary and are checked individually.
-
-The current WHO biosafety PDF was imported after following its current official link. Refused or obsolete WHO/CDC/OSHA/NIST URLs are separately recorded as rejected. Restricted ASTM standards and manufacturer manuals without verified reuse permission are not redistributed. Missing manufacturer-specific evidence must produce a fallback, not invented equipment configuration instructions.
-
-Downloaded originals, uploaded documents, vectors, SQL files, chat history, credentials, caches, and logs are excluded from Git. No medical document is published merely because it is publicly reachable. This repository distributes acquisition scripts and source metadata, not the entire document archive.
-
-## Administration and API
-
-The dashboard provides document/page/chunk/vector counts, categories, indexing jobs and failures, uploads, conversations, unanswered questions, feedback, average measured response time, model/service information, disk/RAM information, and user access management. GPU metrics are explicitly unavailable on this CPU deployment.
-
-Authentication uses a private cookie, password hashes, role checks, login lockouts, same-site cookies, same-origin checks, and a required mutation header. Data-protection keys and private settings are restricted to the local deployment account, administrators, and SYSTEM.
-
-Main API routes:
-
-| Method | Route | Purpose |
-|---|---|---|
-| POST | /api/auth/login | Sign in |
-| GET | /api/auth/me | Current user |
-| POST | /api/auth/password | Change own password |
-| GET | /api/health | Service readiness |
-| GET/POST | /api/sessions, /api/chat | Conversation list and grounded generation |
-| GET/PATCH/DELETE | /api/sessions/{id} | History, rename, delete |
-| GET | /api/documents, /api/categories | Authorized document library |
-| POST | /api/documents/upload | Multipart upload |
-| GET | /api/documents/{id}/content | Authorized extracted preview |
-| POST | /api/documents/{id}/reindex | Re-index an authorized document |
-| DELETE | /api/documents/{id} | Delete an owned/admin-managed document |
-| POST | /api/documents/import | Administrator manifest import |
-| POST | /api/feedback | Feedback on an owned conversation message |
-| GET | /api/admin/metrics, /api/admin/review | Administrator operations and review |
-| GET/POST/PATCH | /api/admin/users | User management |
-| GET/PUT | /api/admin/settings | Bounded retrieval settings |
-
-Mutation requests require `X-LabMind: 1`. The worker on 5113 and inference server on 5114 bind to loopback and require private keys. Those keys must never be sent to the browser. Authentication is intended for this local deployment; internet exposure requires a separate deployment/security review.
-
-## Evaluation and backup
-
-Independent evaluation questions are in `Project/tests/evaluation-questions.json`. They are never imported into the knowledge base. Tests exercise actual retrieval and local inference, Arabic/English support, context, source modes, uploads, deletion, isolation, and citations. Actual raw results and measured timing are retained privately in Logs; a sanitized report is prepared for the repository.
-
-See `Project/IMPLEMENTATION-REPORT.md` for measured outcomes and remaining limitations. Automated source-title matching is a retrieval diagnostic, not clinical answer accuracy. Any manual correctness/faithfulness review is identified separately.
-
-A copy-only SQL backup can be created with `Tools/backup.ps1`; it uses CHECKSUM and RESTORE VERIFYONLY. For a full consistent offline snapshot, stop LabMind and back up Documents, Uploads, VectorDatabase, SQLData or the SQL backup, private configuration, and encryption keys. These contain private data and must never be committed.
-
-## Interface
-
-![Knowledge assistant](Project/docs/screenshots/welcome.png)
-
-![Document library](Project/docs/screenshots/library.png)
-
-![Administration](Project/docs/screenshots/admin.png)
-
-![Mobile layout](Project/docs/screenshots/mobile.png)
-
-## GitHub
-
-The source repository is prepared locally. **Do not push until the owner supplies the LabMind repository URL.** Existing Luma/Folio repositories are unrelated publication targets and are not used for LabMind.
+GitHub contains code, source metadata, licensed frontend assets and reports. Database files, original documents, private uploads, model weights, tokens, passwords, caches and backups remain excluded.

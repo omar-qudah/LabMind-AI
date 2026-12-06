@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-06",
+  "trackedFilesScanned": 124,
+  "actualPrivateTokensAndPasswords": "No matches",
+  "privateKeyAndCommonTokenPatterns": "No matches",
+  "privateDataModelCacheBackupPaths": "Excluded",
+  "sqlDashboardCounts": "9/9 match",
+  "sqlVectorCounts": "2294/2294",
+  "documentationLinks": "Pass",
+  "notes": "This is a focused credential/privacy review, not a full penetration test."
+}

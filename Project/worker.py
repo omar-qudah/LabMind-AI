@@ -1,3 +1,5 @@
+import sys
+sys.path.insert(0,r"D:\LabMind\Project")
 import os,json,pathlib,re,hashlib,time,traceback,io,csv,zipfile,gc,urllib.request
 from http.server import HTTPServer,BaseHTTPRequestHandler
 R=pathlib.Path(r'D:\LabMind')
@@ -8,6 +10,8 @@ from qdrant_client import QdrantClient,models
 from bs4 import BeautifulSoup
 CONFIG=json.loads((R/'private.settings.json').read_text(encoding='utf-8-sig'));TOKEN=CONFIG['WorkerToken']
 sess=None;tok=None
+embedding_cache={};corpus_cache={};revision=0;query_cache_scope=0
+from hybrid_search import search as hybrid_search
 def wait_for_llm_sleep():
  if not CONFIG.get('LowMemoryMode',False):return
  for _ in range(90):
@@ -28,11 +32,14 @@ def load_models(embedding=True):
  if tok is None:
   tok=Tokenizer.from_file(str(R/'Models/e5/tokenizer.json'));tok.enable_truncation(max_length=512);tok.enable_padding()
 def release_models():
+ if not CONFIG.get("LowMemoryMode",False):return
  global sess,tok
  sess=None;tok=None;gc.collect()
 db=QdrantClient(path=str(R/'VectorDatabase'),force_disable_check_same_thread=True)
 if not db.collection_exists('labmind'):db.create_collection('labmind',vectors_config=models.VectorParams(size=384,distance=models.Distance.COSINE))
 def embed(texts,query=False):
+ key=(query_cache_scope,tuple(texts)) if query else None
+ if key is not None and key in embedding_cache:return embedding_cache[key]
  load_models(True)
  enc=tok.encode_batch([('query: ' if query else 'passage: ')+t for t in texts])
  ids=np.array([x.ids for x in enc],dtype=np.int64);mask=np.array([x.attention_mask for x in enc],dtype=np.int64)
@@ -40,7 +47,11 @@ def embed(texts,query=False):
  if 'token_type_ids' in [x.name for x in sess.get_inputs()]:feed['token_type_ids']=np.zeros_like(ids)
  out=sess.run(None,feed)[0]
  v=(out*mask[:,:,None]).sum(1)/np.maximum(mask.sum(1)[:,None],1) if out.ndim==3 else out
- return (v/np.maximum(np.linalg.norm(v,axis=1,keepdims=True),1e-9)).tolist()
+ result=(v/np.maximum(np.linalg.norm(v,axis=1,keepdims=True),1e-9)).tolist()
+ if key is not None:
+  if len(embedding_cache)>128:embedding_cache.clear()
+  embedding_cache[key]=result
+ return result
 def extract(path):
  load_models(False)
  p=pathlib.Path(path).resolve()
@@ -130,9 +141,10 @@ class Handler(BaseHTTPRequestHandler):
   body=json.dumps(data,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
  def do_GET(self):
   if self.headers.get('X-Worker-Key')!=TOKEN:return self.reply(401,{'error':'Unauthorized'})
-  if self.path=='/health':return self.reply(200,{'ready':True,'embedding':'multilingual-e5-small INT8','dimensions':384,'vectorStore':'Qdrant persistent local mode','vectors':db.count('labmind').count,'ramMB':round(psutil.Process().memory_info().rss/1048576),'availableRamMB':round(psutil.virtual_memory().available/1048576),'diskD':psutil.disk_usage('D:\\')._asdict(),'diskC':psutil.disk_usage('C:\\')._asdict(),'ownedProcessRamMB':runtime_memory(),'gpu':'CPU only; no CUDA GPU'})
+  if self.path=='/health':return self.reply(200,{'ready':True,'embeddingLoaded':sess is not None,'cpuPercent':psutil.cpu_percent(interval=None),'ramPercent':psutil.virtual_memory().percent,'embedding':'multilingual-e5-small INT8','dimensions':384,'vectorStore':'Qdrant persistent local mode','vectors':db.count('labmind').count,'ramMB':round(psutil.Process().memory_info().rss/1048576),'availableRamMB':round(psutil.virtual_memory().available/1048576),'diskD':psutil.disk_usage('D:\\')._asdict(),'diskC':psutil.disk_usage('C:\\')._asdict(),'ownedProcessRamMB':runtime_memory(),'gpu':'CPU only; no CUDA GPU'})
   return self.reply(404,{})
  def do_POST(self):
+  global revision,query_cache_scope
   if self.headers.get('X-Worker-Key')!=TOKEN:return self.reply(401,{'error':'Unauthorized'})
   try:
    size=int(self.headers.get('Content-Length','0'))
@@ -148,6 +160,21 @@ class Handler(BaseHTTPRequestHandler):
    elif self.path=='/metadata':
     db.set_payload('labmind',payload={'categoryId':int(d['categoryId'])},points=models.Filter(must=[models.FieldCondition(key='documentId',match=models.MatchValue(value=int(d['documentId'])))]));result={'updated':True}
    elif self.path=='/embed':result={'vectors':embed(d['texts'],d.get('query',False))}
+   elif self.path=='/inventory':
+    counts={};offset=None
+    while True:
+     points,offset=db.scroll('labmind',limit=256,offset=offset,with_vectors=False,with_payload=True)
+     for p in points:counts[str(p.payload['documentId'])]=counts.get(str(p.payload['documentId']),0)+1
+     if offset is None:break
+    result={'counts':counts}
+   elif self.path=='/warmup':
+    load_models(True);embed(['laboratory test'],True);result={'ready':True}
+   elif self.path=='/hybrid':
+    query_cache_scope=int(d.get('userId',0))
+    use_cache=d.get('settings',{}).get('caching',True)
+    if not use_cache:embedding_cache.clear()
+    result=hybrid_search(db,models,embed,d,corpus_cache if use_cache else {},revision)
+    if not use_cache:embedding_cache.clear()
    elif self.path=='/search':
     uid=int(d['userId']);mode=d['mode']
     own=models.Filter(must=[models.FieldCondition(key='ownerId',match=models.MatchValue(value=uid)),models.FieldCondition(key='kb',match=models.MatchValue(value=False))])
@@ -177,6 +204,7 @@ class Handler(BaseHTTPRequestHandler):
      results.append({'vectorId':h.id,'documentId':h.payload['documentId'],'semanticScore':h.score,'score':h.score*.88+lexical*.12+bonus})
     result={'hits':sorted(results,key=lambda x:x['score'],reverse=True)[:12]}
    else:return self.reply(404,{})
+   if self.path in ['/upsert','/delete','/metadata']:revision+=1;corpus_cache.clear()
    release_models();self.reply(200,result)
   except Exception as e:release_models();traceback.print_exc();self.reply(400,{'error':str(e)})
 print('LabMind worker ready at 127.0.0.1:5113',flush=True)
