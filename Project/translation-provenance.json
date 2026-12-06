@@ -1,0 +1,126 @@
+[
+  {
+    "repository": "Xenova/opus-mt-en-ar",
+    "revision": "034a684356c19021a187cda4d7f823298b913921",
+    "sourceRepository": "Helsinki-NLP/opus-mt-en-ar",
+    "sourceLicense": "apache-2.0",
+    "files": [
+      {
+        "file": "Models/translation/en-ar/config.json",
+        "bytes": 1389,
+        "sha256": "8135d646cd810090349e8833b7ba593ac3b72d632f8858cb34925bdbcb6a1bea",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/en-ar/tokenizer.json",
+        "bytes": 6748848,
+        "sha256": "109bb62e1c598287f5960616c869e15be54785a3c2906903dafe044241d50b61",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/en-ar/generation_config.json",
+        "bytes": 293,
+        "sha256": "fb6be7759d385eea2d9f79f767fa80669e9ba74ba02de1db6ec9dbc950cf20f0",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/en-ar/README.md",
+        "bytes": 571,
+        "sha256": "0b00622929763683170f04e9d44350e3080660622760b9a0d188355cb4849624",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/en-ar/source.spm",
+        "bytes": 801074,
+        "sha256": "81ac8f4d4ee271f4109eac67560a31f9c2d555463ba5eb95c32c6deee8ae819d",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/en-ar/target.spm",
+        "bytes": 916890,
+        "sha256": "67d0f6afb87768c078ee46c0756b8cc94b1ec23c5526b49ecf6c3b2f9197ec39",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/en-ar/vocab.json",
+        "bytes": 2243581,
+        "sha256": "8b74af9e4c1ec122b8d06362db6c38795e10ca2b0156b2110cf08d4716744b76",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/en-ar/onnx/encoder_model_quantized.onnx",
+        "bytes": 51773854,
+        "sha256": "53c354d87ced44b39085fe8a46a25f09ea4578d442dbce9663f3977228f8a04e",
+        "upstreamSha256": "53c354d87ced44b39085fe8a46a25f09ea4578d442dbce9663f3977228f8a04e"
+      },
+      {
+        "file": "Models/translation/en-ar/onnx/decoder_model_merged_quantized.onnx",
+        "bytes": 59078120,
+        "sha256": "c0e553b0c26611780c70417c9b4c1ca7169e9cdb18ba9e649197efb017af9f02",
+        "upstreamSha256": "c0e553b0c26611780c70417c9b4c1ca7169e9cdb18ba9e649197efb017af9f02"
+      }
+    ]
+  },
+  {
+    "repository": "Xenova/opus-mt-ar-en",
+    "revision": "09c7556866400dcc53562ba8d7035119e7d9a2c1",
+    "sourceRepository": "Helsinki-NLP/opus-mt-ar-en",
+    "sourceLicense": "apache-2.0",
+    "files": [
+      {
+        "file": "Models/translation/ar-en/config.json",
+        "bytes": 1376,
+        "sha256": "451ee0da95b01fe58d78f05c47e9ad89f0a17a4c03dcecb389136a12248ef9aa",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/ar-en/tokenizer.json",
+        "bytes": 6734647,
+        "sha256": "86c78b55d2428e4479e21ce4c27266f7c5e1d52bcabcadff29bfda77f6ad3200",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/ar-en/generation_config.json",
+        "bytes": 293,
+        "sha256": "6e240dc18d20cceb870d47706c90126a801f246db6009f9e02171795e9f93772",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/ar-en/README.md",
+        "bytes": 571,
+        "sha256": "6f601027ac36d64d7e5423aaf45281d07d9b8f32cef2dca415778a89ef532931",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/ar-en/source.spm",
+        "bytes": 917407,
+        "sha256": "484f7210e5f4466f7e5b99b660717c6ef2a6f90746196daba507795b69dc02a2",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/ar-en/target.spm",
+        "bytes": 801886,
+        "sha256": "156cae4f035ba812224e79d71626802a07296a3ad2ea5c6bc1f2cb35420dfeb4",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/ar-en/vocab.json",
+        "bytes": 2257246,
+        "sha256": "87b78c097c331672ca22a522c3ba24c5dc2cdff90495dcb52cf742635439a3a0",
+        "upstreamSha256": null
+      },
+      {
+        "file": "Models/translation/ar-en/onnx/encoder_model_quantized.onnx",
+        "bytes": 51790238,
+        "sha256": "d9b0d612acff86cf87634b49bda566d1ef39b312837de549786ea18fecefc708",
+        "upstreamSha256": "d9b0d612acff86cf87634b49bda566d1ef39b312837de549786ea18fecefc708"
+      },
+      {
+        "file": "Models/translation/ar-en/onnx/decoder_model_merged_quantized.onnx",
+        "bytes": 59094632,
+        "sha256": "cdb25ae736afe9d48035b0ea311ab4b25f315810fab7f3c6f6cb0d8d87af35fa",
+        "upstreamSha256": "cdb25ae736afe9d48035b0ea311ab4b25f315810fab7f3c6f6cb0d8d87af35fa"
+      }
+    ]
+  }
+]

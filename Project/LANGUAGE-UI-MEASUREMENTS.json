@@ -1,0 +1,127 @@
+{
+  "version": "2.1",
+  "date": "2026-12-06",
+  "languageChecks": [
+    {
+      "test": "Arabic CBC auto",
+      "passed": true,
+      "elapsedMs": 594.0943000005063,
+      "translationMs": 0,
+      "sourceRecords": 1
+    },
+    {
+      "test": "Arabic CBC different wording",
+      "passed": true,
+      "elapsedMs": 551.4846999994916,
+      "translationMs": 0,
+      "sourceRecords": 1
+    },
+    {
+      "test": "English CBC",
+      "passed": true,
+      "elapsedMs": 670.9889000012481,
+      "translationMs": 0,
+      "sourceRecords": 1
+    },
+    {
+      "test": "Arabic hemoglobin oxygen",
+      "passed": true,
+      "elapsedMs": 665.1486999999179,
+      "translationMs": 0.23949999922479037,
+      "sourceRecords": 1
+    },
+    {
+      "test": "Arabic HbA1c average",
+      "passed": true,
+      "elapsedMs": 613.7166999997135,
+      "translationMs": 0.23599999985890463,
+      "sourceRecords": 1
+    },
+    {
+      "test": "Arabic platelets role",
+      "passed": true,
+      "elapsedMs": 2483.842400000867,
+      "translationMs": 1782.8723000002356,
+      "sourceRecords": 1
+    },
+    {
+      "test": "English hemoglobin",
+      "passed": true,
+      "elapsedMs": 593.1506000015361,
+      "translationMs": 0,
+      "sourceRecords": 1
+    },
+    {
+      "test": "English file Arabic answer",
+      "passed": true,
+      "elapsedMs": 2642.362700000376,
+      "translationMs": 2228.927599999224,
+      "sourceRecords": 1
+    },
+    {
+      "test": "Arabic file English answer",
+      "passed": true,
+      "elapsedMs": 4911.4850999994815,
+      "translationMs": 4697.109900000214,
+      "sourceRecords": 1
+    },
+    {
+      "test": "Native Arabic file",
+      "passed": true,
+      "elapsedMs": 124.00929999967047,
+      "translationMs": 0,
+      "sourceRecords": 1
+    },
+    {
+      "test": "Numbers and negation in translation",
+      "passed": true,
+      "elapsedMs": 959.9859999998444,
+      "translationMs": 720.1391999988118,
+      "sourceRecords": 1
+    },
+    {
+      "test": "Other owner scope denied",
+      "passed": true,
+      "elapsedMs": 92.53820000049018,
+      "translationMs": null,
+      "sourceRecords": 0
+    },
+    {
+      "test": "Unsupported entity Arabic fallback",
+      "passed": true,
+      "elapsedMs": 2030.5736999998771,
+      "translationMs": null,
+      "sourceRecords": 0
+    }
+  ],
+  "contextChecks": {
+    "independentDefinition": true,
+    "followUpCorrect": true,
+    "redCellFunctionNotMeasurementList": true
+  },
+  "uiChecks": {
+    "signInFormWorks": true,
+    "sourceAnswerDefault": true,
+    "sourceAnswerRendered": true,
+    "citationsRendered": true,
+    "chatDesktopNoOverflow": true,
+    "chatMobileNoOverflow": true,
+    "adminChartsLoaded": true,
+    "adminNoError": true,
+    "UsersPage": true,
+    "RAG SettingsPage": true,
+    "Knowledge BasePage": true,
+    "System MonitoringPage": true,
+    "adminMobileNoOverflow": true,
+    "rolesUseCards": true,
+    "rolesNoRawJson": true,
+    "rapidNavigationNoStaleOverview": true,
+    "settingsUseLabeledForm": true,
+    "weightsShowPercentages": true,
+    "javascriptExceptions": []
+  },
+  "activeKnowledgeDocuments": 209,
+  "readyKnowledgeDocuments": 209,
+  "vectors": 2294,
+  "translationModelBytes": 243162916
+}

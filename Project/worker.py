@@ -1,4 +1,4 @@
-import sys
+import sys,socket,select
 sys.path.insert(0,r"D:\LabMind\Project")
 import os,json,pathlib,re,hashlib,time,traceback,io,csv,zipfile,gc,urllib.request
 from http.server import HTTPServer,BaseHTTPRequestHandler
@@ -141,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
   body=json.dumps(data,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
  def do_GET(self):
   if self.headers.get('X-Worker-Key')!=TOKEN:return self.reply(401,{'error':'Unauthorized'})
-  if self.path=='/health':return self.reply(200,{'ready':True,'embeddingLoaded':sess is not None,'cpuPercent':psutil.cpu_percent(interval=None),'ramPercent':psutil.virtual_memory().percent,'embedding':'multilingual-e5-small INT8','dimensions':384,'vectorStore':'Qdrant persistent local mode','vectors':db.count('labmind').count,'ramMB':round(psutil.Process().memory_info().rss/1048576),'availableRamMB':round(psutil.virtual_memory().available/1048576),'diskD':psutil.disk_usage('D:\\')._asdict(),'diskC':psutil.disk_usage('C:\\')._asdict(),'ownedProcessRamMB':runtime_memory(),'gpu':'CPU only; no CUDA GPU'})
+  if self.path=='/health':return self.reply(200,{'ready':True,'embeddingLoaded':sess is not None,'translationPairs':list(sys.modules['local_translation'].MODELS) if 'local_translation' in sys.modules else [],'cpuPercent':psutil.cpu_percent(interval=None),'ramPercent':psutil.virtual_memory().percent,'embedding':'multilingual-e5-small INT8','dimensions':384,'vectorStore':'Qdrant persistent local mode','vectors':db.count('labmind').count,'ramMB':round(psutil.Process().memory_info().rss/1048576),'availableRamMB':round(psutil.virtual_memory().available/1048576),'diskD':psutil.disk_usage('D:\\')._asdict(),'diskC':psutil.disk_usage('C:\\')._asdict(),'ownedProcessRamMB':runtime_memory(),'gpu':'CPU only; no CUDA GPU'})
   return self.reply(404,{})
  def do_POST(self):
   global revision,query_cache_scope
@@ -167,8 +167,18 @@ class Handler(BaseHTTPRequestHandler):
      for p in points:counts[str(p.payload['documentId'])]=counts.get(str(p.payload['documentId']),0)+1
      if offset is None:break
     result={'counts':counts}
+   elif self.path=='/translate':
+    from local_translation import translate
+    def disconnected():
+     ready,_,_=select.select([self.connection],[],[],0)
+     return bool(ready) and self.connection.recv(1,socket.MSG_PEEK)==b''
+    result=translate(d['text'],d['target'],d['scope'],disconnected)
    elif self.path=='/warmup':
-    load_models(True);embed(['laboratory test'],True);result={'ready':True}
+    load_models(True);embed(['laboratory test'],True)
+    if d.get('translation'):
+     from local_translation import get
+     get('en-ar').translate('Blood test.');get('ar-en').translate('فحص الدم.')
+    result={'ready':True}
    elif self.path=='/hybrid':
     query_cache_scope=int(d.get('userId',0))
     use_cache=d.get('settings',{}).get('caching',True)

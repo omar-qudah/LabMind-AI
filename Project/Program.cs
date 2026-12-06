@@ -17,7 +17,7 @@ b.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).
 b.Services.AddIdentityCore<User>(o=>{o.Password.RequiredLength=12;o.Password.RequireDigit=true;o.Password.RequireLowercase=true;o.Password.RequireUppercase=true;o.Password.RequireNonAlphanumeric=false;}).AddUserStore<LabUserStore>().AddDefaultTokenProviders();
 b.Services.Configure<DataProtectionTokenProviderOptions>(o=>o.TokenLifespan=TimeSpan.FromMinutes(30));
 b.Services.AddRateLimiter(o=>{o.RejectionStatusCode=429;o.GlobalLimiter=System.Threading.RateLimiting.PartitionedRateLimiter.Create<HttpContext,string>(ctx=>ctx.Request.Path.StartsWithSegments("/api/auth")?System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(ctx.Connection.RemoteIpAddress?.ToString()??"local",_=>new System.Threading.RateLimiting.FixedWindowRateLimiterOptions{PermitLimit=30,Window=TimeSpan.FromMinutes(1)}):System.Threading.RateLimiting.RateLimitPartition.GetNoLimiter("other"));o.AddConcurrencyLimiter("chat",x=>{x.PermitLimit=2;x.QueueLimit=3;x.QueueProcessingOrder=System.Threading.RateLimiting.QueueProcessingOrder.OldestFirst;});});
-b.Services.AddScoped<RetrievalService>();b.Services.AddAuthorization();
+b.Services.AddScoped<SourceAnswerService>();b.Services.AddScoped<RetrievalService>();b.Services.AddAuthorization();
 var app=b.Build();
 using(var scope=app.Services.CreateScope()){
  var db=scope.ServiceProvider.GetRequiredService<LabDb>();await db.Database.MigrateAsync();

@@ -15,7 +15,7 @@ public class RetrievalService(LabDb db,WorkerClient worker){
  if(r.CategoryId.HasValue)docs=docs.Where(x=>x.CategoryId==r.CategoryId);
  var sqlWatch=Stopwatch.StartNew();var ids=await docs.Select(x=>x.Id).ToArrayAsync(ct);
 var scopeSqlMs=sqlWatch.Elapsed.TotalMilliseconds;
- var result=await worker.Post("/hybrid",new{question=query,userId=uid,allowedIds=ids,debug,settings=new{mode=o.Mode,keywordWeight=o.KeywordWeight,candidates=o.Candidates,caching=o.Caching}},ct);
+ var result=await worker.Post("/hybrid",new{question=query,userId=uid,publicScope=r.Mode=="kb",allowedIds=ids,debug,settings=new{mode=o.Mode,keywordWeight=o.KeywordWeight,candidates=o.Candidates,caching=o.Caching}},ct);
  var node=System.Text.Json.Nodes.JsonNode.Parse(result.GetRawText())!;node["timings"]!["authorizationSqlMs"]=scopeSqlMs;return JsonSerializer.SerializeToElement(node);
  }
 }

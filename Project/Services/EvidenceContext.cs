@@ -5,4 +5,15 @@ public static double Purpose(string q,string section){var h=section.ToLowerInvar
 public static string Compact(string text,string query,int budget){var paras=Regex.Split(text,@"\n\s*\n").Where(p=>!string.IsNullOrWhiteSpace(p)).ToList();if(text.Length<=budget)return text;var words=Regex.Matches(query.ToLowerInvariant(),@"\w{3,}").Select(m=>m.Value).ToHashSet();var ranked=paras.Select((p,i)=>new{p,i,score=words.Count(w=>p.Contains(w,StringComparison.OrdinalIgnoreCase))}).OrderByDescending(x=>x.score).ThenBy(x=>x.i).ToList();var chosen=new List<(int i,string p)>();int used=0;foreach(var item in ranked){if(item.p.Length+used>budget&&chosen.Count>0)continue;chosen.Add((item.i,item.p));used+=item.p.Length;if(used>=budget)break;}return string.Join("\n\n",chosen.OrderBy(x=>x.i).Select(x=>x.p));}
 public static bool SupportsAnchors(string text,System.Text.Json.JsonElement anchors){string Norm(string v)=>Regex.Replace(Regex.Replace(v.ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormKC),@"[\u064b-\u065f\u0670\u0640]","").Replace("أ","ا").Replace("إ","ا").Replace("آ","ا").Replace("ى","ي"),@"\s+"," ");var normalized=Norm(text);return anchors.EnumerateArray().All(a=>a.GetProperty("alternatives").EnumerateArray().Any(t=>(Norm(t.GetString()!).Length<=4||Regex.IsMatch(Norm(t.GetString()!),@"[a-z].*[-_]\d"))?Regex.IsMatch(normalized,@"\b"+Regex.Escape(Norm(t.GetString()!))+@"\b"):normalized.Contains(Norm(t.GetString()!))));}
 public static bool Eligible(System.Text.Json.JsonElement h,RagOptions o,System.Text.Json.JsonElement anchors)=>h.GetProperty("score").GetDouble()>=o.MinimumRelevance&&(o.Mode=="keyword"||h.GetProperty("semanticScore").GetDouble()>=o.MinimumSemantic||(o.Mode=="hybrid"&&anchors.ValueKind==System.Text.Json.JsonValueKind.Array&&anchors.GetArrayLength()>0&&h.GetProperty("keywordScore").GetDouble()>=.9));
+public static double FunctionFit(string question,string text,System.Text.Json.JsonElement anchors){
+ if(!Regex.IsMatch(question,@"role|function|وظيف|بتساعد|يساعد|تساعد",RegexOptions.IgnoreCase)||anchors.ValueKind!=System.Text.Json.JsonValueKind.Array)return 0;
+ var names=anchors.EnumerateArray().SelectMany(a=>a.GetProperty("alternatives").EnumerateArray().Select(v=>v.GetString()!)).Where(v=>Regex.IsMatch(v,@"^[a-zA-Z ]+$")).ToArray();
+ var sentences=Regex.Split(text,@"(?<=[.!?])\s+|\n+");
+ for(int i=0;i<sentences.Length;i++){
+  var sentence=sentences[i].Trim();
+  if(names.Any(name=>Regex.IsMatch(sentence,@"^(?:the )?"+Regex.Escape(name)+@"s?\s*,?\s*(?:which |that )?(?:(?:carry|carries|transport|transports|help|helps|stop|stops|protect|protects)\b|(?:is|are)\s+(?:essential|responsible|important)\b)",RegexOptions.IgnoreCase)))return .20;
+  if(i>0&&Regex.IsMatch(sentence,@"^(it|they|these)\s+(carry|carries|transport|transports|help|helps|stop|stops|protect|protects)\b",RegexOptions.IgnoreCase)&&names.Any(name=>Regex.IsMatch(sentences[i-1],@"^(?:a |an |the )?"+Regex.Escape(name)+@"s?\b",RegexOptions.IgnoreCase)))return .20;
+ }
+ return 0;
+ }
 }

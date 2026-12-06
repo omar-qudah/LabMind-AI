@@ -1,11 +1,14 @@
 {
   "date": "2026-12-06",
-  "trackedFilesScanned": 124,
+  "version": "LabMind 2.1",
+  "trackedAndPendingFilesScanned": 136,
   "actualPrivateTokensAndPasswords": "No matches",
   "privateKeyAndCommonTokenPatterns": "No matches",
   "privateDataModelCacheBackupPaths": "Excluded",
-  "sqlDashboardCounts": "9/9 match",
+  "activeReadyKnowledgeDocuments": 209,
   "sqlVectorCounts": "2294/2294",
-  "documentationLinks": "Pass",
-  "notes": "This is a focused credential/privacy review, not a full penetration test."
+  "languageEvidenceChecks": "13/13",
+  "conversationContextChecks": "3/3",
+  "browserChecks": "18/18; zero JavaScript exceptions",
+  "notes": "Focused credential/privacy review; not a full penetration test or clinical validation."
 }

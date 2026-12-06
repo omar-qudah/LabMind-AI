@@ -13,7 +13,7 @@ def search(db,models,embed,d,cache,revision):
  query,anchors=expand(d['question']);settings=d.get('settings',{});n=max(5,min(80,int(settings.get('candidates',24))))
  mode=settings.get('mode','hybrid');kw=float(settings.get('keywordWeight',.5));sw=1-kw
  filt=models.Filter(must=[models.FieldCondition(key='documentId',match=models.MatchAny(any=ids))])
- key=(int(d.get("userId",0)),revision,tuple(ids));corpus=cache.get(key)
+ key=("public" if d.get("publicScope",False) else int(d.get("userId",0)),revision,tuple(ids));corpus=cache.get(key)
  t=time.perf_counter()
  if corpus is None:
   corpus=[];offset=None

@@ -25,7 +25,7 @@ pth=R/'Python/python312._pth'
 pth.write_text("python312.zip\n.\nLib/site-packages\nimport site\n")
 pip=get('https://bootstrap.pypa.io/get-pip.py',R/'Tools/get-pip.py')
 subprocess.run([str(R/'Python/python.exe'),str(pip),'--no-warn-script-location'],check=True)
-packages=['onnxruntime==1.23.2','tokenizers==0.22.1','qdrant-client==1.16.1','pypdf==6.4.1','python-docx==1.2.0','openpyxl==3.1.5','beautifulsoup4==4.14.2','psutil==7.1.3']
+packages=['onnxruntime==1.23.2','tokenizers==0.22.1','qdrant-client==1.16.1','pypdf==6.4.1','python-docx==1.2.0','openpyxl==3.1.5','beautifulsoup4==4.14.2','psutil==7.1.3','sentencepiece==0.2.1']
 subprocess.run([str(R/'Python/python.exe'),'-m','pip','install','--only-binary=:all:','--no-warn-script-location',*packages],check=True)
 z=get('https://github.com/ggml-org/llama.cpp/releases/download/b12948/llama-b12948-bin-win-cpu-x64.zip',R/'Cache/llama.zip')
 with zipfile.ZipFile(z) as f:f.extractall(R/'Tools/llama')
@@ -42,5 +42,6 @@ for rec in json.loads((R/'Project/model-provenance.json').read_text()):
   target=R/'Models/Qwen3-1.7B-Q4_K_M.gguf' if f['file'].endswith('.gguf') else R/'Models/e5/onnx/model_quantized.onnx'
   if hashlib.file_digest(open(target,'rb'),'sha256').hexdigest()!=f['expectedSha256']:raise ValueError('Model checksum failed: '+str(target))
 subprocess.run([str(R/'Python/python.exe'),'-m','pip','freeze'],stdout=open(R/'Project/requirements-lock.txt','w'),check=True)
+subprocess.run([str(R/'Python/python.exe'),'-X','utf8',str(R/'Tools/download-translation.py')],check=True)
 print("INSTALL COMPLETE",flush=True)
 

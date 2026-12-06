@@ -137,3 +137,6 @@ Checks validate functionality and the specific cases exercised; they are not a c
 Everything added for this project is under D:\LabMind. The live endpoint remains http://localhost:5103; administration is /admin.html. Credentials, tokens, SQL files, original/private documents, weights, caches and backups are excluded from Git. The final tracked-content credential scan is recorded at delivery; no credential-bearing configuration is committed.
 
 Implementation references: [ASP.NET Core custom Identity stores](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-custom-storage-providers?view=aspnetcore-8.0), [llama.cpp server API](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md), [Qdrant hybrid concepts](https://qdrant.tech/documentation/search/hybrid-queries/). Chart.js 4.4.7 is vendored with its MIT license. Public source/model provenance and existing data-license notices remain in the repository.
+
+
+Version 2.1 update: original-language-only response behavior and the raw-data administration panels described in this historical report have been superseded. See LANGUAGE-UI-REPORT.md for current language behavior, focused extraction, local translation, UI changes and new measured results. Earlier baseline measurements remain historical evidence.

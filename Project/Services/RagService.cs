@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;using System.Text.Json;using System.Text.RegularExpressions;using System.Diagnostics;
 namespace LabMind;
 public record AskRequest(int? SessionId,string Question,string Mode="kb",int[]? DocumentIds=null,int? CategoryId=null,string? Language=null,string? AnswerStyle=null);
-public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService retrieval){
+public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService retrieval,SourceAnswerService localizedSources){
  public static readonly SemaphoreSlim GenerationGate=new(1,1);
  public async Task<object> Ask(int uid,AskRequest req,CancellationToken ct,Func<string,object,Task>? emit=null){var requestWatch=Stopwatch.StartNew();var opts=await retrieval.Options(ct);bool locked=(req.AnswerStyle??opts.AnswerStyle)=="generated";if(locked){if(emit!=null)await emit("status",new{stage="queued",message="Waiting for the local model"});await GenerationGate.WaitAsync(ct);}try{return await AskCore(uid,req,ct,emit,opts);}catch{try{db.RequestMetrics.Add(new RequestMetric{UserId=uid,Mode=req.Mode,Failed=true,TotalMs=requestWatch.Elapsed.TotalMilliseconds});await db.SaveChangesAsync(CancellationToken.None);}catch{}throw;}finally{if(locked)GenerationGate.Release();}}
 
@@ -17,7 +17,8 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  var previous=await db.ChatMessages.Where(x=>x.ChatSessionId==session.Id&&x.Role=="assistant"&&x.Mode==req.Mode&&x.Scope==scope).OrderByDescending(x=>x.Id).FirstOrDefaultAsync(ct);
  stages["databaseReadMs"]=dbReadWatch.Elapsed.TotalMilliseconds;var expansionWatch=Stopwatch.StartNew();
  var query=q;
- bool follow=options.HistoryLength>0&&previous!=null&&(Regex.IsMatch(q,@"\b(it|its|they|their|this|that|those)\b|(^|\s)(هذا|هاظ|ذلك|إله|اله|هي|هو|هذول|هاي|عنه|عنها)(\s|[؟?]|$)",RegexOptions.IgnoreCase)||Regex.IsMatch(q.Trim(),@"^(why\??|how\??|explain more|tell me more|more details|ليش[؟?]?|وضح اكثر|وضح أكثر|كمل|اشرح أكثر|اشرح اكثر)$",RegexOptions.IgnoreCase));
+ bool follow=options.HistoryLength>0&&previous!=null&&(Regex.IsMatch(q,@"\b(it|its|they|their|this|that|those)\b|(^|\s)(هذا|هاظ|ذلك|إله|اله|هذول|هاي|عنه|عنها)(\s|[؟?]|$)",RegexOptions.IgnoreCase)||Regex.IsMatch(q.Trim(),@"^(why\??|how\??|explain more|tell me more|more details|ليش[؟?]?|وضح اكثر|وضح أكثر|كمل|اشرح أكثر|اشرح اكثر)$",RegexOptions.IgnoreCase));
+ if(!follow&&options.HistoryLength>0&&previous!=null&&Regex.IsMatch(q,@"وظيفته|وظيفتها|فوائده|فوائدها|مخاطره|مخاطرها|تأثيره|تأثيرها|^(هل|وهل)\s+(هو|هي)\b|^(كيف يعمل|كيف تعمل)[؟?]?$",RegexOptions.IgnoreCase))follow=true;
  if(follow&&previous!=null)query=previous.Question[..Math.Min(previous.Question.Length,350)]+" "+q;
  stages["questionExpansionMs"]=expansionWatch.Elapsed.TotalMilliseconds;
  stages["preprocessingAndSqlMs"]=watch.Elapsed.TotalMilliseconds;
@@ -36,7 +37,7 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  // Purpose-aware selection prevents result/risk sections from replacing definitions and functions.
  double Purpose(DocumentChunk c)=>EvidenceContext.Purpose(q,c.Section);
  // Reconsider the eligible union before selecting a small context. Fusion scores remain the documented 50/50 values.
- evidence=hits.Where(x=>EvidenceContext.Eligible(x,options,anchors)&&byId.ContainsKey(x.GetProperty("vectorId").GetString()!)).Select(x=>(Chunk:byId[x.GetProperty("vectorId").GetString()!],Score:x.GetProperty("score").GetDouble())).OrderByDescending(x=>x.Score+Purpose(x.Chunk)).Take(topK).ToList();
+ evidence=hits.Where(x=>EvidenceContext.Eligible(x,options,anchors)&&byId.ContainsKey(x.GetProperty("vectorId").GetString()!)).Select(x=>(Chunk:byId[x.GetProperty("vectorId").GetString()!],Score:x.GetProperty("score").GetDouble())).OrderByDescending(x=>x.Score+Purpose(x.Chunk)+EvidenceContext.FunctionFit(q,x.Chunk.Text,anchors)).Take(topK).ToList();
  bool wantsArabic=Regex.IsMatch(q,@"in Arabic|بالعربي|باللغة العربية",RegexOptions.IgnoreCase);
  bool wantsEnglish=Regex.IsMatch(q,@"in English|بالانجليزي|بالإنجليزي|باللغة الإنجليزية|باللغة الانجليزية",RegexOptions.IgnoreCase);
  bool ar=req.Language=="ar"||(req.Language!="en"&&(wantsArabic||(!wantsEnglish&&Regex.IsMatch(q,@"[\u0600-\u06ff]"))));
@@ -63,9 +64,10 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  var context=string.Join("\n\n",evidence.Select((e,i)=>$"[{i+1}] {e.Chunk.Document.Title} — {e.Chunk.Section} ({e.Chunk.Document.Version})\n"+Compact(e.Chunk.Text)));
  if(style=="evidence"){
  stages["extractiveAnswer"]=1;
- answer=(ar?"من المصدر مباشرة — الاقتباس بلغته الأصلية:\n\n":"Direct source excerpts (original language):\n\n")+string.Join("\n\n",evidence.Select((e,i)=>$"**{e.Chunk.Document.Title}** [{i+1}]\n\n> "+Compact(e.Chunk.Text).Replace("\n","\n> ")));
- usedCitations=Enumerable.Range(1,evidence.Count).ToList();stages["contextMs"]=contextWatch.Elapsed.TotalMilliseconds;
- if(emit!=null)await emit("status",new{stage="validating",message="Returning original source passages with verified record citations; no generated translation"});
+ var localized=await localizedSources.Format(uid,evidence.Select(e=>e.Chunk).ToList(),query,ar,anchors,ct,emit);
+ if(!localized.Complete){insufficient=true;fallbackReason="translation-unavailable";}
+ answer=localized.Answer;usedCitations=localized.Citations;stages["translationMs"]=localized.TranslationMs;stages["translatedAnswer"]=localized.Translated?1:0;stages["contextMs"]=contextWatch.Elapsed.TotalMilliseconds;
+ if(emit!=null)await emit("status",new{stage="validating",message=ar?"تثبيت الاستشهادات وإظهار الإجابة":"Checking source citations"});
  }else{
  var clientForTokens=factory.CreateClient("llm");
  async Task<int> CountTokens(string text){using var tr=await clientForTokens.PostAsJsonAsync("/tokenize",new{content=text},ct);tr.EnsureSuccessStatusCode();var td=await tr.Content.ReadFromJsonAsync<JsonElement>(cancellationToken:ct);return td.GetProperty("tokens").GetArrayLength();}
@@ -101,7 +103,7 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  }
  }
  }
- if(insufficient){evidence.Clear();db.UnansweredQuestions.Add(new UnansweredQuestion{UserId=uid,Question=q,Mode=req.Mode});}
+ if(insufficient){if(fallbackReason!="translation-unavailable")evidence.Clear();db.UnansweredQuestions.Add(new UnansweredQuestion{UserId=uid,Question=q,Mode=req.Mode});}
  db.ChatMessages.Add(new ChatMessage{ChatSessionId=session.Id,Role="user",Content=q,Mode=req.Mode,Scope=scope});
  var sqlWatch=Stopwatch.StartNew();var msg=new ChatMessage{ChatSessionId=session.Id,Role="assistant",Content=answer,Question=query,Mode=req.Mode,Scope=scope,ElapsedMs=watch.Elapsed.TotalMilliseconds,Insufficient=insufficient};
  db.ChatMessages.Add(msg);await db.SaveChangesAsync(ct);

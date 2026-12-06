@@ -1,6 +1,6 @@
 # LabMind AI
 
-Local laboratory document retrieval with **fast original-source answers** and optional **streamed local-model drafts**. The existing ASP.NET Core application, SQL Server database, documents, conversations and models are retained.
+Local laboratory document retrieval with **concise source-based answers in the question language** and optional **streamed local-model drafts**. The existing ASP.NET Core application, SQL Server database, documents, conversations and models are retained.
 
 Educational and technical use only. Retrieved text, model output and source citations are not independent clinical validation.
 
@@ -19,13 +19,13 @@ Administration: **http://localhost:5103/admin.html**. After restarting Windows, 
 
 ## Answer styles and measured speed
 
-- **Source answer · fast** is the default. It returns literal indexed passages with server-built citations, without LLM paraphrasing. It supports Arabic/English queries and original Arabic uploads. An English source remains English, including for an Arabic question; the Arabic introduction identifies this explicitly.
+- **Source answer · your language** is the default. It selects concise, relevant evidence and returns Arabic for Arabic questions and English for English questions, unless a language is selected explicitly. Structured measurement lists are localized from retrieved fields; other cross-language excerpts use local OPUS-MT translation. Original passages remain unchanged in the source cards, with server-built citations. Machine-translated text is labeled.
 - **Generated draft · slower** uses the unchanged local Qwen model. Actual SSE tokens are relayed while the model generates them. The UI labels live text as a draft, then replaces it after citation/numeric/safety checks. Stop cancels inference and discards the unverified draft.
 - Searching, context preparation, generation and validation status events reflect actual work. Completed answers are never animated to imitate generation.
 
-On the configured i5-3470 / 8GB CPU-only computer, the final ten-case source benchmark returned in **0.04–2.60 seconds after warm-up**. This is extractive retrieval, **not a five-second LLM claim**. A final short generated file answer took **12.98 seconds**, with an internally measured first token at **8.71 seconds**. Longer generated answers can take considerably longer.
+On the configured i5-3470 / 8GB CPU-only computer, a 13-case language/quality run completed in approximately **0.05–4.91 seconds after warm-up**. Earlier uncached translation trials sometimes exceeded five seconds, including a six-second platelet answer. Translation cache misses and system load can increase latency. This is retrieval plus local translation, **not a five-second Qwen generation claim**. The earlier short generated-file benchmark took **12.98 seconds**, with an internal first token at **8.71 seconds**. Longer generated answers can take considerably longer.
 
-See [the detailed performance and implementation report](Project/PERFORMANCE-UPGRADE-REPORT.md) for baseline comparisons, timing stages, test definitions, hardware pressure and remaining limitations.
+See [the current language and interface report](Project/LANGUAGE-UI-REPORT.md) and [the earlier performance and implementation report](Project/PERFORMANCE-UPGRADE-REPORT.md) for baseline comparisons, timing stages, test definitions, hardware pressure and remaining limitations.
 
 ## Architecture
 
@@ -42,7 +42,7 @@ flowchart LR
  Llama --> Qwen[Qwen3 1.7B Q4_K_M]
 ```
 
-The API validates users, sessions, ownership, knowledge mode and document state. It passes only authorized active/Ready document IDs to retrieval, then rechecks the returned evidence against SQL. The Python worker handles extraction, ingestion embeddings, BM25 and Qdrant. Documents are embedded during ingestion/reindexing, never again for each question.
+The API validates users, sessions, ownership, knowledge mode and document state. For cross-language source answers, a local ONNX Marian translator operates only on the authorized excerpt; its persistent translation cache is user/document/content/model-version scoped. It passes only authorized active/Ready document IDs to retrieval, then rechecks the returned evidence against SQL. The Python worker handles extraction, ingestion embeddings, BM25 and Qdrant. Documents are embedded during ingestion/reindexing, never again for each question.
 
 The optional local generator receives bounded evidence and a small amount of relevant conversation context. Source titles, URLs, pages, sections and text always come from authorized SQL records.
 
@@ -51,7 +51,8 @@ The optional local generator receives bounded evidence and a small amount of rel
 - Generation: [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [Q4_K_M conversion](https://huggingface.co/bartowski/Qwen_Qwen3-1.7B-GGUF), 1,282,439,584 bytes; original Apache-2.0.
 - Embeddings: [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), [Xenova ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small), 118,308,185-byte INT8 model; original MIT; 384 dimensions.
 - llama.cpp b12948: CPU, four threads, one generation slot, 3,072-token context, batch 256 / microbatch 128, resident model and prompt-prefix caching.
-- ONNX Runtime CPU: resident tokenizer/session, two intra-op threads. Startup warms the embedding model.
+- ONNX Runtime CPU: resident tokenizer/session, two intra-op threads. Startup warms the embedding and local translation models.
+- Source translation: Helsinki-NLP OPUS-MT en→ar and ar→en, Xenova quantized ONNX conversions, Apache-2.0 original models. See [translation provenance](Project/translation-provenance.json). Medical terms are protected by a bilingual glossary; numbers, negation and supported unit representations are checked. Unsupported/unsafe translations produce a clarification with access to the original source.
 - Keep `LowMemoryMode=false` with this resident startup configuration.
 
 No model replacement, training, paid API or cloud AI inference was introduced. See [model provenance](Project/model-provenance.json). The legacy i5 and limited free RAM still constrain generation; unavailable GPU/VRAM measurements are not invented.
@@ -72,7 +73,9 @@ Arabic normalization folds diacritics and alef variants. Curated bilingual medic
 
 The normal semantic threshold remains 0.77. Hybrid mode also accepts strong lexical evidence when normalized BM25 is at least 0.90 and every recognized concept/identifier occurs in the authorized passage. A separate test verifies this lexical-only path without lowering the semantic threshold.
 
-Query embedding caches are bounded and keyed by user. Corpus caches include user, authorized IDs and vector revision. Document mutations invalidate corpus caches; authorization is reapplied on every request. Rankings/settings are recomputed, and no final answers or private conversations are cached across users.
+The administration interface uses labeled forms, permission cards, readable monitoring cards and retrieval tables; raw JSON is not presented as the normal UI. Navigation cancels stale fetches and isolates each page container.
+
+Query embedding caches are bounded and keyed by user. Private corpus caches include user, authorized IDs and vector revision. A shared corpus cache is used only for explicitly shared-KB requests whose IDs were authorized and filtered by SQL; no private text enters that cache. Document mutations invalidate corpus caches; authorization is reapplied on every request. Rankings/settings are recomputed, and no final answers or private conversations are cached across users.
 
 Terminology reference resources: [NLM MeSH](https://www.nlm.nih.gov/mesh/meshhome.html), [MedlinePlus Arabic resources](https://medlineplus.gov/languages/arabic.html). No third-party translated leaflet or new MeSH dataset was copied in this upgrade.
 
@@ -149,8 +152,10 @@ Screenshots: [chat](Project/docs/upgrade-screenshots/chat.png), [administration]
 
 ## Limits
 
-Generated Arabic wording and factual synthesis remain unreliable on this small model. The fast default deliberately quotes the indexed evidence rather than inventing a translation. Retrieval can miss relevant passages, and source content itself may be incomplete, historical or inappropriate for a particular situation. Original-source fidelity does not prove clinical correctness.
+Free-form generated Arabic and factual synthesis remain unreliable on the small Qwen model. The source default now localizes focused evidence instead of returning an English paragraph for an Arabic question. Local machine translation can still have stylistic or semantic limitations; original source passages remain available for review. Retrieval can miss relevant passages, and source content itself may be incomplete, historical or inappropriate for a particular situation. Original-source fidelity does not prove clinical correctness.
 
 The five-second source-answer target assumes warmed services. A measured service restart/warm-up took about 40 seconds with a warm OS file cache; physical power-on time was not measured. Generation time depends on prompt length, memory pressure and other applications.
 
 GitHub contains code, source metadata, licensed frontend assets and reports. Database files, original documents, private uploads, model weights, tokens, passwords, caches and backups remain excluded.
+
+Historical English-only replies are preserved as existing conversation records. Start a new conversation and refresh the browser with Ctrl+F5 to use the current interface and response behavior.
