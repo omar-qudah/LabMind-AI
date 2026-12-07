@@ -10,18 +10,25 @@ def search(db,models,embed,d,cache,revision):
  start=time.perf_counter();ids=sorted(set(int(x) for x in d.get('allowedIds',[])))
  if not ids:return {'hits':[],'lexical':[],'semantic':[],'timings':{'totalMs':0}}
  from medical_terms import expand
- query,anchors=expand(d['question']);settings=d.get('settings',{});n=max(5,min(80,int(settings.get('candidates',24))))
+ query,anchors=expand(d['question']);anchors=d.get('topicAnchors') or anchors;settings=d.get('settings',{});n=max(5,min(80,int(settings.get('candidates',24))))
  mode=settings.get('mode','hybrid');kw=float(settings.get('keywordWeight',.5));sw=1-kw
  filt=models.Filter(must=[models.FieldCondition(key='documentId',match=models.MatchAny(any=ids))])
  key=("public" if d.get("publicScope",False) else int(d.get("userId",0)),revision,tuple(ids));corpus=cache.get(key)
  t=time.perf_counter()
  if corpus is None:
-  corpus=[];offset=None
-  while True:
-   batch,offset=db.scroll('labmind',scroll_filter=filt,limit=256,offset=offset,with_vectors=False,with_payload=True)
-   corpus.extend((str(p.id),int(p.payload['documentId']),p.payload['text'],collections.Counter(terms(p.payload['text']))) for p in batch)
-   if offset is None:break
-  if len(cache)>4:cache.clear()
+  allowed=set(ids)
+  shared=next((rows for cached_key,rows in cache.items() if key[0]=='public' and cached_key[0]=='public' and cached_key[1]==revision and allowed.issubset(set(cached_key[2]))),None)
+  if shared is not None:corpus=[row for row in shared if row[1] in allowed]
+  else:
+   corpus=[];offset=None
+   while True:
+    batch,offset=db.scroll('labmind',scroll_filter=filt,limit=256,offset=offset,with_vectors=False,with_payload=True)
+    corpus.extend((str(p.id),int(p.payload['documentId']),p.payload['text'],collections.Counter(terms(p.payload['text']))) for p in batch)
+    if offset is None:break
+  if len(cache)>=8:
+   protected=max(cache,key=lambda k:len(k[2]) if k[0]=='public' else -1)
+   victim=next((k for k in cache if k!=protected),None)
+   if victim is not None:cache.pop(victim)
   cache[key]=corpus
  qt=terms(query);N=len(corpus);avg=sum(sum(c.values()) for _,_,_,c in corpus)/max(N,1)
  dfs={w:sum(w in c for _,_,_,c in corpus) for w in set(qt)}
@@ -31,8 +38,7 @@ def search(db,models,embed,d,cache,revision):
   for w in set(qt):
    tf=c.get(w,0)
    if tf:score+=math.log(1+(N-dfs[w]+.5)/(dfs[w]+.5))*tf*2.2/(tf+1.2*(.25+.75*dl/max(avg,1)))
-  phrase=' '.join(qt)
-  if len(qt)>1 and phrase in ' '.join(terms(text)):score+=1
+  if len(qt)>1 and ' '.join(qt) in normalize(text):score+=1
   if score>0:lexical.append({'vectorId':vid,'documentId':did,'keywordRaw':score})
  lexical=sorted(lexical,key=lambda x:x['keywordRaw'],reverse=True)[:n]
  lexMs=(time.perf_counter()-t)*1000;t=time.perf_counter();sem=[];embMs=0;vectorMs=0

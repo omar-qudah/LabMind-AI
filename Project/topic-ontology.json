@@ -1,0 +1,2411 @@
+[
+  {
+    "title": "python-astm 0.5.0 protocol, records and codec authored documentation",
+    "aliases": [
+      "python-astm 0.5.0 protocol, records and codec authored documentation",
+      "ASTM",
+      "بروتوكول ASTM"
+    ],
+    "arabicLabel": "ASTM",
+    "url": "https://pypi.org/project/astm/0.5.0/"
+  },
+  {
+    "title": "HAPI HL7 over HTTP implementation",
+    "aliases": [
+      "HAPI HL7 over HTTP implementation",
+      "HL7 over HTTP",
+      "نقل HL7 عبر HTTP"
+    ],
+    "arabicLabel": "HL7 over HTTP",
+    "url": "https://hapifhir.github.io/hapi-hl7v2/hapi-hl7overhttp/doc_hapi.html"
+  },
+  {
+    "title": "HAPI HL7 v2 by example: messages and transport",
+    "aliases": [
+      "HAPI HL7 v2 by example: messages and transport",
+      "HL7 v2",
+      "اتش ال سبعة",
+      "بروتوكول HL7"
+    ],
+    "arabicLabel": "HL7 v2",
+    "url": "https://hapifhir.github.io/hapi-hl7v2/devbyexample.html"
+  },
+  {
+    "title": "HAPI HL7 v2 implementation overview",
+    "aliases": [
+      "HAPI HL7 v2 implementation overview",
+      "HL7 v2",
+      "اتش ال سبعة",
+      "بروتوكول HL7"
+    ],
+    "arabicLabel": "HL7 v2",
+    "url": "https://hapifhir.github.io/hapi-hl7v2/index.html"
+  },
+  {
+    "title": "WHO Laboratory biosafety manual fourth edition",
+    "aliases": [
+      "WHO Laboratory biosafety manual fourth edition",
+      "السلامة الحيوية",
+      "المخاطر الحيوية",
+      "السلامة بالمختبر"
+    ],
+    "arabicLabel": "السلامة الحيوية",
+    "url": "https://www.who.int/publications/i/item/9789240011311"
+  },
+  {
+    "title": "Implementation of internal quality control program for monitoring of enzyme-linked immunosorbent assay performance at a blood center",
+    "aliases": [
+      "Implementation of internal quality control program for monitoring of enzyme-linked immunosorbent assay performance at a blood center",
+      "ضبط الجودة"
+    ],
+    "arabicLabel": "Implementation of internal quality control program for monitoring of enzyme-linked immunosorbent assay performance at a blood center",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8294434/"
+  },
+  {
+    "title": "Scoring System for Detecting Spurious Hemolysis in Anticoagulated Blood Specimens",
+    "aliases": [
+      "Scoring System for Detecting Spurious Hemolysis in Anticoagulated Blood Specimens"
+    ],
+    "arabicLabel": "Scoring System for Detecting Spurious Hemolysis in Anticoagulated Blood Specimens",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4390703/"
+  },
+  {
+    "title": "Effects of specimen haemolysis on complete blood count results by Abbott Alinity hq System",
+    "aliases": [
+      "Effects of specimen haemolysis on complete blood count results by Abbott Alinity hq System",
+      "تعداد الدم الكامل",
+      "فحص الدم الشامل",
+      "صورة الدم",
+      "CBC"
+    ],
+    "arabicLabel": "تعداد الدم الكامل",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8495619/"
+  },
+  {
+    "title": "FDA Regulatory Testing Laboratory Manual of Quality Policies revision 07 July 2025",
+    "aliases": [
+      "FDA Regulatory Testing Laboratory Manual of Quality Policies revision 07 July 2025",
+      "سياسة الجودة",
+      "سياسات الجودة"
+    ],
+    "arabicLabel": "سياسة الجودة",
+    "url": "https://www.fda.gov/media/187901/download"
+  },
+  {
+    "title": "Developing an Individualized Quality Control Plan (IQCP): A step-by-step guide",
+    "aliases": [
+      "Developing an Individualized Quality Control Plan (IQCP): A step-by-step guide",
+      "Developing an Individualized Quality Control Plan : A step-by-step guide",
+      "IQCP",
+      "خطة ضبط الجودة الفردية",
+      "خطة الجودة المخصصة",
+      "ضبط الجودة"
+    ],
+    "arabicLabel": "خطة ضبط الجودة الفردية",
+    "url": "https://www.cms.gov/Regulations-and-Guidance/Legislation/CLIA/Downloads/IQCP-Workbook.pdf"
+  },
+  {
+    "title": "White Blood Count (WBC)",
+    "aliases": [
+      "White Blood Count (WBC)",
+      "White Blood Count",
+      "WBC",
+      "تعداد كريات الدم البيضاء",
+      "عدد الكريات البيضاء",
+      "فحص WBC",
+      "white blood cells"
+    ],
+    "arabicLabel": "تعداد كريات الدم البيضاء",
+    "url": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/"
+  },
+  {
+    "title": "White Blood Cell (WBC) in Stool",
+    "aliases": [
+      "White Blood Cell (WBC) in Stool",
+      "White Blood Cell  in Stool",
+      "WBC",
+      "كريات الدم البيضاء في البراز",
+      "خلايا بيضاء في البراز",
+      "البراز"
+    ],
+    "arabicLabel": "كريات الدم البيضاء في البراز",
+    "url": "https://medlineplus.gov/lab-tests/white-blood-cell-wbc-in-stool/"
+  },
+  {
+    "title": "Vitamin E (Tocopherol) Test",
+    "aliases": [
+      "Vitamin E (Tocopherol) Test",
+      "Vitamin E",
+      "Tocopherol",
+      "فيتامين هـ",
+      "فيتامين E"
+    ],
+    "arabicLabel": "فيتامين هـ",
+    "url": "https://medlineplus.gov/lab-tests/vitamin-e-tocopherol-test/"
+  },
+  {
+    "title": "Vitamin D Test",
+    "aliases": [
+      "Vitamin D Test",
+      "Vitamin D",
+      "فيتامين د",
+      "فيتامين D"
+    ],
+    "arabicLabel": "فيتامين د",
+    "url": "https://medlineplus.gov/lab-tests/vitamin-d-test/"
+  },
+  {
+    "title": "Vitamin B Test",
+    "aliases": [
+      "Vitamin B Test",
+      "Vitamin B",
+      "فيتامين ب",
+      "فيتامين B"
+    ],
+    "arabicLabel": "فيتامين ب",
+    "url": "https://medlineplus.gov/lab-tests/vitamin-b-test/"
+  },
+  {
+    "title": "Urobilinogen in Urine",
+    "aliases": [
+      "Urobilinogen in Urine",
+      "اليوروبيلينوجين",
+      "يوروبيلينوجين",
+      "البول"
+    ],
+    "arabicLabel": "اليوروبيلينوجين",
+    "url": "https://medlineplus.gov/lab-tests/urobilinogen-in-urine/"
+  },
+  {
+    "title": "TSH (Thyroid-stimulating hormone) Test",
+    "aliases": [
+      "TSH (Thyroid-stimulating hormone) Test",
+      "الهرمون المنبه للدرقية",
+      "الهرمون المحفز للدرقية",
+      "TSH",
+      "الغدة الدرقية",
+      "الهرمون المنبه للغدة الدرقية"
+    ],
+    "arabicLabel": "الهرمون المنبه للدرقية",
+    "url": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/"
+  },
+  {
+    "title": "Triiodothyronine (T3) Tests",
+    "aliases": [
+      "Triiodothyronine (T3) Tests",
+      "Triiodothyronine",
+      "T3",
+      "ثلاثي يودوثيرونين",
+      "ثلاثي اليودوثيرونين"
+    ],
+    "arabicLabel": "ثلاثي يودوثيرونين",
+    "url": "https://medlineplus.gov/lab-tests/triiodothyronine-t3-tests/"
+  },
+  {
+    "title": "Total Protein and Albumin/Globulin (A/G) Ratio",
+    "aliases": [
+      "Total Protein and Albumin/Globulin (A/G) Ratio",
+      "Total Protein and Albumin/Globulin  Ratio",
+      "A/G",
+      "الألبومين",
+      "الالبومين",
+      "ألبومين",
+      "البومين",
+      "الغلوبولين",
+      "الجلوبيولين",
+      "البروتين الكلي",
+      "نسبة الألبومين والغلوبولين",
+      "نسبة A/G"
+    ],
+    "arabicLabel": "البروتين الكلي",
+    "url": "https://medlineplus.gov/lab-tests/total-protein-and-albumin-globulin-a-g-ratio/"
+  },
+  {
+    "title": "Thyroxine (T4) Test",
+    "aliases": [
+      "Thyroxine (T4) Test",
+      "Thyroxine",
+      "T4",
+      "الثيروكسين",
+      "ثيروكسين"
+    ],
+    "arabicLabel": "الثيروكسين",
+    "url": "https://medlineplus.gov/lab-tests/thyroxine-t4-test/"
+  },
+  {
+    "title": "Thyroid Antibody Tests",
+    "aliases": [
+      "Thyroid Antibody Tests",
+      "Thyroid Antibody",
+      "أجسام مضادة للدرقية",
+      "مضادات الدرقية",
+      "الأجسام المضادة للغدة الدرقية",
+      "الغدة الدرقية"
+    ],
+    "arabicLabel": "أجسام مضادة للدرقية",
+    "url": "https://medlineplus.gov/lab-tests/thyroid-antibody-tests/"
+  },
+  {
+    "title": "Stool Elastase Test",
+    "aliases": [
+      "Stool Elastase Test",
+      "Stool Elastase",
+      "إيلاستاز البراز",
+      "إلاستاز البراز",
+      "البراز"
+    ],
+    "arabicLabel": "إيلاستاز البراز",
+    "url": "https://medlineplus.gov/lab-tests/stool-elastase-test/"
+  },
+  {
+    "title": "Sputum Culture",
+    "aliases": [
+      "Sputum Culture",
+      "مزرعة البلغم",
+      "زراعة البلغم",
+      "البلغم"
+    ],
+    "arabicLabel": "مزرعة البلغم",
+    "url": "https://medlineplus.gov/lab-tests/sputum-culture/"
+  },
+  {
+    "title": "Red Blood Cell Antibody Screen",
+    "aliases": [
+      "Red Blood Cell Antibody Screen",
+      "أضداد كريات الدم الحمراء",
+      "مضادات كريات الدم الحمراء"
+    ],
+    "arabicLabel": "أضداد كريات الدم الحمراء",
+    "url": "https://medlineplus.gov/lab-tests/red-blood-cell-antibody-screen/"
+  },
+  {
+    "title": "Red Blood Cell (RBC) Indices",
+    "aliases": [
+      "Red Blood Cell (RBC) Indices",
+      "Red Blood Cell  Indices",
+      "RBC",
+      "مؤشرات كريات الدم الحمراء",
+      "مؤشرات الدم الحمراء",
+      "RBC indices"
+    ],
+    "arabicLabel": "مؤشرات كريات الدم الحمراء",
+    "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-indices/"
+  },
+  {
+    "title": "Red Blood Cell (RBC) Count",
+    "aliases": [
+      "Red Blood Cell (RBC) Count",
+      "Red Blood Cell  Count",
+      "RBC",
+      "تعداد كريات الدم الحمراء",
+      "عدد كريات الدم الحمراء",
+      "RBC count",
+      "red blood cell count"
+    ],
+    "arabicLabel": "تعداد كريات الدم الحمراء",
+    "url": "https://medlineplus.gov/lab-tests/red-blood-cell-rbc-count/"
+  },
+  {
+    "title": "Protein in Urine",
+    "aliases": [
+      "Protein in Urine",
+      "البروتين في البول",
+      "بروتين البول",
+      "الزلال في البول",
+      "البول"
+    ],
+    "arabicLabel": "البروتين في البول",
+    "url": "https://medlineplus.gov/lab-tests/protein-in-urine/"
+  },
+  {
+    "title": "Protein Electrophoresis by Immunofixation Blood Test",
+    "aliases": [
+      "Protein Electrophoresis by Immunofixation Blood Test",
+      "Protein Electrophoresis by Immunofixation",
+      "الرحلان الكهربائي للبروتينات",
+      "تثبيت مناعي للبروتينات"
+    ],
+    "arabicLabel": "الرحلان الكهربائي للبروتينات",
+    "url": "https://medlineplus.gov/lab-tests/protein-electrophoresis-by-immunofixation-blood-test/"
+  },
+  {
+    "title": "Protein C and Protein S Tests",
+    "aliases": [
+      "Protein C and Protein S Tests",
+      "Protein C and Protein S",
+      "البروتين سي والبروتين إس",
+      "البروتين C",
+      "البروتين S"
+    ],
+    "arabicLabel": "البروتين سي والبروتين إس",
+    "url": "https://medlineplus.gov/lab-tests/protein-c-and-protein-s-tests/"
+  },
+  {
+    "title": "Phosphate in Urine",
+    "aliases": [
+      "Phosphate in Urine",
+      "فوسفات البول",
+      "الفسفور في البول",
+      "البول"
+    ],
+    "arabicLabel": "فوسفات البول",
+    "url": "https://medlineplus.gov/lab-tests/phosphate-in-urine/"
+  },
+  {
+    "title": "Parathyroid Hormone (PTH) Test",
+    "aliases": [
+      "Parathyroid Hormone (PTH) Test",
+      "Parathyroid Hormone",
+      "PTH",
+      "جار الدرقية",
+      "جارات الدرق",
+      "هرمون جار الدرقية"
+    ],
+    "arabicLabel": "جار الدرقية",
+    "url": "https://medlineplus.gov/lab-tests/parathyroid-hormone-pth-test/"
+  },
+  {
+    "title": "Ova and Parasite Test",
+    "aliases": [
+      "Ova and Parasite Test",
+      "Ova and Parasite",
+      "بيوض وطفيليات",
+      "بيض الطفيليات",
+      "فحص الطفيليات"
+    ],
+    "arabicLabel": "بيوض وطفيليات",
+    "url": "https://medlineplus.gov/lab-tests/ova-and-parasite-test/"
+  },
+  {
+    "title": "Osmolality Tests",
+    "aliases": [
+      "Osmolality Tests",
+      "Osmolality",
+      "الأسمولالية",
+      "التناضح",
+      "الاسمولالية"
+    ],
+    "arabicLabel": "الأسمولالية",
+    "url": "https://medlineplus.gov/lab-tests/osmolality-tests/"
+  },
+  {
+    "title": "Opioid Testing",
+    "aliases": [
+      "Opioid Testing",
+      "الأفيونات",
+      "فحص المواد الأفيونية"
+    ],
+    "arabicLabel": "الأفيونات",
+    "url": "https://medlineplus.gov/lab-tests/opioid-testing/"
+  },
+  {
+    "title": "Nitrites in Urine",
+    "aliases": [
+      "Nitrites in Urine",
+      "النيتريت",
+      "نيتريت البول",
+      "البول"
+    ],
+    "arabicLabel": "النيتريت",
+    "url": "https://medlineplus.gov/lab-tests/nitrites-in-urine/"
+  },
+  {
+    "title": "Natriuretic Peptide Tests (BNP, NT-proBNP)",
+    "aliases": [
+      "Natriuretic Peptide Tests (BNP, NT-proBNP)",
+      "Natriuretic Peptide",
+      "BNP",
+      "NT-proBNP",
+      "الببتيد المدر للصوديوم"
+    ],
+    "arabicLabel": "الببتيد المدر للصوديوم",
+    "url": "https://medlineplus.gov/lab-tests/natriuretic-peptide-tests-bnp-nt-probnp/"
+  },
+  {
+    "title": "Nasal Swab",
+    "aliases": [
+      "Nasal Swab",
+      "المسحة الأنفية",
+      "مسحة الأنف"
+    ],
+    "arabicLabel": "المسحة الأنفية",
+    "url": "https://medlineplus.gov/lab-tests/nasal-swab/"
+  },
+  {
+    "title": "Myasthenia Gravis Tests",
+    "aliases": [
+      "Myasthenia Gravis Tests",
+      "Myasthenia Gravis",
+      "الوهن العضلي"
+    ],
+    "arabicLabel": "الوهن العضلي",
+    "url": "https://medlineplus.gov/lab-tests/myasthenia-gravis-tests/"
+  },
+  {
+    "title": "Mucus in Urine",
+    "aliases": [
+      "Mucus in Urine",
+      "مخاط البول",
+      "المخاط في البول",
+      "البول",
+      "المخاط"
+    ],
+    "arabicLabel": "مخاط البول",
+    "url": "https://medlineplus.gov/lab-tests/mucus-in-urine/"
+  },
+  {
+    "title": "MTHFR Gene Test",
+    "aliases": [
+      "MTHFR Gene Test",
+      "MTHFR Gene",
+      "MTHFR"
+    ],
+    "arabicLabel": "MTHFR",
+    "url": "https://medlineplus.gov/lab-tests/mthfr-gene-test/"
+  },
+  {
+    "title": "MRSA Tests",
+    "aliases": [
+      "MRSA Tests",
+      "MRSA",
+      "المكورات العنقودية المقاومة للميثيسيلين",
+      "العنقوديات المقاومة"
+    ],
+    "arabicLabel": "المكورات العنقودية المقاومة للميثيسيلين",
+    "url": "https://medlineplus.gov/lab-tests/mrsa-tests/"
+  },
+  {
+    "title": "MPV Blood Test",
+    "aliases": [
+      "MPV Blood Test",
+      "متوسط حجم الصفائح",
+      "MPV"
+    ],
+    "arabicLabel": "متوسط حجم الصفائح",
+    "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/"
+  },
+  {
+    "title": "Mononucleosis (Mono) Tests",
+    "aliases": [
+      "Mononucleosis (Mono) Tests",
+      "Mononucleosis",
+      "Mono",
+      "كثرة الوحيدات",
+      "داء الوحيدات"
+    ],
+    "arabicLabel": "كثرة الوحيدات",
+    "url": "https://medlineplus.gov/lab-tests/mononucleosis-mono-tests/"
+  },
+  {
+    "title": "Microalbumin Creatinine Ratio",
+    "aliases": [
+      "Microalbumin Creatinine Ratio",
+      "الكرياتينين",
+      "كرياتينين",
+      "نسبة الألبومين للكرياتينين",
+      "البومين الكرياتينين",
+      "الميكروألبومين"
+    ],
+    "arabicLabel": "نسبة الألبومين للكرياتينين",
+    "url": "https://medlineplus.gov/lab-tests/microalbumin-creatinine-ratio/"
+  },
+  {
+    "title": "Methylmalonic Acid (MMA) Test",
+    "aliases": [
+      "Methylmalonic Acid (MMA) Test",
+      "Methylmalonic Acid",
+      "MMA",
+      "حمض الميثيل مالونيك"
+    ],
+    "arabicLabel": "حمض الميثيل مالونيك",
+    "url": "https://medlineplus.gov/lab-tests/methylmalonic-acid-mma-test/"
+  },
+  {
+    "title": "Meningococcal Disease Tests",
+    "aliases": [
+      "Meningococcal Disease Tests",
+      "Meningococcal Disease",
+      "المكورات السحائية",
+      "الالتهاب السحائي"
+    ],
+    "arabicLabel": "المكورات السحائية",
+    "url": "https://medlineplus.gov/lab-tests/meningococcal-disease-tests/"
+  },
+  {
+    "title": "Measles and Mumps Tests",
+    "aliases": [
+      "Measles and Mumps Tests",
+      "Measles and Mumps",
+      "الحصبة",
+      "النكاف"
+    ],
+    "arabicLabel": "الحصبة",
+    "url": "https://medlineplus.gov/lab-tests/measles-and-mumps-tests/"
+  },
+  {
+    "title": "MCV (Mean Corpuscular Volume)",
+    "aliases": [
+      "MCV (Mean Corpuscular Volume)",
+      "متوسط حجم الكرية",
+      "متوسط حجم الكريات",
+      "MCV"
+    ],
+    "arabicLabel": "متوسط حجم الكرية",
+    "url": "https://medlineplus.gov/lab-tests/mcv-mean-corpuscular-volume/"
+  },
+  {
+    "title": "Malaria Tests",
+    "aliases": [
+      "Malaria Tests",
+      "Malaria",
+      "الملاريا",
+      "ملاريا"
+    ],
+    "arabicLabel": "الملاريا",
+    "url": "https://medlineplus.gov/lab-tests/malaria-tests/"
+  },
+  {
+    "title": "Magnesium Blood Test",
+    "aliases": [
+      "Magnesium Blood Test",
+      "Magnesium",
+      "المغنيسيوم",
+      "المغنسيوم"
+    ],
+    "arabicLabel": "المغنيسيوم",
+    "url": "https://medlineplus.gov/lab-tests/magnesium-blood-test/"
+  },
+  {
+    "title": "Lyme Disease Tests",
+    "aliases": [
+      "Lyme Disease Tests",
+      "Lyme Disease",
+      "داء لايم",
+      "مرض لايم"
+    ],
+    "arabicLabel": "داء لايم",
+    "url": "https://medlineplus.gov/lab-tests/lyme-disease-tests/"
+  },
+  {
+    "title": "Luteinizing Hormone (LH) Levels Test",
+    "aliases": [
+      "Luteinizing Hormone (LH) Levels Test",
+      "Luteinizing Hormone  Levels",
+      "LH",
+      "الهرمون الملوتن",
+      "الهرمون اللوتيني",
+      "الهرمون المنشط للجسم الأصفر"
+    ],
+    "arabicLabel": "الهرمون الملوتن",
+    "url": "https://medlineplus.gov/lab-tests/luteinizing-hormone-lh-levels-test/"
+  },
+  {
+    "title": "Lung Cancer Genetic Tests",
+    "aliases": [
+      "Lung Cancer Genetic Tests",
+      "Lung Cancer Genetic"
+    ],
+    "arabicLabel": "Lung Cancer Genetic Tests",
+    "url": "https://medlineplus.gov/lab-tests/lung-cancer-genetic-tests/"
+  },
+  {
+    "title": "Lipoprotein (a) Blood Test",
+    "aliases": [
+      "Lipoprotein (a) Blood Test",
+      "Lipoprotein",
+      "البروتين الدهني",
+      "البروتينات الدهنية"
+    ],
+    "arabicLabel": "البروتين الدهني",
+    "url": "https://medlineplus.gov/lab-tests/lipoprotein-a-blood-test/"
+  },
+  {
+    "title": "Lipase Tests",
+    "aliases": [
+      "Lipase Tests",
+      "Lipase",
+      "الليباز",
+      "ليباز"
+    ],
+    "arabicLabel": "الليباز",
+    "url": "https://medlineplus.gov/lab-tests/lipase-tests/"
+  },
+  {
+    "title": "Legionella Tests",
+    "aliases": [
+      "Legionella Tests",
+      "Legionella",
+      "الليجيونيلا",
+      "ليجيونيلا",
+      "الفيلقية"
+    ],
+    "arabicLabel": "الليجيونيلا",
+    "url": "https://medlineplus.gov/lab-tests/legionella-tests/"
+  },
+  {
+    "title": "Lactose Tolerance Tests",
+    "aliases": [
+      "Lactose Tolerance Tests",
+      "Lactose Tolerance",
+      "تحمل اللاكتوز",
+      "سكر الحليب",
+      "عدم تحمل اللاكتوز"
+    ],
+    "arabicLabel": "تحمل اللاكتوز",
+    "url": "https://medlineplus.gov/lab-tests/lactose-tolerance-tests/"
+  },
+  {
+    "title": "Lactate Test",
+    "aliases": [
+      "Lactate Test",
+      "Lactate",
+      "اللاكتات",
+      "اللاكتيك",
+      "حمض اللاكتيك"
+    ],
+    "arabicLabel": "اللاكتات",
+    "url": "https://medlineplus.gov/lab-tests/lactate-test/"
+  },
+  {
+    "title": "Lactate Dehydrogenase (LDH) Test",
+    "aliases": [
+      "Lactate Dehydrogenase (LDH) Test",
+      "Lactate Dehydrogenase",
+      "LDH",
+      "نازعة هيدروجين اللاكتات",
+      "إنزيم LDH"
+    ],
+    "arabicLabel": "نازعة هيدروجين اللاكتات",
+    "url": "https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-test/"
+  },
+  {
+    "title": "Lactate Dehydrogenase (LDH) Isoenzymes Test",
+    "aliases": [
+      "Lactate Dehydrogenase (LDH) Isoenzymes Test",
+      "Lactate Dehydrogenase  Isoenzymes",
+      "LDH",
+      "نازعة هيدروجين اللاكتات",
+      "إنزيم LDH",
+      "النظائر الإنزيمية للاكتات",
+      "LDH isoenzymes"
+    ],
+    "arabicLabel": "النظائر الإنزيمية للاكتات",
+    "url": "https://medlineplus.gov/lab-tests/lactate-dehydrogenase-ldh-isoenzymes-test/"
+  },
+  {
+    "title": "Kidney Stone Analysis",
+    "aliases": [
+      "Kidney Stone Analysis",
+      "حصوة الكلى",
+      "حصى الكلى",
+      "تحليل الحصوة"
+    ],
+    "arabicLabel": "حصوة الكلى",
+    "url": "https://medlineplus.gov/lab-tests/kidney-stone-analysis/"
+  },
+  {
+    "title": "Ketones in Urine",
+    "aliases": [
+      "Ketones in Urine",
+      "الكيتونات في البول",
+      "كيتونات البول",
+      "الكيتونات",
+      "البول"
+    ],
+    "arabicLabel": "الكيتونات في البول",
+    "url": "https://medlineplus.gov/lab-tests/ketones-in-urine/"
+  },
+  {
+    "title": "Ketones in Blood",
+    "aliases": [
+      "Ketones in Blood",
+      "الكيتونات في الدم",
+      "كيتونات الدم",
+      "الكيتونات"
+    ],
+    "arabicLabel": "الكيتونات في الدم",
+    "url": "https://medlineplus.gov/lab-tests/ketones-in-blood/"
+  },
+  {
+    "title": "Karyotype Genetic Test",
+    "aliases": [
+      "Karyotype Genetic Test",
+      "Karyotype Genetic",
+      "النمط النووي",
+      "النمط الكروموسومي",
+      "كاريوتايب",
+      "الكاريوتايب",
+      "الكاريوتيب"
+    ],
+    "arabicLabel": "النمط النووي",
+    "url": "https://medlineplus.gov/lab-tests/karyotype-genetic-test/"
+  },
+  {
+    "title": "Iron Tests",
+    "aliases": [
+      "Iron Tests",
+      "Iron",
+      "الحديد",
+      "فحص الحديد"
+    ],
+    "arabicLabel": "الحديد",
+    "url": "https://medlineplus.gov/lab-tests/iron-tests/"
+  },
+  {
+    "title": "Insulin in Blood Test",
+    "aliases": [
+      "Insulin in Blood Test",
+      "Insulin in",
+      "الإنسولين",
+      "الانسولين",
+      "الأنسولين"
+    ],
+    "arabicLabel": "الإنسولين",
+    "url": "https://medlineplus.gov/lab-tests/insulin-in-blood-test/"
+  },
+  {
+    "title": "Immunoglobulins Blood Test",
+    "aliases": [
+      "Immunoglobulins Blood Test",
+      "Immunoglobulins",
+      "الغلوبولين المناعي",
+      "الغلوبولينات المناعية",
+      "الاجسام المناعية"
+    ],
+    "arabicLabel": "الغلوبولين المناعي",
+    "url": "https://medlineplus.gov/lab-tests/immunoglobulins-blood-test/"
+  },
+  {
+    "title": "IGF-1 (Insulin-like Growth Factor 1) Test",
+    "aliases": [
+      "IGF-1 (Insulin-like Growth Factor 1) Test",
+      "IGF-1",
+      "عامل النمو الشبيه بالإنسولين",
+      "الإنسولين",
+      "الانسولين",
+      "الأنسولين"
+    ],
+    "arabicLabel": "الإنسولين",
+    "url": "https://medlineplus.gov/lab-tests/igf-1-insulin-like-growth-factor-1-test/"
+  },
+  {
+    "title": "Human Papillomavirus (HPV) Test",
+    "aliases": [
+      "Human Papillomavirus (HPV) Test",
+      "Human Papillomavirus",
+      "HPV",
+      "فيروس الورم الحليمي"
+    ],
+    "arabicLabel": "فيروس الورم الحليمي",
+    "url": "https://medlineplus.gov/lab-tests/human-papillomavirus-hpv-test/"
+  },
+  {
+    "title": "How to Prepare Your Child for a Lab Test",
+    "aliases": [
+      "How to Prepare Your Child for a Lab Test",
+      "How to Prepare Your Child for a Lab",
+      "تحضير الطفل للفحص",
+      "تحضير طفلي للتحليل"
+    ],
+    "arabicLabel": "تحضير الطفل للفحص",
+    "url": "https://medlineplus.gov/lab-tests/how-to-prepare-your-child-for-a-lab-test/"
+  },
+  {
+    "title": "How to Cope with Medical Test Anxiety",
+    "aliases": [
+      "How to Cope with Medical Test Anxiety",
+      "قلق الفحص الطبي",
+      "القلق من الفحوصات",
+      "قلق التحاليل"
+    ],
+    "arabicLabel": "قلق الفحص الطبي",
+    "url": "https://medlineplus.gov/lab-tests/how-to-cope-with-medical-test-anxiety/"
+  },
+  {
+    "title": "Homocysteine Test",
+    "aliases": [
+      "Homocysteine Test",
+      "Homocysteine",
+      "الهوموسيستين"
+    ],
+    "arabicLabel": "الهوموسيستين",
+    "url": "https://medlineplus.gov/lab-tests/homocysteine-test/"
+  },
+  {
+    "title": "HIV Viral Load",
+    "aliases": [
+      "HIV Viral Load",
+      "الحمل الفيروسي لنقص المناعة",
+      "حمل فيروس الإيدز"
+    ],
+    "arabicLabel": "الحمل الفيروسي لنقص المناعة",
+    "url": "https://medlineplus.gov/lab-tests/hiv-viral-load/"
+  },
+  {
+    "title": "HIV Screening Test",
+    "aliases": [
+      "HIV Screening Test",
+      "HIV Screening",
+      "فحص فيروس نقص المناعة",
+      "فحص الإيدز",
+      "HIV"
+    ],
+    "arabicLabel": "فحص فيروس نقص المناعة",
+    "url": "https://medlineplus.gov/lab-tests/hiv-screening-test/"
+  },
+  {
+    "title": "Herpes (HSV) Test",
+    "aliases": [
+      "Herpes (HSV) Test",
+      "Herpes",
+      "HSV",
+      "الهربس",
+      "الحلأ"
+    ],
+    "arabicLabel": "الهربس",
+    "url": "https://medlineplus.gov/lab-tests/herpes-hsv-test/"
+  },
+  {
+    "title": "HER2 Tumor Marker Test",
+    "aliases": [
+      "HER2 Tumor Marker Test",
+      "HER2 Tumor Marker",
+      "HER2"
+    ],
+    "arabicLabel": "HER2",
+    "url": "https://medlineplus.gov/lab-tests/her2-tumor-marker-test/"
+  },
+  {
+    "title": "Hepatitis Testing",
+    "aliases": [
+      "Hepatitis Testing",
+      "التهاب الكبد"
+    ],
+    "arabicLabel": "التهاب الكبد",
+    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+  },
+  {
+    "title": "Hemoglobin Electrophoresis",
+    "aliases": [
+      "Hemoglobin Electrophoresis",
+      "الهيموغلوبين",
+      "الهيموجلوبين",
+      "هيموغلوبين",
+      "هيموجلوبين",
+      "الرحلان الكهربائي للهيموغلوبين",
+      "فصل الهيموغلوبين"
+    ],
+    "arabicLabel": "الرحلان الكهربائي للهيموغلوبين",
+    "url": "https://medlineplus.gov/lab-tests/hemoglobin-electrophoresis/"
+  },
+  {
+    "title": "Helicobacter pylori (H. pylori) Tests",
+    "aliases": [
+      "Helicobacter pylori (H. pylori) Tests",
+      "Helicobacter pylori",
+      "جرثومة المعدة",
+      "الملوية البوابية",
+      "هيليكوباكتر بيلوري",
+      "H. pylori"
+    ],
+    "arabicLabel": "جرثومة المعدة",
+    "url": "https://medlineplus.gov/lab-tests/helicobacter-pylori-h-pylori-tests/"
+  },
+  {
+    "title": "Heavy Metal Testing",
+    "aliases": [
+      "Heavy Metal Testing",
+      "المعادن الثقيلة"
+    ],
+    "arabicLabel": "المعادن الثقيلة",
+    "url": "https://medlineplus.gov/lab-tests/heavy-metal-testing/"
+  },
+  {
+    "title": "Haptoglobin (HP) Test",
+    "aliases": [
+      "Haptoglobin (HP) Test",
+      "Haptoglobin",
+      "HP",
+      "الهابتوغلوبين",
+      "الهابتوجلوبين"
+    ],
+    "arabicLabel": "الهابتوغلوبين",
+    "url": "https://medlineplus.gov/lab-tests/haptoglobin-hp-test/"
+  },
+  {
+    "title": "Growth Hormone Tests",
+    "aliases": [
+      "Growth Hormone Tests",
+      "Growth Hormone",
+      "هرمون النمو"
+    ],
+    "arabicLabel": "هرمون النمو",
+    "url": "https://medlineplus.gov/lab-tests/growth-hormone-tests/"
+  },
+  {
+    "title": "Gonorrhea Test",
+    "aliases": [
+      "Gonorrhea Test",
+      "Gonorrhea",
+      "السيلان",
+      "فحص السيلان"
+    ],
+    "arabicLabel": "السيلان",
+    "url": "https://medlineplus.gov/lab-tests/gonorrhea-test/"
+  },
+  {
+    "title": "Glucose in Urine Test",
+    "aliases": [
+      "Glucose in Urine Test",
+      "Glucose in Urine",
+      "سكر البول",
+      "الجلوكوز في البول",
+      "جلوكوز البول",
+      "الجلوكوز",
+      "البول"
+    ],
+    "arabicLabel": "سكر البول",
+    "url": "https://medlineplus.gov/lab-tests/glucose-in-urine-test/"
+  },
+  {
+    "title": "Glucagon Blood Test",
+    "aliases": [
+      "Glucagon Blood Test",
+      "Glucagon",
+      "الجلوكاجون",
+      "الغلوكاغون"
+    ],
+    "arabicLabel": "الجلوكاجون",
+    "url": "https://medlineplus.gov/lab-tests/glucagon-blood-test/"
+  },
+  {
+    "title": "Globulin Test",
+    "aliases": [
+      "Globulin Test",
+      "Globulin",
+      "الغلوبولين",
+      "الجلوبيولين"
+    ],
+    "arabicLabel": "الغلوبولين",
+    "url": "https://medlineplus.gov/lab-tests/globulin-test/"
+  },
+  {
+    "title": "Gamma-glutamyl Transferase (GGT) Test",
+    "aliases": [
+      "Gamma-glutamyl Transferase (GGT) Test",
+      "Gamma-glutamyl Transferase",
+      "GGT",
+      "غاما غلوتاميل",
+      "جاما جلوتاميل"
+    ],
+    "arabicLabel": "غاما غلوتاميل",
+    "url": "https://medlineplus.gov/lab-tests/gamma-glutamyl-transferase-ggt-test/"
+  },
+  {
+    "title": "Galactosemia Tests",
+    "aliases": [
+      "Galactosemia Tests",
+      "Galactosemia",
+      "الغالاكتوزيميا",
+      "الجالاكتوزيميا"
+    ],
+    "arabicLabel": "الغالاكتوزيميا",
+    "url": "https://medlineplus.gov/lab-tests/galactosemia-tests/"
+  },
+  {
+    "title": "G6PD Test",
+    "aliases": [
+      "G6PD Test",
+      "G6PD",
+      "نقص إنزيم الفول",
+      "إنزيم الفول"
+    ],
+    "arabicLabel": "نقص إنزيم الفول",
+    "url": "https://medlineplus.gov/lab-tests/g6pd-test/"
+  },
+  {
+    "title": "Fungal Culture Test",
+    "aliases": [
+      "Fungal Culture Test",
+      "Fungal Culture",
+      "زراعة الفطريات",
+      "مزرعة الفطريات",
+      "فطري"
+    ],
+    "arabicLabel": "زراعة الفطريات",
+    "url": "https://medlineplus.gov/lab-tests/fungal-culture-test/"
+  },
+  {
+    "title": "Free Light Chains",
+    "aliases": [
+      "Free Light Chains",
+      "السلاسل الخفيفة الحرة"
+    ],
+    "arabicLabel": "السلاسل الخفيفة الحرة",
+    "url": "https://medlineplus.gov/lab-tests/free-light-chains/"
+  },
+  {
+    "title": "Food Allergy Testing",
+    "aliases": [
+      "Food Allergy Testing",
+      "حساسية الطعام",
+      "حساسية الأطعمة"
+    ],
+    "arabicLabel": "حساسية الطعام",
+    "url": "https://medlineplus.gov/lab-tests/food-allergy-testing/"
+  },
+  {
+    "title": "Follicle-Stimulating Hormone (FSH) Levels Test",
+    "aliases": [
+      "Follicle-Stimulating Hormone (FSH) Levels Test",
+      "Follicle-Stimulating Hormone  Levels",
+      "FSH",
+      "الهرمون المنبه للجريب",
+      "الهرمون المحفز للجريب",
+      "الهرمون المنبه للحويصلات"
+    ],
+    "arabicLabel": "الهرمون المنبه للجريب",
+    "url": "https://medlineplus.gov/lab-tests/follicle-stimulating-hormone-fsh-levels-test/"
+  },
+  {
+    "title": "Flu (Influenza) Test",
+    "aliases": [
+      "Flu (Influenza) Test",
+      "Influenza",
+      "الإنفلونزا",
+      "الانفلونزا"
+    ],
+    "arabicLabel": "الإنفلونزا",
+    "url": "https://medlineplus.gov/lab-tests/flu-influenza-test/"
+  },
+  {
+    "title": "Ferritin Blood Test",
+    "aliases": [
+      "Ferritin Blood Test",
+      "Ferritin",
+      "الفيريتين",
+      "فيريتين",
+      "مخزون الحديد"
+    ],
+    "arabicLabel": "الفيريتين",
+    "url": "https://medlineplus.gov/lab-tests/ferritin-blood-test/"
+  },
+  {
+    "title": "Fecal Occult Blood Test (FOBT)",
+    "aliases": [
+      "Fecal Occult Blood Test (FOBT)",
+      "Fecal Occult",
+      "FOBT",
+      "الدم الخفي في البراز",
+      "الدم الخفي",
+      "الدم المخفي",
+      "FIT"
+    ],
+    "arabicLabel": "الدم الخفي في البراز",
+    "url": "https://medlineplus.gov/lab-tests/fecal-occult-blood-test-fobt/"
+  },
+  {
+    "title": "Fasting for a Blood Test",
+    "aliases": [
+      "Fasting for a Blood Test",
+      "Fasting for a",
+      "الصيام لفحص الدم",
+      "الصيام للتحليل",
+      "الصيام قبل التحليل",
+      "صيام تحليل الدم",
+      "الصيام"
+    ],
+    "arabicLabel": "الصيام لفحص الدم",
+    "url": "https://medlineplus.gov/lab-tests/fasting-for-a-blood-test/"
+  },
+  {
+    "title": "Estrogen Receptor, Progesterone Receptor Tests",
+    "aliases": [
+      "Estrogen Receptor, Progesterone Receptor Tests",
+      "Estrogen Receptor, Progesterone Receptor",
+      "الإستروجين",
+      "الاستروجين",
+      "مستقبلات الإستروجين",
+      "مستقبلات الاستروجين"
+    ],
+    "arabicLabel": "مستقبلات الإستروجين",
+    "url": "https://medlineplus.gov/lab-tests/estrogen-receptor-progesterone-receptor-tests/"
+  },
+  {
+    "title": "Estrogen Levels Test",
+    "aliases": [
+      "Estrogen Levels Test",
+      "Estrogen Levels",
+      "الإستروجين",
+      "الاستروجين"
+    ],
+    "arabicLabel": "الإستروجين",
+    "url": "https://medlineplus.gov/lab-tests/estrogen-levels-test/"
+  },
+  {
+    "title": "Erythrocyte Sedimentation Rate (ESR)",
+    "aliases": [
+      "Erythrocyte Sedimentation Rate (ESR)",
+      "Erythrocyte Sedimentation Rate",
+      "ESR",
+      "سرعة الترسيب",
+      "ترسيب الدم",
+      "ترسب الدم"
+    ],
+    "arabicLabel": "سرعة الترسيب",
+    "url": "https://medlineplus.gov/lab-tests/erythrocyte-sedimentation-rate-esr/"
+  },
+  {
+    "title": "Epithelial Cells in Urine",
+    "aliases": [
+      "Epithelial Cells in Urine",
+      "الخلايا الطلائية",
+      "خلايا طلائية",
+      "الخلايا الظهارية",
+      "البول"
+    ],
+    "arabicLabel": "الخلايا الطلائية",
+    "url": "https://medlineplus.gov/lab-tests/epithelial-cells-in-urine/"
+  },
+  {
+    "title": "Electrolyte Panel",
+    "aliases": [
+      "Electrolyte Panel",
+      "الكهارل",
+      "الشوارد",
+      "الأملاح في الدم",
+      "الاملاح في الدم",
+      "لوحة الكهارل"
+    ],
+    "arabicLabel": "الكهارل",
+    "url": "https://medlineplus.gov/lab-tests/electrolyte-panel/"
+  },
+  {
+    "title": "Drug Use Screening Tests",
+    "aliases": [
+      "Drug Use Screening Tests",
+      "Drug Use Screening"
+    ],
+    "arabicLabel": "Drug Use Screening Tests",
+    "url": "https://medlineplus.gov/lab-tests/drug-use-screening-tests/"
+  },
+  {
+    "title": "Drug Testing",
+    "aliases": [
+      "Drug Testing",
+      "فحص المخدرات",
+      "تحليل المخدرات"
+    ],
+    "arabicLabel": "فحص المخدرات",
+    "url": "https://medlineplus.gov/lab-tests/drug-testing/"
+  },
+  {
+    "title": "Down Syndrome Tests",
+    "aliases": [
+      "Down Syndrome Tests",
+      "Down Syndrome",
+      "متلازمة داون"
+    ],
+    "arabicLabel": "متلازمة داون",
+    "url": "https://medlineplus.gov/lab-tests/down-syndrome-tests/"
+  },
+  {
+    "title": "Diabetes Tests",
+    "aliases": [
+      "Diabetes Tests",
+      "Diabetes",
+      "فحوص السكري",
+      "اختبارات السكري",
+      "السكري"
+    ],
+    "arabicLabel": "فحوص السكري",
+    "url": "https://medlineplus.gov/lab-tests/diabetes-tests/"
+  },
+  {
+    "title": "DHEA Sulfate Test",
+    "aliases": [
+      "DHEA Sulfate Test",
+      "DHEA Sulfate",
+      "كبريتات ديهيدرو إيبي أندروستيرون",
+      "DHEA",
+      "DHEAS"
+    ],
+    "arabicLabel": "كبريتات ديهيدرو إيبي أندروستيرون",
+    "url": "https://medlineplus.gov/lab-tests/dhea-sulfate-test/"
+  },
+  {
+    "title": "Dengue Fever Test",
+    "aliases": [
+      "Dengue Fever Test",
+      "Dengue Fever",
+      "حمى الضنك",
+      "الضنك"
+    ],
+    "arabicLabel": "حمى الضنك",
+    "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/"
+  },
+  {
+    "title": "D-Dimer Test",
+    "aliases": [
+      "D-Dimer Test",
+      "D-Dimer",
+      "دي دايمر",
+      "دي ديمر",
+      "دي-دايمر"
+    ],
+    "arabicLabel": "دي دايمر",
+    "url": "https://medlineplus.gov/lab-tests/d-dimer-test/"
+  },
+  {
+    "title": "Cytomegalovirus (CMV) Tests",
+    "aliases": [
+      "Cytomegalovirus (CMV) Tests",
+      "Cytomegalovirus",
+      "CMV",
+      "الفيروس المضخم للخلايا"
+    ],
+    "arabicLabel": "الفيروس المضخم للخلايا",
+    "url": "https://medlineplus.gov/lab-tests/cytomegalovirus-cmv-tests/"
+  },
+  {
+    "title": "CSF Immunoglobulin G (IgG) Index",
+    "aliases": [
+      "CSF Immunoglobulin G (IgG) Index",
+      "CSF Immunoglobulin G  Index",
+      "IgG",
+      "الغلوبولين المناعي",
+      "الغلوبولينات المناعية",
+      "الاجسام المناعية"
+    ],
+    "arabicLabel": "الغلوبولين المناعي",
+    "url": "https://medlineplus.gov/lab-tests/csf-immunoglobulin-g-igg-index/"
+  },
+  {
+    "title": "Crystals in Urine",
+    "aliases": [
+      "Crystals in Urine",
+      "بلورات البول",
+      "البلورات في البول",
+      "البول"
+    ],
+    "arabicLabel": "بلورات البول",
+    "url": "https://medlineplus.gov/lab-tests/crystals-in-urine/"
+  },
+  {
+    "title": "Creatine Kinase Test",
+    "aliases": [
+      "Creatine Kinase Test",
+      "Creatine Kinase",
+      "كرياتين كيناز",
+      "الكرياتين كيناز",
+      "CK",
+      "CPK"
+    ],
+    "arabicLabel": "كرياتين كيناز",
+    "url": "https://medlineplus.gov/lab-tests/creatine-kinase-test/"
+  },
+  {
+    "title": "Cortisol Test",
+    "aliases": [
+      "Cortisol Test",
+      "Cortisol",
+      "الكورتيزول",
+      "كورتيزول"
+    ],
+    "arabicLabel": "الكورتيزول",
+    "url": "https://medlineplus.gov/lab-tests/cortisol-test/"
+  },
+  {
+    "title": "Cord Blood Testing and Banking",
+    "aliases": [
+      "Cord Blood Testing and Banking",
+      "دم الحبل السري"
+    ],
+    "arabicLabel": "دم الحبل السري",
+    "url": "https://medlineplus.gov/lab-tests/cord-blood-testing-and-banking/"
+  },
+  {
+    "title": "Complement Blood Test",
+    "aliases": [
+      "Complement Blood Test",
+      "Complement",
+      "المتممة",
+      "فحص المتممة"
+    ],
+    "arabicLabel": "المتممة",
+    "url": "https://medlineplus.gov/lab-tests/complement-blood-test/"
+  },
+  {
+    "title": "Colorectal Cancer Screening Tests",
+    "aliases": [
+      "Colorectal Cancer Screening Tests",
+      "Colorectal Cancer Screening",
+      "فحص سرطان القولون",
+      "تحري سرطان القولون"
+    ],
+    "arabicLabel": "فحص سرطان القولون",
+    "url": "https://medlineplus.gov/lab-tests/colorectal-cancer-screening-tests/"
+  },
+  {
+    "title": "Coagulation Factor Tests",
+    "aliases": [
+      "Coagulation Factor Tests",
+      "Coagulation Factor",
+      "عوامل التخثر",
+      "عوامل التجلط",
+      "التخثر"
+    ],
+    "arabicLabel": "عوامل التخثر",
+    "url": "https://medlineplus.gov/lab-tests/coagulation-factor-tests/"
+  },
+  {
+    "title": "Chymotrypsin in Stool",
+    "aliases": [
+      "Chymotrypsin in Stool",
+      "الكيموتريبسين",
+      "البراز"
+    ],
+    "arabicLabel": "الكيموتريبسين",
+    "url": "https://medlineplus.gov/lab-tests/chymotrypsin-in-stool/"
+  },
+  {
+    "title": "Chorionic Villus Sampling (CVS)",
+    "aliases": [
+      "Chorionic Villus Sampling (CVS)",
+      "Chorionic Villus Sampling",
+      "CVS",
+      "الزغابات المشيمية"
+    ],
+    "arabicLabel": "الزغابات المشيمية",
+    "url": "https://medlineplus.gov/lab-tests/chorionic-villus-sampling-cvs/"
+  },
+  {
+    "title": "Chloride Blood Test",
+    "aliases": [
+      "Chloride Blood Test",
+      "Chloride",
+      "الكلوريد",
+      "كلوريد"
+    ],
+    "arabicLabel": "الكلوريد",
+    "url": "https://medlineplus.gov/lab-tests/chloride-blood-test/"
+  },
+  {
+    "title": "Chlamydia Test",
+    "aliases": [
+      "Chlamydia Test",
+      "Chlamydia",
+      "الكلاميديا",
+      "المتدثرة"
+    ],
+    "arabicLabel": "الكلاميديا",
+    "url": "https://medlineplus.gov/lab-tests/chlamydia-test/"
+  },
+  {
+    "title": "Chickenpox and Shingles Tests",
+    "aliases": [
+      "Chickenpox and Shingles Tests",
+      "Chickenpox and Shingles",
+      "جدري الماء",
+      "الحزام الناري"
+    ],
+    "arabicLabel": "جدري الماء",
+    "url": "https://medlineplus.gov/lab-tests/chickenpox-and-shingles-tests/"
+  },
+  {
+    "title": "Ceruloplasmin Test",
+    "aliases": [
+      "Ceruloplasmin Test",
+      "Ceruloplasmin",
+      "السيرولوبلازمين",
+      "سيرولوبلازمين",
+      "السيروبلازمين"
+    ],
+    "arabicLabel": "السيرولوبلازمين",
+    "url": "https://medlineplus.gov/lab-tests/ceruloplasmin-test/"
+  },
+  {
+    "title": "Cerebrospinal Fluid (CSF) Analysis",
+    "aliases": [
+      "Cerebrospinal Fluid (CSF) Analysis",
+      "Cerebrospinal Fluid  Analysis",
+      "CSF",
+      "السائل الدماغي الشوكي",
+      "السائل النخاعي"
+    ],
+    "arabicLabel": "السائل الدماغي الشوكي",
+    "url": "https://medlineplus.gov/lab-tests/cerebrospinal-fluid-csf-analysis/"
+  },
+  {
+    "title": "Celiac Disease Screening",
+    "aliases": [
+      "Celiac Disease Screening",
+      "الداء البطني",
+      "الداء الزلاقي",
+      "حساسية القمح"
+    ],
+    "arabicLabel": "الداء البطني",
+    "url": "https://medlineplus.gov/lab-tests/celiac-disease-screening/"
+  },
+  {
+    "title": "CEA Test",
+    "aliases": [
+      "CEA Test",
+      "المستضد السرطاني المضغي",
+      "CEA"
+    ],
+    "arabicLabel": "المستضد السرطاني المضغي",
+    "url": "https://medlineplus.gov/lab-tests/cea-test/"
+  },
+  {
+    "title": "CD4 Lymphocyte Count",
+    "aliases": [
+      "CD4 Lymphocyte Count",
+      "خلايا سي دي فور",
+      "CD4"
+    ],
+    "arabicLabel": "خلايا سي دي فور",
+    "url": "https://medlineplus.gov/lab-tests/cd4-lymphocyte-count/"
+  },
+  {
+    "title": "CCP Antibody Test",
+    "aliases": [
+      "CCP Antibody Test",
+      "CCP Antibody",
+      "الأجسام المضادة للببتيد السيتروليني",
+      "CCP"
+    ],
+    "arabicLabel": "الأجسام المضادة للببتيد السيتروليني",
+    "url": "https://medlineplus.gov/lab-tests/ccp-antibody-test/"
+  },
+  {
+    "title": "Catecholamine Tests",
+    "aliases": [
+      "Catecholamine Tests",
+      "Catecholamine",
+      "الكاتيكولامينات",
+      "كاتيكولامين"
+    ],
+    "arabicLabel": "الكاتيكولامينات",
+    "url": "https://medlineplus.gov/lab-tests/catecholamine-tests/"
+  },
+  {
+    "title": "Carbon Dioxide (CO2) in Blood",
+    "aliases": [
+      "Carbon Dioxide (CO2) in Blood",
+      "Carbon Dioxide  in Blood",
+      "CO2",
+      "ثاني أكسيد الكربون",
+      "ثاني اكسيد الكربون"
+    ],
+    "arabicLabel": "ثاني أكسيد الكربون",
+    "url": "https://medlineplus.gov/lab-tests/carbon-dioxide-co2-in-blood/"
+  },
+  {
+    "title": "Calprotectin Stool Test",
+    "aliases": [
+      "Calprotectin Stool Test",
+      "Calprotectin Stool",
+      "الكالبروتكتين",
+      "كالبروتكتين",
+      "الكالبروتيكتين",
+      "البراز"
+    ],
+    "arabicLabel": "الكالبروتكتين",
+    "url": "https://medlineplus.gov/lab-tests/calprotectin-stool-test/"
+  },
+  {
+    "title": "Calcium in Urine Test",
+    "aliases": [
+      "Calcium in Urine Test",
+      "Calcium in Urine",
+      "كالسيوم البول",
+      "الكالسيوم في البول",
+      "الكالسيوم",
+      "البول"
+    ],
+    "arabicLabel": "كالسيوم البول",
+    "url": "https://medlineplus.gov/lab-tests/calcium-in-urine-test/"
+  },
+  {
+    "title": "Calcium Blood Test",
+    "aliases": [
+      "Calcium Blood Test",
+      "Calcium",
+      "كالسيوم الدم",
+      "الكالسيوم في الدم",
+      "فحص الكالسيوم",
+      "الكالسيوم"
+    ],
+    "arabicLabel": "كالسيوم الدم",
+    "url": "https://medlineplus.gov/lab-tests/calcium-blood-test/"
+  },
+  {
+    "title": "Calcitonin Test",
+    "aliases": [
+      "Calcitonin Test",
+      "Calcitonin",
+      "الكالسيتونين"
+    ],
+    "arabicLabel": "الكالسيتونين",
+    "url": "https://medlineplus.gov/lab-tests/calcitonin-test/"
+  },
+  {
+    "title": "CA-125 Blood Test (Ovarian Cancer)",
+    "aliases": [
+      "CA-125 Blood Test (Ovarian Cancer)",
+      "CA-125",
+      "CA125"
+    ],
+    "arabicLabel": "CA125",
+    "url": "https://medlineplus.gov/lab-tests/ca-125-blood-test-ovarian-cancer/"
+  },
+  {
+    "title": "CA 19-9 Blood Test (Pancreatic Cancer)",
+    "aliases": [
+      "CA 19-9 Blood Test (Pancreatic Cancer)",
+      "CA 19-9",
+      "CA19-9"
+    ],
+    "arabicLabel": "CA19-9",
+    "url": "https://medlineplus.gov/lab-tests/ca-19-9-blood-test-pancreatic-cancer/"
+  },
+  {
+    "title": "C. diff Testing",
+    "aliases": [
+      "C. diff Testing",
+      "المطثية العسيرة",
+      "كلوستريديوم ديفيسيل",
+      "C. difficile"
+    ],
+    "arabicLabel": "المطثية العسيرة",
+    "url": "https://medlineplus.gov/lab-tests/c-diff-testing/"
+  },
+  {
+    "title": "C-Reactive Protein (CRP) Test",
+    "aliases": [
+      "C-Reactive Protein (CRP) Test",
+      "C-Reactive Protein",
+      "CRP",
+      "البروتين المتفاعل سي",
+      "البروتين التفاعلي"
+    ],
+    "arabicLabel": "البروتين المتفاعل سي",
+    "url": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/"
+  },
+  {
+    "title": "C-Peptide Test",
+    "aliases": [
+      "C-Peptide Test",
+      "C-Peptide",
+      "الببتيد سي",
+      "ببتيد سي",
+      "ببتيد C",
+      "الببتيد C",
+      "سي ببتيد"
+    ],
+    "arabicLabel": "الببتيد سي",
+    "url": "https://medlineplus.gov/lab-tests/c-peptide-test/"
+  },
+  {
+    "title": "BUN (Blood Urea Nitrogen)",
+    "aliases": [
+      "BUN (Blood Urea Nitrogen)",
+      "نيتروجين اليوريا",
+      "يوريا الدم",
+      "اليوريا",
+      "BUN"
+    ],
+    "arabicLabel": "نيتروجين اليوريا",
+    "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/"
+  },
+  {
+    "title": "Bronchoscopy and Bronchoalveolar Lavage (BAL)",
+    "aliases": [
+      "Bronchoscopy and Bronchoalveolar Lavage (BAL)",
+      "Bronchoscopy and Bronchoalveolar Lavage",
+      "BAL",
+      "تنظير القصبات",
+      "غسل القصبات"
+    ],
+    "arabicLabel": "تنظير القصبات",
+    "url": "https://medlineplus.gov/lab-tests/bronchoscopy-and-bronchoalveolar-lavage-bal/"
+  },
+  {
+    "title": "Breast Biopsy",
+    "aliases": [
+      "Breast Biopsy",
+      "خزعة الثدي"
+    ],
+    "arabicLabel": "خزعة الثدي",
+    "url": "https://medlineplus.gov/lab-tests/breast-biopsy/"
+  },
+  {
+    "title": "BRCA Genetic Test",
+    "aliases": [
+      "BRCA Genetic Test",
+      "BRCA Genetic",
+      "جينات سرطان الثدي",
+      "BRCA"
+    ],
+    "arabicLabel": "جينات سرطان الثدي",
+    "url": "https://medlineplus.gov/lab-tests/brca-test/"
+  },
+  {
+    "title": "BRAF Genetic Test",
+    "aliases": [
+      "BRAF Genetic Test",
+      "BRAF Genetic",
+      "BRAF"
+    ],
+    "arabicLabel": "BRAF",
+    "url": "https://medlineplus.gov/lab-tests/braf-genetic-test/"
+  },
+  {
+    "title": "Bone Marrow Tests",
+    "aliases": [
+      "Bone Marrow Tests",
+      "Bone Marrow",
+      "نخاع العظم",
+      "نقي العظم"
+    ],
+    "arabicLabel": "نخاع العظم",
+    "url": "https://medlineplus.gov/lab-tests/bone-marrow-tests/"
+  },
+  {
+    "title": "Blood in Urine",
+    "aliases": [
+      "Blood in Urine",
+      "الدم في البول",
+      "دم البول",
+      "البول"
+    ],
+    "arabicLabel": "الدم في البول",
+    "url": "https://medlineplus.gov/lab-tests/blood-in-urine/"
+  },
+  {
+    "title": "Blood Alcohol Level",
+    "aliases": [
+      "Blood Alcohol Level",
+      "Blood Alcohol",
+      "الكحول في الدم",
+      "كحول الدم"
+    ],
+    "arabicLabel": "الكحول في الدم",
+    "url": "https://medlineplus.gov/lab-tests/blood-alcohol-level/"
+  },
+  {
+    "title": "Bilirubin in Urine",
+    "aliases": [
+      "Bilirubin in Urine",
+      "بيليروبين البول",
+      "البيليروبين في البول",
+      "البيليروبين",
+      "البول"
+    ],
+    "arabicLabel": "بيليروبين البول",
+    "url": "https://medlineplus.gov/lab-tests/bilirubin-in-urine/"
+  },
+  {
+    "title": "Bilirubin Blood Test",
+    "aliases": [
+      "Bilirubin Blood Test",
+      "Bilirubin",
+      "البيليروبين في الدم",
+      "فحص البيليروبين",
+      "بيليروبين الدم",
+      "البيليروبين"
+    ],
+    "arabicLabel": "البيليروبين في الدم",
+    "url": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/"
+  },
+  {
+    "title": "Beta 2 Microglobulin (B2M) Tumor Marker Test",
+    "aliases": [
+      "Beta 2 Microglobulin (B2M) Tumor Marker Test",
+      "Beta 2 Microglobulin  Tumor Marker",
+      "B2M",
+      "بيتا 2 ميكروغلوبولين",
+      "بيتا ميكروغلوبولين"
+    ],
+    "arabicLabel": "بيتا 2 ميكروغلوبولين",
+    "url": "https://medlineplus.gov/lab-tests/beta-2-microglobulin-b2m-tumor-marker-test/"
+  },
+  {
+    "title": "BCR-ABL1 Genetic Test",
+    "aliases": [
+      "BCR-ABL1 Genetic Test",
+      "BCR-ABL1 Genetic",
+      "الجين الاندماجي",
+      "الكروموسوم فيلادلفيا",
+      "BCR-ABL1"
+    ],
+    "arabicLabel": "الجين الاندماجي",
+    "url": "https://medlineplus.gov/lab-tests/bcr-abl1-genetic-test/"
+  },
+  {
+    "title": "Bacterial Vaginosis Test",
+    "aliases": [
+      "Bacterial Vaginosis Test",
+      "Bacterial Vaginosis",
+      "التهاب المهبل البكتيري",
+      "التهاب المهبل الجرثومي"
+    ],
+    "arabicLabel": "التهاب المهبل البكتيري",
+    "url": "https://medlineplus.gov/lab-tests/bacterial-vaginosis-test/"
+  },
+  {
+    "title": "Autoantibody Testing",
+    "aliases": [
+      "Autoantibody Testing",
+      "الأجسام المضادة الذاتية",
+      "أضداد ذاتية"
+    ],
+    "arabicLabel": "الأجسام المضادة الذاتية",
+    "url": "https://medlineplus.gov/lab-tests/autoantibody-testing/"
+  },
+  {
+    "title": "At-Home Medical Tests",
+    "aliases": [
+      "At-Home Medical Tests",
+      "At-Home Medical",
+      "فحوصات منزلية",
+      "اختبارات منزلية"
+    ],
+    "arabicLabel": "فحوصات منزلية",
+    "url": "https://medlineplus.gov/lab-tests/at-home-medical-tests/"
+  },
+  {
+    "title": "AST Test",
+    "aliases": [
+      "AST Test",
+      "أسبارتات ناقلة الأمين",
+      "ناقلة أمين الأسبارتات",
+      "AST"
+    ],
+    "arabicLabel": "أسبارتات ناقلة الأمين",
+    "url": "https://medlineplus.gov/lab-tests/ast-test/"
+  },
+  {
+    "title": "Arterial Blood Gas (ABG) Test",
+    "aliases": [
+      "Arterial Blood Gas (ABG) Test",
+      "Arterial Blood Gas",
+      "ABG",
+      "غازات الدم الشرياني",
+      "غازات الدم"
+    ],
+    "arabicLabel": "غازات الدم الشرياني",
+    "url": "https://medlineplus.gov/lab-tests/arterial-blood-gas-abg-test/"
+  },
+  {
+    "title": "Appendicitis Tests",
+    "aliases": [
+      "Appendicitis Tests",
+      "Appendicitis",
+      "الزائدة الدودية",
+      "التهاب الزائدة"
+    ],
+    "arabicLabel": "الزائدة الدودية",
+    "url": "https://medlineplus.gov/lab-tests/appendicitis-tests/"
+  },
+  {
+    "title": "Antineutrophil Cytoplasmic Antibodies (ANCA) Test",
+    "aliases": [
+      "Antineutrophil Cytoplasmic Antibodies (ANCA) Test",
+      "Antineutrophil Cytoplasmic Antibodies",
+      "ANCA",
+      "الأجسام المضادة لسيتوبلازم العدلات",
+      "الأجسام المضادة"
+    ],
+    "arabicLabel": "الأجسام المضادة لسيتوبلازم العدلات",
+    "url": "https://medlineplus.gov/lab-tests/antineutrophil-cytoplasmic-antibodies-anca-test/"
+  },
+  {
+    "title": "Antibody Serology Tests",
+    "aliases": [
+      "Antibody Serology Tests",
+      "Antibody Serology",
+      "مصليات الأجسام المضادة",
+      "المصليات",
+      "فحص الأجسام المضادة",
+      "الأجسام المضادة"
+    ],
+    "arabicLabel": "مصليات الأجسام المضادة",
+    "url": "https://medlineplus.gov/lab-tests/antibody-serology-tests/"
+  },
+  {
+    "title": "Anti-Müllerian Hormone Test",
+    "aliases": [
+      "Anti-Müllerian Hormone Test",
+      "Anti-Müllerian Hormone",
+      "الهرمون المضاد لمولر",
+      "مضاد مولر",
+      "AMH"
+    ],
+    "arabicLabel": "الهرمون المضاد لمولر",
+    "url": "https://medlineplus.gov/lab-tests/anti-mullerian-hormone-test/"
+  },
+  {
+    "title": "Anion Gap Blood Test",
+    "aliases": [
+      "Anion Gap Blood Test",
+      "Anion Gap",
+      "الفجوة الأنيونية",
+      "فجوة الأنيون",
+      "الفجوة الانيونية"
+    ],
+    "arabicLabel": "الفجوة الأنيونية",
+    "url": "https://medlineplus.gov/lab-tests/anion-gap-blood-test/"
+  },
+  {
+    "title": "ANA (Antinuclear Antibody) Test",
+    "aliases": [
+      "ANA (Antinuclear Antibody) Test",
+      "مضادات النواة",
+      "الأجسام المضادة للنواة",
+      "ANA"
+    ],
+    "arabicLabel": "مضادات النواة",
+    "url": "https://medlineplus.gov/lab-tests/ana-antinuclear-antibody-test/"
+  },
+  {
+    "title": "Amylase Test",
+    "aliases": [
+      "Amylase Test",
+      "Amylase",
+      "الأميلاز",
+      "الاميلاز",
+      "أميلاز"
+    ],
+    "arabicLabel": "الأميلاز",
+    "url": "https://medlineplus.gov/lab-tests/amylase-test/"
+  },
+  {
+    "title": "Amniocentesis (amniotic fluid test)",
+    "aliases": [
+      "Amniocentesis (amniotic fluid test)",
+      "Amniocentesis",
+      "بزل السلى",
+      "السائل الأمنيوسي"
+    ],
+    "arabicLabel": "بزل السلى",
+    "url": "https://medlineplus.gov/lab-tests/amniocentesis-amniotic-fluid-test/"
+  },
+  {
+    "title": "Ammonia Levels",
+    "aliases": [
+      "Ammonia Levels",
+      "Ammonia",
+      "الأمونيا",
+      "الامونيا",
+      "أمونيا"
+    ],
+    "arabicLabel": "الأمونيا",
+    "url": "https://medlineplus.gov/lab-tests/ammonia-levels/"
+  },
+  {
+    "title": "ALT Blood Test",
+    "aliases": [
+      "ALT Blood Test"
+    ],
+    "arabicLabel": "ALT Blood Test",
+    "url": "https://medlineplus.gov/lab-tests/alt-blood-test/"
+  },
+  {
+    "title": "Alpha-Fetoprotein (AFP) Test",
+    "aliases": [
+      "Alpha-Fetoprotein (AFP) Test",
+      "Alpha-Fetoprotein",
+      "AFP"
+    ],
+    "arabicLabel": "Alpha-Fetoprotein (AFP) Test",
+    "url": "https://medlineplus.gov/lab-tests/alpha-fetoprotein-afp-test/"
+  },
+  {
+    "title": "Alpha-1 Antitrypsin Testing",
+    "aliases": [
+      "Alpha-1 Antitrypsin Testing",
+      "ألفا واحد مضاد التريبسين",
+      "ألفا-1 أنتيتريبسين",
+      "ألفا1 أنتي تريبسين",
+      "AAT"
+    ],
+    "arabicLabel": "ألفا واحد مضاد التريبسين",
+    "url": "https://medlineplus.gov/lab-tests/alpha-1-antitrypsin-testing/"
+  },
+  {
+    "title": "Alpha Fetoprotein (AFP) Tumor Marker Test",
+    "aliases": [
+      "Alpha Fetoprotein (AFP) Tumor Marker Test",
+      "Alpha Fetoprotein  Tumor Marker",
+      "AFP",
+      "البروتين الجنيني ألفا",
+      "ألفا فيتوبروتين"
+    ],
+    "arabicLabel": "البروتين الجنيني ألفا",
+    "url": "https://medlineplus.gov/lab-tests/alpha-fetoprotein-afp-tumor-marker-test/"
+  },
+  {
+    "title": "Allergy Skin Test",
+    "aliases": [
+      "Allergy Skin Test",
+      "Allergy Skin",
+      "اختبار حساسية الجلد",
+      "فحص حساسية الجلد"
+    ],
+    "arabicLabel": "اختبار حساسية الجلد",
+    "url": "https://medlineplus.gov/lab-tests/allergy-skin-test/"
+  },
+  {
+    "title": "Allergy Blood Test",
+    "aliases": [
+      "Allergy Blood Test",
+      "Allergy",
+      "فحص حساسية الدم",
+      "تحليل الحساسية بالدم"
+    ],
+    "arabicLabel": "فحص حساسية الدم",
+    "url": "https://medlineplus.gov/lab-tests/allergy-blood-test/"
+  },
+  {
+    "title": "Alkaline Phosphatase",
+    "aliases": [
+      "Alkaline Phosphatase",
+      "الفوسفاتاز القلوي",
+      "الفوسفاتاز القلوية",
+      "ALP"
+    ],
+    "arabicLabel": "الفوسفاتاز القلوي",
+    "url": "https://medlineplus.gov/lab-tests/alkaline-phosphatase/"
+  },
+  {
+    "title": "Aldosterone Test",
+    "aliases": [
+      "Aldosterone Test",
+      "Aldosterone",
+      "الألدوستيرون",
+      "الالدوستيرون"
+    ],
+    "arabicLabel": "الألدوستيرون",
+    "url": "https://medlineplus.gov/lab-tests/aldosterone-test/"
+  },
+  {
+    "title": "Albumin Blood Test",
+    "aliases": [
+      "Albumin Blood Test",
+      "Albumin",
+      "الألبومين",
+      "الالبومين",
+      "ألبومين",
+      "البومين"
+    ],
+    "arabicLabel": "الألبومين",
+    "url": "https://medlineplus.gov/lab-tests/albumin-blood-test/"
+  },
+  {
+    "title": "Adrenocorticotropic Hormone (ACTH)",
+    "aliases": [
+      "Adrenocorticotropic Hormone (ACTH)",
+      "Adrenocorticotropic Hormone",
+      "ACTH",
+      "الهرمون الموجه لقشر الكظر",
+      "الهرمون الموجه للكظر"
+    ],
+    "arabicLabel": "الهرمون الموجه لقشر الكظر",
+    "url": "https://medlineplus.gov/lab-tests/adrenocorticotropic-hormone-acth/"
+  },
+  {
+    "title": "Acid-Fast Bacillus (AFB) Tests",
+    "aliases": [
+      "Acid-Fast Bacillus (AFB) Tests",
+      "Acid-Fast Bacillus",
+      "AFB",
+      "العصيات المقاومة للحمض",
+      "العصيات المقاومة"
+    ],
+    "arabicLabel": "العصيات المقاومة للحمض",
+    "url": "https://medlineplus.gov/lab-tests/acid-fast-bacillus-afb-tests/"
+  },
+  {
+    "title": "Acetaminophen Level",
+    "aliases": [
+      "Acetaminophen Level",
+      "Acetaminophen",
+      "الأسيتامينوفين",
+      "الاسيتامينوفين",
+      "أسيتامينوفين",
+      "باراسيتامول"
+    ],
+    "arabicLabel": "الأسيتامينوفين",
+    "url": "https://medlineplus.gov/lab-tests/acetaminophen-level/"
+  },
+  {
+    "title": "Gram Stain",
+    "aliases": [
+      "Gram Stain",
+      "صبغة غرام",
+      "صبغة جرام",
+      "فحص غرام"
+    ],
+    "arabicLabel": "صبغة غرام",
+    "url": "https://medlineplus.gov/lab-tests/gram-stain/"
+  },
+  {
+    "title": "Bacteria Culture Test",
+    "aliases": [
+      "Bacteria Culture Test",
+      "Bacteria Culture",
+      "زراعة البكتيريا",
+      "مزرعة البكتيريا",
+      "زراعة بكتيرية"
+    ],
+    "arabicLabel": "زراعة البكتيريا",
+    "url": "https://medlineplus.gov/lab-tests/bacteria-culture-test/"
+  },
+  {
+    "title": "Antibiotic Sensitivity Test",
+    "aliases": [
+      "Antibiotic Sensitivity Test",
+      "Antibiotic Sensitivity",
+      "حساسية المضادات الحيوية",
+      "حساسية المضادات",
+      "اختبار الحساسية للمضادات",
+      "مضاد حيوي"
+    ],
+    "arabicLabel": "حساسية المضادات الحيوية",
+    "url": "https://medlineplus.gov/lab-tests/antibiotic-sensitivity-test/"
+  },
+  {
+    "title": "How to Prepare for a Lab Test",
+    "aliases": [
+      "How to Prepare for a Lab Test",
+      "How to Prepare for a Lab",
+      "التحضير للفحص",
+      "التحضير للتحليل",
+      "تعليمات التحضير"
+    ],
+    "arabicLabel": "التحضير للفحص",
+    "url": "https://medlineplus.gov/lab-tests/how-to-prepare-for-a-lab-test/"
+  },
+  {
+    "title": "ORA Laboratory Manual Equipment revision 2019",
+    "aliases": [
+      "ORA Laboratory Manual Equipment revision 2019",
+      "صيانة الأجهزة",
+      "سجلات الأجهزة",
+      "معدات المختبر"
+    ],
+    "arabicLabel": "صيانة الأجهزة",
+    "url": "https://www.fda.gov/media/73935/download"
+  },
+  {
+    "title": "CLIA calibration and calibration verification brochure",
+    "aliases": [
+      "CLIA calibration and calibration verification brochure",
+      "المعايرة",
+      "التحقق من المعايرة"
+    ],
+    "arabicLabel": "المعايرة",
+    "url": "https://www.cms.gov/Regulations-and-Guidance/Legislation/CLIA/Downloads/6065bk.pdf"
+  },
+  {
+    "title": "Observation-vitalsigns - FHIR v5.0.0",
+    "aliases": [
+      "Observation-vitalsigns - FHIR v5.0.0"
+    ],
+    "arabicLabel": "Observation-vitalsigns - FHIR v5.0.0",
+    "url": "https://hl7.org/fhir/R5/observation-vitalsigns.html"
+  },
+  {
+    "title": "12.18  Resource ServiceRequest - Content",
+    "aliases": [
+      "12.18  Resource ServiceRequest - Content",
+      "FHIR ServiceRequest",
+      "طلب الخدمة",
+      "ServiceRequest"
+    ],
+    "arabicLabel": "طلب الخدمة",
+    "url": "https://hl7.org/fhir/R5/servicerequest.html"
+  },
+  {
+    "title": "10.8  Resource Specimen - Content",
+    "aliases": [
+      "10.8  Resource Specimen - Content",
+      "Specimen",
+      "FHIR Specimen",
+      "مورد العينة"
+    ],
+    "arabicLabel": "مورد العينة",
+    "url": "https://hl7.org/fhir/R5/specimen.html"
+  },
+  {
+    "title": "10.3  Resource DiagnosticReport - Content",
+    "aliases": [
+      "10.3  Resource DiagnosticReport - Content",
+      "FHIR DiagnosticReport",
+      "التقرير التشخيصي",
+      "DiagnosticReport"
+    ],
+    "arabicLabel": "التقرير التشخيصي",
+    "url": "https://hl7.org/fhir/R5/diagnosticreport.html"
+  },
+  {
+    "title": "10.1  Resource Observation - Content",
+    "aliases": [
+      "10.1  Resource Observation - Content",
+      "Observation",
+      "FHIR Observation",
+      "مورد الملاحظة"
+    ],
+    "arabicLabel": "مورد الملاحظة",
+    "url": "https://hl7.org/fhir/R5/observation.html"
+  },
+  {
+    "title": "Diagnostics-module - FHIR v5.0.0",
+    "aliases": [
+      "Diagnostics-module - FHIR v5.0.0"
+    ],
+    "arabicLabel": "Diagnostics-module - FHIR v5.0.0",
+    "url": "https://hl7.org/fhir/R5/diagnostics-module.html"
+  },
+  {
+    "title": "Overview - FHIR v5.0.0",
+    "aliases": [
+      "Overview - FHIR v5.0.0"
+    ],
+    "arabicLabel": "Overview - FHIR v5.0.0",
+    "url": "https://hl7.org/fhir/R5/overview.html"
+  },
+  {
+    "title": "How to Understand Your Lab Results",
+    "aliases": [
+      "How to Understand Your Lab Results",
+      "قراءة نتائج المختبر",
+      "فهم نتائج التحاليل",
+      "المجال المرجعي",
+      "المدى المرجعي",
+      "المجالات المرجعية"
+    ],
+    "arabicLabel": "قراءة نتائج المختبر",
+    "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+  },
+  {
+    "title": "Partial Thromboplastin Time (PTT) Test",
+    "aliases": [
+      "Partial Thromboplastin Time (PTT) Test",
+      "Partial Thromboplastin Time",
+      "PTT",
+      "الثرومبوبلاستين",
+      "زمن التخثر الجزئي",
+      "APTT"
+    ],
+    "arabicLabel": "الثرومبوبلاستين",
+    "url": "https://medlineplus.gov/lab-tests/partial-thromboplastin-time-ptt-test/"
+  },
+  {
+    "title": "Prothrombin Time Test and INR (PT/INR)",
+    "aliases": [
+      "Prothrombin Time Test and INR (PT/INR)",
+      "Prothrombin Time Test and INR",
+      "PT/INR",
+      "البروثرومبين",
+      "زمن البروثرومبين",
+      "PT",
+      "INR"
+    ],
+    "arabicLabel": "البروثرومبين",
+    "url": "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/"
+  },
+  {
+    "title": "Cholesterol Levels",
+    "aliases": [
+      "Cholesterol Levels",
+      "Cholesterol",
+      "الكوليسترول",
+      "الكولسترول",
+      "كولسترول",
+      "كوليسترول الدم"
+    ],
+    "arabicLabel": "الكوليسترول",
+    "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+  },
+  {
+    "title": "Hemoglobin A1C (HbA1c) Test",
+    "aliases": [
+      "Hemoglobin A1C (HbA1c) Test",
+      "Hemoglobin A1C",
+      "HbA1c",
+      "الهيموغلوبين",
+      "الهيموجلوبين",
+      "هيموغلوبين",
+      "هيموجلوبين",
+      "السكر التراكمي",
+      "السكرالتراكمي",
+      "هيموغلوبين سكري",
+      "A1c",
+      "الهيموغلوبين السكري (HbA1c)"
+    ],
+    "arabicLabel": "السكر التراكمي",
+    "url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/"
+  },
+  {
+    "title": "Blood Glucose Test",
+    "aliases": [
+      "Blood Glucose Test",
+      "Blood Glucose",
+      "جلوكوز الدم",
+      "سكر الدم",
+      "الغلوكوز",
+      "فحص السكر",
+      "الجلوكوز"
+    ],
+    "arabicLabel": "جلوكوز الدم",
+    "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+  },
+  {
+    "title": "Estimated Glomerular Filtration Rate (eGFR) and GFR Tests",
+    "aliases": [
+      "Estimated Glomerular Filtration Rate (eGFR) and GFR Tests",
+      "Estimated Glomerular Filtration Rate  and GFR",
+      "eGFR",
+      "الترشيح الكبيبي",
+      "معدل الترشيح",
+      "تصفية الكلى",
+      "GFR",
+      "EGFR"
+    ],
+    "arabicLabel": "الترشيح الكبيبي",
+    "url": "https://medlineplus.gov/lab-tests/glomerular-filtration-rate-gfr-test/"
+  },
+  {
+    "title": "Creatinine Test",
+    "aliases": [
+      "Creatinine Test",
+      "Creatinine",
+      "الكرياتينين",
+      "كرياتينين"
+    ],
+    "arabicLabel": "الكرياتينين",
+    "url": "https://medlineplus.gov/lab-tests/creatinine-test/"
+  },
+  {
+    "title": "Liver Function Tests",
+    "aliases": [
+      "Liver Function Tests",
+      "Liver Function",
+      "وظائف الكبد",
+      "وظيفة الكبد",
+      "فحص وظائف الكبد"
+    ],
+    "arabicLabel": "وظائف الكبد",
+    "url": "https://medlineplus.gov/lab-tests/liver-function-tests/"
+  },
+  {
+    "title": "Reticulocyte Count",
+    "aliases": [
+      "Reticulocyte Count",
+      "الخلايا الشبكية",
+      "العد الشبكي",
+      "الشبكيات"
+    ],
+    "arabicLabel": "الخلايا الشبكية",
+    "url": "https://medlineplus.gov/lab-tests/reticulocyte-count/"
+  },
+  {
+    "title": "Platelet Tests",
+    "aliases": [
+      "Platelet Tests",
+      "Platelet",
+      "الصفائح الدموية",
+      "صفائح الدم",
+      "الصفائح"
+    ],
+    "arabicLabel": "الصفائح الدموية",
+    "url": "https://medlineplus.gov/lab-tests/platelet-tests/"
+  },
+  {
+    "title": "Hemoglobin Test",
+    "aliases": [
+      "Hemoglobin Test",
+      "Hemoglobin",
+      "الهيموغلوبين",
+      "الهيموجلوبين",
+      "هيموغلوبين",
+      "هيموجلوبين",
+      "Hb"
+    ],
+    "arabicLabel": "الهيموغلوبين",
+    "url": "https://medlineplus.gov/lab-tests/hemoglobin-test/"
+  },
+  {
+    "title": "Hematocrit Test",
+    "aliases": [
+      "Hematocrit Test",
+      "Hematocrit",
+      "الهيماتوكريت",
+      "هيماتوكريت"
+    ],
+    "arabicLabel": "الهيماتوكريت",
+    "url": "https://medlineplus.gov/lab-tests/hematocrit-test/"
+  },
+  {
+    "title": "Blood Smear",
+    "aliases": [
+      "Blood Smear",
+      "لطاخة الدم",
+      "مسحة الدم"
+    ],
+    "arabicLabel": "لطاخة الدم",
+    "url": "https://medlineplus.gov/lab-tests/blood-smear/"
+  },
+  {
+    "title": "Blood Differential",
+    "aliases": [
+      "Blood Differential",
+      "العد التفريقي",
+      "تعداد الدم التفريقي",
+      "عد خلايا الدم التفريقي",
+      "العد التفريقي للدم"
+    ],
+    "arabicLabel": "العد التفريقي",
+    "url": "https://medlineplus.gov/lab-tests/blood-differential/"
+  },
+  {
+    "title": "Basic Metabolic Panel (BMP)",
+    "aliases": [
+      "Basic Metabolic Panel (BMP)",
+      "Basic Metabolic Panel",
+      "BMP",
+      "لوحة الأيض الأساسية",
+      "فحوص الأيض الأساسية"
+    ],
+    "arabicLabel": "لوحة الأيض الأساسية",
+    "url": "https://medlineplus.gov/lab-tests/basic-metabolic-panel-bmp/"
+  },
+  {
+    "title": "Comprehensive Metabolic Panel (CMP)",
+    "aliases": [
+      "Comprehensive Metabolic Panel (CMP)",
+      "Comprehensive Metabolic Panel",
+      "CMP",
+      "لوحة الأيض الشاملة",
+      "فحوص الأيض الشاملة"
+    ],
+    "arabicLabel": "لوحة الأيض الشاملة",
+    "url": "https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/"
+  },
+  {
+    "title": "Complete Blood Count (CBC)",
+    "aliases": [
+      "Complete Blood Count (CBC)",
+      "Complete Blood Count",
+      "CBC",
+      "تعداد الدم الكامل",
+      "فحص الدم الشامل",
+      "صورة الدم"
+    ],
+    "arabicLabel": "تعداد الدم الكامل",
+    "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+  }
+]

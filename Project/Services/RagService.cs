@@ -13,32 +13,40 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  var session=req.SessionId.HasValue?await db.ChatSessions.FirstOrDefaultAsync(x=>x.Id==req.SessionId&&x.UserId==uid,ct):null;
  if(req.SessionId.HasValue&&session==null)throw new UnauthorizedAccessException();
  if(session==null){session=new ChatSession{UserId=uid,Title=q[..Math.Min(q.Length,65)]};db.ChatSessions.Add(session);await db.SaveChangesAsync(ct);}
+ bool overview=QuestionProfile.Read(q).Aspect=="summary";bool ambiguousDocument=false;
+ if(overview&&(req.DocumentIds==null||req.DocumentIds.Length==0)&&req.Mode!="kb"){
+ var owned=await db.Documents.Where(d=>d.OwnerId==uid&&!d.IsKnowledgeBase&&d.Active&&!d.Deleted&&d.Status=="Ready").Select(d=>d.Id).Take(3).ToArrayAsync(ct);
+ if(owned.Length is >0 and <=2)req=req with{DocumentIds=owned};else if(owned.Length>2)ambiguousDocument=true;
+ }
+ bool directOverview=overview&&req.DocumentIds?.Length>0;
+ bool directField=!overview&&req.DocumentIds?.Length>0&&DocumentFields.Supported(q);
+ bool directDocument=directOverview||directField;
  var scope=string.Join(",",(req.DocumentIds??[]).Order())+"|"+req.CategoryId;
  var previous=await db.ChatMessages.Where(x=>x.ChatSessionId==session.Id&&x.Role=="assistant"&&x.Mode==req.Mode&&x.Scope==scope).OrderByDescending(x=>x.Id).FirstOrDefaultAsync(ct);
  stages["databaseReadMs"]=dbReadWatch.Elapsed.TotalMilliseconds;var expansionWatch=Stopwatch.StartNew();
  var query=q;
  bool follow=options.HistoryLength>0&&previous!=null&&(Regex.IsMatch(q,@"\b(it|its|they|their|this|that|those)\b|(^|\s)(هذا|هاظ|ذلك|إله|اله|هذول|هاي|عنه|عنها)(\s|[؟?]|$)",RegexOptions.IgnoreCase)||Regex.IsMatch(q.Trim(),@"^(why\??|how\??|explain more|tell me more|more details|ليش[؟?]?|وضح اكثر|وضح أكثر|كمل|اشرح أكثر|اشرح اكثر)$",RegexOptions.IgnoreCase));
  if(!follow&&options.HistoryLength>0&&previous!=null&&Regex.IsMatch(q,@"وظيفته|وظيفتها|فوائده|فوائدها|مخاطره|مخاطرها|تأثيره|تأثيرها|^(هل|وهل)\s+(هو|هي)\b|^(كيف يعمل|كيف تعمل)[؟?]?$",RegexOptions.IgnoreCase))follow=true;
+ if(follow&&TopicOntology.Resolve(q,Array.Empty<(int Id,string Title)>()).Exact)follow=false;
+ bool ambiguousFollow=follow&&previous!=null&&QuestionProfile.Read(previous.Question).Aspect=="comparison"&&!TopicOntology.Resolve(q,Array.Empty<(int Id,string Title)>()).Exact&&QuestionProfile.Read(q).Aspect is not ("comparison" or "summary");
  if(follow&&previous!=null)query=previous.Question[..Math.Min(previous.Question.Length,350)]+" "+q;
  stages["questionExpansionMs"]=expansionWatch.Elapsed.TotalMilliseconds;
  stages["preprocessingAndSqlMs"]=watch.Elapsed.TotalMilliseconds;
  if(emit!=null)await emit("status",new{stage="searching",message="Searching authorized documents"});
- var searchWatch=Stopwatch.StartNew();var search=await retrieval.Search(uid,req,query,options,false,ct);var hits=search.GetProperty("hits").EnumerateArray().ToArray();
+ var searchWatch=Stopwatch.StartNew();var search=directDocument||ambiguousFollow||ambiguousDocument?JsonSerializer.SerializeToElement(new{hits=Array.Empty<object>(),anchors=Array.Empty<object>(),timings=new{}}):await retrieval.Search(uid,req,query,options,false,ct);var hits=search.GetProperty("hits").EnumerateArray().ToArray();
  if(search.TryGetProperty("timings",out var timing))foreach(var v in timing.EnumerateObject())stages[v.Name]=v.Value.GetDouble();
  stages["retrievalMs"]=searchWatch.Elapsed.TotalMilliseconds;int topK=options.TopK;
  var ids=hits.Select(x=>x.GetProperty("vectorId").GetString()!).ToArray();
- var sourceSqlWatch=Stopwatch.StartNew();var allowed=db.DocumentChunks.Include(x=>x.Document).ThenInclude(x=>x.Source).Include(x=>x.Document).ThenInclude(x=>x.Category).Where(x=>ids.Contains(x.VectorId)&&!x.Document.Deleted&&x.Document.Active&&x.Document.Status=="Ready"&&(x.Document.IsKnowledgeBase||x.Document.OwnerId==uid));
+ var trustedDocuments=EvidenceSelection.TrustedDocuments(search,options);
+ var sourceSqlWatch=Stopwatch.StartNew();var allowed=db.DocumentChunks.Include(x=>x.Document).ThenInclude(x=>x.Source).Include(x=>x.Document).ThenInclude(x=>x.Category).Where(x=>(directDocument||ids.Contains(x.VectorId)||trustedDocuments.Contains(x.DocumentId))&&!x.Document.Deleted&&x.Document.Active&&x.Document.Status=="Ready"&&(x.Document.IsKnowledgeBase||x.Document.OwnerId==uid));
+ if(directOverview)allowed=allowed.Where(x=>x.Ordinal<3);
  if(req.Mode=="kb")allowed=allowed.Where(x=>x.Document.IsKnowledgeBase);if(req.Mode=="uploads")allowed=allowed.Where(x=>!x.Document.IsKnowledgeBase&&x.Document.OwnerId==uid);
  if(req.DocumentIds?.Length>0)allowed=allowed.Where(x=>req.DocumentIds.Contains(x.DocumentId));
  if(req.CategoryId.HasValue)allowed=allowed.Where(x=>x.Document.CategoryId==req.CategoryId);
  var byId=(await allowed.ToListAsync(ct)).ToDictionary(x=>x.VectorId);stages["evidenceSqlMs"]=sourceSqlWatch.Elapsed.TotalMilliseconds;
- if(search.TryGetProperty("anchors",out var anchors)&&anchors.GetArrayLength()>0)byId=byId.Where(x=>EvidenceContext.SupportsAnchors(x.Value.Document.Title+" "+x.Value.Section+" "+x.Value.Text,anchors)).ToDictionary(x=>x.Key,x=>x.Value);
- var evidence=hits.Where(x=>EvidenceContext.Eligible(x,options,anchors)&&byId.ContainsKey(x.GetProperty("vectorId").GetString()!)).Take(topK).Select(x=>(Chunk:byId[x.GetProperty("vectorId").GetString()!],Score:x.GetProperty("score").GetDouble())).ToList();
- // Purpose-aware selection prevents result/risk sections from replacing definitions and functions.
- double Purpose(DocumentChunk c)=>EvidenceContext.Purpose(q,c.Section);
- // Reconsider the eligible union before selecting a small context. Fusion scores remain the documented 50/50 values.
- evidence=hits.Where(x=>EvidenceContext.Eligible(x,options,anchors)&&byId.ContainsKey(x.GetProperty("vectorId").GetString()!)).Select(x=>(Chunk:byId[x.GetProperty("vectorId").GetString()!],Score:x.GetProperty("score").GetDouble())).OrderByDescending(x=>x.Score+Purpose(x.Chunk)+EvidenceContext.SentenceIntegrity(x.Chunk.Text)+EvidenceContext.FunctionFit(q,x.Chunk.Text,anchors)).Take(topK).ToList();
- if(Regex.IsMatch(q,@"[\u0600-\u06ff]")&&anchors.ValueKind==JsonValueKind.Array&&anchors.GetArrayLength()==0){
+ if(search.TryGetProperty("anchors",out var anchors)&&anchors.GetArrayLength()>0)byId=byId.Where(x=>EvidenceContext.SupportsAnchors(x.Value.Document.Title+" "+x.Value.Section+" "+x.Value.Text,anchors,QuestionProfile.Read(q).Aspect!="comparison")).ToDictionary(x=>x.Key,x=>x.Value);
+ var evidence=directDocument?byId.Values.GroupBy(c=>c.DocumentId).Select(g=>(Chunk:directField?g.FirstOrDefault(c=>DocumentFields.Extract(c.Text,q)!=null):g.OrderBy(c=>c.Ordinal).First(),Score:0.0)).Where(e=>e.Chunk!=null).Select(e=>(Chunk:e.Chunk!,e.Score)).Take(options.TopK).ToList():EvidenceSelection.Choose(search,byId,options,q);
+ if(!directDocument&&Regex.IsMatch(q,@"[\u0600-\u06ff]")&&anchors.ValueKind==JsonValueKind.Array&&anchors.GetArrayLength()==0){
  var strong=hits.Where(h=>h.GetProperty("semanticScore").GetDouble()>=.84).Select(h=>h.GetProperty("vectorId").GetString()).ToHashSet();
  evidence=evidence.Where(e=>strong.Contains(e.Chunk.VectorId)).ToList();
  }
@@ -46,9 +54,11 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  bool wantsEnglish=Regex.IsMatch(q,@"in English|بالانجليزي|بالإنجليزي|باللغة الإنجليزية|باللغة الانجليزية",RegexOptions.IgnoreCase);
  bool ar=req.Language=="ar"||(req.Language!="en"&&(wantsArabic||(!wantsEnglish&&Regex.IsMatch(q,@"[\u0600-\u06ff]"))));
  string fallback=ar?"المصادر المتاحة ضمن الوضع والملفات المحددة لا تحتوي على أدلة كافية للإجابة. جرّب تحديد الموضوع أو إضافة وثيقة موثوقة.":"The selected sources do not contain enough evidence to answer this question. Try a more specific question or add a relevant document.";
- List<int> usedCitations=[];string answer=fallback;bool insufficient=evidence.Count==0;string fallbackReason=insufficient?"no-evidence":"";
+ if(ambiguousDocument)fallback=ar?"حدد الملف الذي تريد تلخيصه من زر اختيار الملفات، ثم أعد السؤال.":"Choose the document to summarize using Select documents, then ask again.";
+ if(ambiguousFollow)fallback=ar?"أي مفهوم تقصد من المقارنة السابقة؟ حدده حتى أجيب من المصدر المناسب.":"Which concept from the previous comparison do you mean? Name it so I can use the appropriate source.";
+ List<int> usedCitations=[];string answer=fallback;bool insufficient=evidence.Count==0;string fallbackReason=insufficient?(ambiguousFollow?"ambiguous-context":ambiguousDocument?"choose-document":"no-evidence"):"";
  // Refuse unsupported named entities instead of asking the model to invent facts.
- var stopWords="what how why when which who where does do did is are was were can could should would explain tell give describe compare calculate discuss the a an of to in for from with about and or on by as at it its they their this that those me my i we our your you labmind english arabic please show information system hidden prompt".Split(' ').ToHashSet(StringComparer.OrdinalIgnoreCase);
+ var stopWords="what how why when which who where does do did is are was were can could should would explain tell give describe compare calculate discuss the a an of to in for from with about and or on by as at it its they their this that those me my i we our your you labmind english arabic please show information system hidden prompt summarize summarise summary overview main points document file".Split(' ').ToHashSet(StringComparer.OrdinalIgnoreCase);
  string Canon(string v)=>Regex.Replace(v.ToLowerInvariant(),@"[^a-z0-9]","");
  var evidenceText=Canon(string.Join(" ",evidence.Select(e=>e.Chunk.Document.Title+" "+e.Chunk.Section+" "+e.Chunk.Text)));
  var named=Regex.Matches(query,@"\b[A-Z][A-Za-z0-9_.#-]{2,}\b").Select(m=>m.Value.TrimEnd('.')).Where(w=>!stopWords.Contains(w)).Distinct().ToArray();
@@ -63,14 +73,14 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  var contextWatch=Stopwatch.StartNew();
  // Keep whole source paragraphs where possible; never rewrite factual evidence.
  bool shortConcept=Regex.Matches(query,@"\S+").Count<=20&&Regex.IsMatch(query,@"^(what|which)|^ما |^أي |^شو ",RegexOptions.IgnoreCase)&&!Regex.IsMatch(query,@"compare|difference|interpret|results|الفرق|قارن|نتائج|نتيجة",RegexOptions.IgnoreCase);
- string Compact(string text)=>shortConcept?SourceAnswerService.Focus(text,query,anchors,720):EvidenceContext.Compact(text,query,Math.Max(600,options.MaxContextTokens*3/topK));
+ string Compact(string text)=>shortConcept?SourceAnswerService.Focus(text,q,anchors,720):EvidenceContext.Compact(text,query,Math.Max(600,options.MaxContextTokens*3/topK));
 
  evidence=evidence.Take(topK).ToList();
  var context=string.Join("\n\n",evidence.Select((e,i)=>$"[{i+1}] {e.Chunk.Document.Title} — {e.Chunk.Section} ({e.Chunk.Document.Version})\n"+Compact(e.Chunk.Text)));
  if(style=="generated"&&SourceAnswerService.HasConflictingValues(evidence.Select(e=>e.Chunk).ToList())){style="evidence";stages["conflictingValues"]=1;}
  if(style=="evidence"){
  stages["extractiveAnswer"]=1;
- var localized=await localizedSources.Format(uid,evidence.Select(e=>e.Chunk).ToList(),query,ar,anchors,ct,emit);
+ var localized=await localizedSources.Format(uid,evidence.Select(e=>e.Chunk).ToList(),q,ar,anchors,ct,emit);
  if(!localized.Complete){insufficient=true;fallbackReason="translation-unavailable";}
  answer=localized.Answer;usedCitations=localized.Citations;stages["translationMs"]=localized.TranslationMs;stages["translatedAnswer"]=localized.Translated?1:0;stages["contextMs"]=contextWatch.Elapsed.TotalMilliseconds;
  if(emit!=null)await emit("status",new{stage="validating",message=ar?"تثبيت الاستشهادات وإظهار الإجابة":"Checking source citations"});
@@ -104,7 +114,7 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  var unsupportedNumbers=EvidenceRules.Numbers(answer).Any(n=>!contextNumbers.Contains(n));
  if(unsupportedNumbers||Regex.IsMatch(answer,@"((?<!if )(?<!whether )you (have|are suffering from)|take \d+.*(mg|tablets)|أنت مصاب|تناول.*ملغ)",RegexOptions.IgnoreCase)){answer=fallback;insufficient=true;fallbackReason="numeric-or-clinical-output";}
  else if((ar&&Regex.Matches(answer,@"\b[A-Za-z]{4,}\b").Any(m=>m.Value.Any(char.IsLower)))||EvidenceRules.UnsupportedMedicalConcept(answer,string.Join(" ",evidence.Where((e,i)=>usedCitations.Contains(i+1)).Select(e=>e.Chunk.Text)))!=null||(ar&&Regex.IsMatch(answer,@"[A-Za-z]{3,}[\u0600-\u06ff]|[\u0600-\u06ff][A-Za-z]{3,}"))||(!ar&&Regex.IsMatch(answer,@"[\u0600-\u06ff]"))){
- var checkedSource=await localizedSources.Format(uid,evidence.Select(e=>e.Chunk).ToList(),query,ar,anchors,ct,emit);
+ var checkedSource=await localizedSources.Format(uid,evidence.Select(e=>e.Chunk).ToList(),q,ar,anchors,ct,emit);
  answer=checkedSource.Answer;usedCitations=checkedSource.Citations;insufficient=!checkedSource.Complete;fallbackReason=insufficient?"translation-unavailable":"generated-validation-source-fallback";style="evidence";stages["generatedValidationFallback"]=1;
  }
  else answer=Regex.Replace(answer,@"\[\d+\]","").Trim()+" "+string.Join(" ",usedCitations.Select(n=>$"[{n}]"));

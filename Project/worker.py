@@ -183,7 +183,7 @@ class Handler(BaseHTTPRequestHandler):
     def disconnected():
      ready,_,_=select.select([self.connection],[],[],0)
      return bool(ready) and self.connection.recv(1,socket.MSG_PEEK)==b''
-    result=translate(d['text'],d['target'],d['scope'],disconnected)
+    result=translate(d['text'],d['target'],d['scope'],disconnected,source_title=d.get('sourceTitle',''))
    elif self.path=='/warmup':
     load_models(True);embed(['laboratory test'],True)
     if d.get('translation'):

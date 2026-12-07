@@ -1,7 +1,10 @@
 """Local Marian translation with ONNX KV caching. No runtime network calls."""
 import pathlib,json,re,time,hashlib,sqlite3
 import numpy as np,onnxruntime as ort,sentencepiece as spm
+from clinical_language import TERMS as CLINICAL_TERMS, controlled
 R=pathlib.Path(r'D:\LabMind')
+RULE_REVISION=hashlib.sha256((''.join(p.read_text(encoding='utf-8') for p in [pathlib.Path(__file__),R/'Project/clinical_language.py',R/'Project/topic-ontology.json'])).encode()).hexdigest()[:16]
+TOPIC_LABELS={x['title']:x['arabicLabel'] for x in json.loads((R/'Project/topic-ontology.json').read_text(encoding='utf-8'))}
 MODELS={};CACHE=sqlite3.connect(str(R/'Cache/translation-cache.sqlite'))
 CACHE.execute('CREATE TABLE IF NOT EXISTS translations (cache_key TEXT PRIMARY KEY, text TEXT NOT NULL, created INTEGER NOT NULL)')
 VERSIONS={'en-ar':'034a684356c19021a187cda4d7f823298b913921','ar-en':'09c7556866400dcc53562ba8d7035119e7d9a2c1'}
@@ -13,26 +16,35 @@ MEDICAL_AR.update({'neutrophils': 'العدلات', 'lymphocytes': 'الخلاي
 MEDICAL_AR.update({'urine':'البول','saliva':'اللعاب','sputum':'البلغم','stool':'البراز','pus':'القيح','mucus':'المخاط','tissue':'نسيج','tissues':'أنسجة'})
 
 # Common grammatical nouns do not need placeholder protection; excessive placeholders reduced reliable decoding.
+MEDICAL_AR.update(CLINICAL_TERMS)
 for _term in ['protein','proteins','tissue','tissues']:
  MEDICAL_AR.pop(_term,None)
 
-def protected_sentence(model,text,target,cancel):
+MEDICAL_AR={k.lower():v for k,v in MEDICAL_AR.items()}
+
+def protected_sentence(model,text,target,cancel,extra=None):
  if target!='ar':return model.translate(text,cancel)
+ safe=controlled(text,{**MEDICAL_AR,**(extra or {})})
+ if safe:return safe
  text=re.sub(r'\b(urine|saliva|stool)\s*\((?:pee|spit|poop)\)',r'\1',text,flags=re.I)
+ text=re.sub(r'([^.!?]+?) is ([^.!?]+?) that (your [a-z]+) (makes|produces|releases) ([^.!?]+)',lambda m:m[1]+' is '+m[2]+'. '+m[3]+' '+m[4]+' '+m[1]+' '+m[5],text,flags=re.I)
  replacements={};indefinite=set();counter=[0];original=text
  def allocate(value):
+  existing=next((marker for marker,term in replacements.items() if term==value),None)
+  if existing:return existing
   while 'ZX-'+str(9001+counter[0]) in original:counter[0]+=1
   marker='ZX-'+str(9001+counter[0]);counter[0]+=1;replacements[marker]=value;return marker
  unit_pattern=r'(?<![\w.])[-+]?\d+(?:\.\d+)?\s*(?:mmol/L|mg/dL|g/dL|mmHg|mIU/L|IU/L|mL|mg|kg|cm|mm|mEq/L|°C|°F|C|F|%)(?![A-Za-z])'
 
- pattern=r'(?<![A-Za-z])(?:(?P<term>'+'|'.join(re.escape(x) for x in sorted(MEDICAL_AR,key=len,reverse=True))+r')|(?P<abbr>(?-i:[A-Z][A-Z0-9]{1,7}(?:-[A-Z0-9]{1,6})?)))(?![A-Za-z])'
+ local_terms={**(extra or {}),**MEDICAL_AR}
+ pattern=r'(?<![A-Za-z])(?:(?P<term>'+'|'.join(re.escape(x) for x in sorted(local_terms,key=len,reverse=True))+r')|(?P<abbr>(?-i:[A-Z][A-Z0-9]{1,7}(?:-[A-Z0-9]{1,6})?s?)))(?![A-Za-z])'
  matches=list(re.finditer(pattern,text,flags=re.I));chunks=[];position=0;i=0
  while i<len(matches):
-  m=matches[i];start,end=m.span();term=MEDICAL_AR[m.group('term').lower()] if m.group('term') else m.group('abbr')
+  m=matches[i];start,end=m.span();term=local_terms[m.group('term').lower()] if m.group('term') else m.group('abbr')
   if i+1<len(matches):
    following=matches[i+1];between=text[end:following.start()]
    if re.fullmatch(r'\s*(?:\(|,\s*also (?:called|known as)\s*)',between,re.I):
-    other=MEDICAL_AR[following.group('term').lower()] if following.group('term') else following.group('abbr')
+    other=local_terms[following.group('term').lower()] if following.group('term') else following.group('abbr')
     if other.lower() not in term.lower():term+=' ('+other+')'
     end=following.end()
     if between.strip()=='(' and text[end:end+1]==')':end+=1
@@ -98,14 +110,26 @@ def numbers(s):
   if word.startswith('ال') and word[2:] in words:word=word[2:]
   if word in words:found.add(str(words[word]))
  return found
-def translate(text,target,scope,cancel=None):
+def translate(text,target,scope,cancel=None,source_title=""):
  start=time.perf_counter();source='ar' if len(re.findall('[\u0600-\u06ff]',text))>len(re.findall('[A-Za-z]',text))*.5 else 'en'
  if source==target:return {'text':text,'translated':False,'cached':False,'elapsedMs':0}
- pair=source+'-'+target;key=hashlib.sha256((str(scope)+'|'+pair+'|'+VERSIONS[pair]+'|terminology-checked-units-v13|'+text).encode()).hexdigest()
+ pair=source+'-'+target;key=hashlib.sha256((str(scope)+'|'+pair+'|'+VERSIONS[pair]+'|source-clauses-v21|'+RULE_REVISION+'|'+source_title+'|'+text).encode()).hexdigest()
  cached=CACHE.execute('SELECT text FROM translations WHERE cache_key=?',(key,)).fetchone()
  if cached:return {'text':cached[0],'translated':True,'cached':True,'elapsedMs':(time.perf_counter()-start)*1000}
  segments=[x.strip() for x in re.split(r'(?<!\b[A-Za-z]\.)(?<=[.!?؟])\s+|,\s+(?=(?:with|and with|at a|using|while)\b)',text) if x.strip()]
- result=' '.join(protected_sentence(get(pair),segment,target,cancel) for segment in segments)
+ extra={}
+ stem=re.sub(r'\([^)]*\)','',source_title).strip()
+ stem=re.sub(r'\b(?:blood |stool |urine )?(?:tests?|testing|levels?)$','',stem,flags=re.I).strip()
+ if len(stem)>4 and len(stem.split())<=4 and not re.search(r'\b(how|and|in|for|to|with|gene|ratio)\b',stem,re.I):
+  label=TOPIC_LABELS.get(source_title,stem)
+  if stem.lower() not in MEDICAL_AR:extra[stem.lower()]=label
+ for entity in re.findall(r'\b([A-Za-z][A-Za-z0-9-]{4,})\s+(?:is|are)\s+(?:an? )?(?:protein|enzyme|hormone|compound|substance|organism|bacterium|virus|parasite|device)\b',text,re.I):
+  if entity.lower() not in MEDICAL_AR:extra[entity.lower()]=entity
+ for person in re.findall(r'(?:coordinator|owner|contact|manager)\s*(?::|is)\s*([A-Z][a-z]+(?: [A-Z][a-z]+){0,3})',text):extra[person.lower()]=person
+ rendered=[]
+ for segment in segments:
+  rendered.append(protected_sentence(get(pair),segment,target,cancel,extra))
+ result=' '.join(rendered)
  if re.search(r'(?<!\w)([\w]+(?:\s+[\w]+){0,3})(?:\s+\1){2,}(?!\w)',result,re.I):raise ValueError('Translation contains a repeated phrase')
  if target=='ar':result=result.replace('عدد الدم الكامل','تعداد الدم الكامل')
  identifiers=re.findall(r'\b[A-Za-z]{1,12}[-_]\d+[A-Za-z0-9_-]*\b|\b[A-Z]{2,}_[A-Za-z0-9_]+\b',text)
@@ -119,7 +143,7 @@ def translate(text,target,scope,cancel=None):
    if not re.search(pattern,result,re.I):raise ValueError('Translation did not preserve source units')
    result=re.sub(pattern,lambda _:num+' '+unit,result,flags=re.I)
  if numbers(result)!=numbers(text):raise ValueError('Translation changed source numbers')
- if re.search(r'\b(not|no|without|never)\b',text,re.I) and target=='ar' and not re.search(r'لا|ليس|دون|غير|عدم|لم',result):raise ValueError('Translation dropped a negation')
+ if re.search(r'\b(not|no|without|never|cannot|don.t|doesn.t|isn.t|aren.t|can.t|won.t|mustn.t)\b',text,re.I) and target=='ar' and not re.search(r'(?<![\u0600-\u06ff])(?:و|ف)?(?:لا|ليس|ليست|بدون|دون|غير|عدم|لم|لن)(?![\u0600-\u06ff])',result):raise ValueError('Translation dropped a negation')
  if target=='ar' and not re.search('[\u0600-\u06ff]',result):raise ValueError('Translation did not return Arabic')
  if target=='en' and len(re.findall('[\u0600-\u06ff]',result))>len(re.findall('[A-Za-z]',result))*.25:raise ValueError('Translation did not return English')
  CACHE.execute('INSERT OR REPLACE INTO translations VALUES (?,?,?)',(key,result,int(time.time())));CACHE.commit()

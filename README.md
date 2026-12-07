@@ -1,6 +1,16 @@
 # LabMind AI
 
-## Final QA audit — 7 December 2026
+## Answer quality update — v2.2, 7 December 2026
+
+Implemented on the second PC in D:\LabMind. Open **http://localhost:5103** and use Ctrl+F5. Original models, ports, UI and database knowledge remain.
+
+Source-purpose selection, Arabic topic normalization, terminology, conversation context and uploaded-file scope were improved. Uploading selects new files and waits for real indexing. Random private-file/ownership checks: **40/40**.
+
+Same 20 source requests: mean **0.31s** (previous 1.13s), p95 1.11s, maximum 1.57s. Optional generation remains slower.
+
+Agent source review: **73/80** across 80 development/regression questions; main automated screen **160/200**. These are not clinical validation or an independent accuracy guarantee; minor grammar/transliteration differences were not counted as factual errors. See [the current report](ANSWER-QUALITY-REPORT.md) and [actual answers/verdicts](ANSWER-QUALITY-RESULTS.json). Historical results below describe the previous release.
+
+## Historical QA audit — 7 December 2026
 
 **Broad bilingual medical release acceptance did not pass.** This running academic demo must not be described as clinically validated or 95% accurate.
 

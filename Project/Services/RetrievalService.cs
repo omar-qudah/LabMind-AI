@@ -11,11 +11,12 @@ public class RetrievalService(LabDb db,WorkerClient worker){
  var docs=db.Documents.AsNoTracking().Where(x=>!x.Deleted&&x.Active&&x.Status=="Ready"&&(x.IsKnowledgeBase||x.OwnerId==uid));
  if(debug||r.Mode=="kb")docs=docs.Where(x=>x.IsKnowledgeBase);
  if(!debug&&r.Mode=="uploads")docs=docs.Where(x=>!x.IsKnowledgeBase&&x.OwnerId==uid);
+ if(!debug&&r.Mode=="all"&&System.Text.RegularExpressions.Regex.IsMatch(query,@"my (?:uploaded )?(?:file|document)|الملف المرفوع|ملفي|وثيقتي",System.Text.RegularExpressions.RegexOptions.IgnoreCase))docs=docs.Where(x=>!x.IsKnowledgeBase&&x.OwnerId==uid);
  if(r.DocumentIds?.Length>0)docs=docs.Where(x=>r.DocumentIds.Contains(x.Id));
  if(r.CategoryId.HasValue)docs=docs.Where(x=>x.CategoryId==r.CategoryId);
- var sqlWatch=Stopwatch.StartNew();var ids=await docs.Select(x=>x.Id).ToArrayAsync(ct);
+ var sqlWatch=Stopwatch.StartNew();var authorized=await docs.Select(x=>new{x.Id,x.Title,x.IsKnowledgeBase}).ToArrayAsync(ct);var topic=TopicOntology.Resolve(query,authorized.Select(x=>(x.Id,x.Title)));var ids=topic.DocumentIds.Length>0?topic.DocumentIds.Concat(r.Mode=="all"?authorized.Where(x=>!x.IsKnowledgeBase).Select(x=>x.Id):Array.Empty<int>()).Distinct().ToArray():authorized.Select(x=>x.Id).ToArray();
 var scopeSqlMs=sqlWatch.Elapsed.TotalMilliseconds;
- var result=await worker.Post("/hybrid",new{question=query,userId=uid,publicScope=r.Mode=="kb",allowedIds=ids,debug,settings=new{mode=o.Mode,keywordWeight=o.KeywordWeight,candidates=o.Candidates,caching=o.Caching}},ct);
- var node=System.Text.Json.Nodes.JsonNode.Parse(result.GetRawText())!;node["timings"]!["authorizationSqlMs"]=scopeSqlMs;return JsonSerializer.SerializeToElement(node);
+ var result=await worker.Post("/hybrid",new{question=topic.Query,topicAnchors=topic.Anchors,userId=uid,publicScope=r.Mode=="kb",allowedIds=ids,debug,settings=new{mode=o.Mode,keywordWeight=o.KeywordWeight,candidates=o.Candidates,caching=o.Caching}},ct);
+ var node=System.Text.Json.Nodes.JsonNode.Parse(result.GetRawText())!;node["timings"]!["authorizationSqlMs"]=scopeSqlMs;node["topicRecognized"]=topic.Exact;node["explicitDocuments"]=r.DocumentIds?.Length>0;node["questionAspect"]=QuestionProfile.Read(query).Aspect;return JsonSerializer.SerializeToElement(node);
  }
 }
