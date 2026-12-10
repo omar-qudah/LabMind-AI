@@ -1,5 +1,16 @@
 # LabMind AI
 
+## Current release — v3.0, 10 December 2026
+
+Runs on the second computer in D:\LabMind at http://localhost:5103. Use Ctrl+F5; footer v3.0.
+
+Default answers now use the local model to organize complete approved evidence clauses in Arabic or English, with source citations and strict validation. This constrained generation cannot add new clinical claims. A new laboratory-results view accepts reviewed private reports or manual rows, displays checked low/high/reference comparisons immediately, and adds a model-organized overview with source-linked educational notes.
+
+Measured warm chat probes: **1.83–6.76s** (9/9 targeted fact/source checks). Synthetic lab overview: **6.28s Arabic, 7.07s English**; checked tables appeared before inference. **96/96** lab checks and **18/18** laboratory browser checks passed. Ten seconds is a target, not a guarantee under cold start or load. These are specific test results, not clinical validation or broad medical accuracy.
+
+See [the current release report](MODEL-LAB-RELEASE.md) and [actual results](MODEL-LAB-RESULTS.json) for scope, sources, privacy, measurements and remaining limits. The previous reports below describe historical releases.
+
+
 ## General document-answer repair — v2.3, 10 December 2026
 
 Repaired prose sentence selection for uploaded files and shared page documents, preserving source citations and the existing local models. The five reported PDF questions now select the actual facts instead of headings or empty field matches. This is general source extraction; no handbook answers were hardcoded.

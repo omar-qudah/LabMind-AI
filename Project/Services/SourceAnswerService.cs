@@ -54,7 +54,7 @@ public class SourceAnswerService(WorkerClient worker){
  var names=text.Split('\n').Select(line=>Regex.Match(line.Trim(),@"^(?<name>[^,:;]{2,65})\s*,\s*(which|an?\b|the\b)",RegexOptions.IgnoreCase)).Where(m=>m.Success).Select(m=>Regex.Replace(m.Groups["name"].Value,@"\s+"," ").Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
  return names.Count>=3?names:[];
  }
- public async Task<LocalizedSourceAnswer> Format(int uid,IReadOnlyList<DocumentChunk> chunks,string question,bool ar,JsonElement anchors,CancellationToken ct,Func<string,object,Task>? emit){
+ public async Task<LocalizedSourceAnswer> Format(int uid,IReadOnlyList<DocumentChunk> chunks,string question,bool ar,JsonElement anchors,CancellationToken ct,Func<string,object,Task>? emit,bool moreDetail=false){
  bool conflict=HasConflictingValues(chunks);bool comparison=conflict||Regex.IsMatch(question,@"compare|difference|versus|\bvs\b|الفرق|قارن",RegexOptions.IgnoreCase);int count=comparison||QuestionProfile.Read(question).Aspect=="summary"?Math.Min(2,chunks.Count):1;var blocks=new List<string>();var citations=new List<int>();bool translated=false,complete=true;double elapsed=0;
  for(int i=0;i<count;i++){
  var c=chunks[i];
@@ -71,7 +71,11 @@ public class SourceAnswerService(WorkerClient worker){
  var rendered=new List<string>();foreach(var name in names){if(ar&&ArabicTerms.TryGetValue(name,out var arabic)){rendered.Add(arabic);continue;}var term=await Localize(name,c);rendered.Add(term);}
  blocks.Add((ar?"يقيس هذا الفحص المؤشرات الآتية":"This test measures the following indicators")+$" [{i+1}]:\n\n"+string.Join("\n",rendered.Select(x=>"- "+x)));citations.Add(i+1);continue;
  }
- var proseDocument=!c.Document.IsKnowledgeBase||Regex.IsMatch(c.Section,@"^Page\s+\d+$",RegexOptions.IgnoreCase);var span=proseDocument?DocumentFields.Extract(c.Text,question,true)??Focus(c.Text,question,anchors):Focus(c.Text,question,anchors);var fieldArabic=ar&&proseDocument?DocumentFacts.ArabicField(span,question):null;var value=fieldArabic??await Localize(span,c);if(fieldArabic!=null)translated=true;blocks.Add("**"+(ar?TopicOntology.Label(c.Document.Title):c.Document.Title)+"**\n\n"+value+$" [{i+1}]");citations.Add(i+1);
+ var proseDocument=!c.Document.IsKnowledgeBase||Regex.IsMatch(c.Section,@"^Page\s+\d+$",RegexOptions.IgnoreCase);var span=proseDocument?DocumentFields.Extract(c.Text,question,true)??Focus(c.Text,question,anchors):Focus(c.Text,question,anchors);if(moreDetail&&c.Document.IsKnowledgeBase&&QuestionProfile.Read(question).Aspect is "definition" or "summary"){
+ var details=QuestionProfile.Sentences(c.Text).Take(3).ToArray();
+ if(details.Length>0&&string.Join(" ",details).Length<=1400)span=string.Join(" ",details);
+ }
+ var fieldArabic=ar&&proseDocument?DocumentFacts.ArabicField(span,question):null;var value=fieldArabic??await Localize(span,c);if(fieldArabic!=null)translated=true;blocks.Add("**"+(ar?TopicOntology.Label(c.Document.Title):c.Document.Title)+"**\n\n"+value+$" [{i+1}]");citations.Add(i+1);
  }
  if(conflict)blocks.Insert(0,ar?"تتضمن المقاطع المختارة قيماً مختلفة للحقل نفسه. لا أستطيع ترجيح قيمة دون معرفة النسخة والسياق؛ راجع المصدرين أدناه.":"The selected passages report different values for the same field. A value cannot be chosen without version and context checks; review both sources below.");
  var note=translated?(ar?"\n\n*ترجمة آلية محلية لمقتطف من المصدر؛ النص الأصلي متاح ضمن المصادر أدناه.*":"\n\n*Locally translated source excerpt; the original passage is available in the sources below.*"):"";

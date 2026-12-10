@@ -1,0 +1,30 @@
+{
+  "checkedOn": "2026-12-10",
+  "scope": "Original concise bilingual educational rules; no universal numeric reference intervals and no autonomous diagnosis.",
+  "sources": [
+    {
+      "id": "report-references",
+      "title": "MedlinePlus — How to Understand Your Lab Results",
+      "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+      "use": "Report-specific reference intervals, patient context and units; outside-range is not a diagnosis."
+    },
+    {
+      "id": "red-cell-pattern",
+      "title": "NHLBI — Iron-Deficiency Anemia",
+      "url": "https://www.nhlbi.nih.gov/health/anemia/iron-deficiency-anemia",
+      "use": "Conditional clinician discussion of ferritin/iron studies; not diagnosis or treatment."
+    },
+    {
+      "id": "kidney-pattern",
+      "title": "NIDDK — Chronic Kidney Disease Tests & Diagnosis",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/tests-diagnosis",
+      "use": "Kidney markers and clinician discussion of GFR and urine albumin testing; no diagnosis from a single result."
+    },
+    {
+      "id": "glycemia-pattern",
+      "title": "NIDDK — Diabetes Tests & Diagnosis",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+      "use": "Glucose/A1c context and possible laboratory confirmation chosen by a clinician."
+    }
+  ]
+}

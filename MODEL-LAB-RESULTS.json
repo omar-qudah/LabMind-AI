@@ -1,0 +1,724 @@
+{
+  "release": "3.0",
+  "date": "2026-12-10",
+  "environment": "Second PC, i5-3470 CPU, 8GB RAM, existing local Qwen3-1.7B Q4_K_M; sequential warm requests",
+  "clinicalValidation": false,
+  "method": "Synthetic file facts with independent expected values and exact source identity; 4 bilingual KB fact screens. Complete-clause grammar limits output to approved evidence. Not a broad medical accuracy benchmark.",
+  "chat": [
+    {
+      "question": "ما وظيفة الهيموغلوبين؟",
+      "language": "ar",
+      "elapsedMs": 6758.627799994429,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- الهيموغلوبين هو بروتين غني بالحديد في كريات الدم الحمراء.\n- هو يحمل الأكسجين من الرئتين إلى بقية الجسم. [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.1091,
+        "databaseReadMs": 116.8096,
+        "questionExpansionMs": 0.101,
+        "preprocessingAndSqlMs": 117.1423,
+        "keywordMs": 91.3657999917632,
+        "embeddingMs": 22.31910001137294,
+        "vectorMs": 74.56880000245292,
+        "rerankMs": 0.05560000136028975,
+        "totalMs": 211.14780000061728,
+        "authorizationSqlMs": 64.0219,
+        "retrievalMs": 297.3351,
+        "evidenceSqlMs": 236.9636,
+        "contextMs": 144.7173,
+        "generationMs": 5549.9497,
+        "firstTokenMs": 2922.0971000000004,
+        "finalSqlMs": 137.8812
+      },
+      "passed": true
+    },
+    {
+      "question": "ما الذي يقيسه فحص CBC؟",
+      "language": "ar",
+      "elapsedMs": 6570.862199994735,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- كريات الدم الحمراء.\n- كريات الدم البيضاء.\n- الصفائح الدموية.\n- الهيموغلوبين.\n- الهيماتوكريت (نسبة حجم كريات الدم الحمراء إلى الدم).\n- متوسط حجم الكرية (MCV). [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.0187,
+        "databaseReadMs": 8.1711,
+        "questionExpansionMs": 0.0005,
+        "preprocessingAndSqlMs": 8.1969,
+        "keywordMs": 61.43729999894276,
+        "embeddingMs": 68.949699998484,
+        "vectorMs": 70.78470000124071,
+        "rerankMs": 0.04159999662078917,
+        "totalMs": 205.84450000023935,
+        "authorizationSqlMs": 5.2159,
+        "retrievalMs": 270.1611,
+        "evidenceSqlMs": 44.3196,
+        "contextMs": 24.581,
+        "generationMs": 6166.5691,
+        "firstTokenMs": 520.7438000000004,
+        "finalSqlMs": 4.9984
+      },
+      "passed": true
+    },
+    {
+      "question": "كيف يرتبط C-peptide بإنتاج الإنسولين؟",
+      "language": "ar",
+      "elapsedMs": 4762.379399995552,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- الببتيد C يبقى في الدم لفترة أطول.\n- الببتيد C و الإنسولين يدخلان إلى مجرى الدم في الوقت نفسه وبكميات متساوية. [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.01,
+        "databaseReadMs": 3.4515,
+        "questionExpansionMs": 0.0006,
+        "preprocessingAndSqlMs": 3.4682,
+        "keywordMs": 60.667300000204705,
+        "embeddingMs": 26.557899996987544,
+        "vectorMs": 67.39860000379849,
+        "rerankMs": 0.03530000685714185,
+        "totalMs": 159.1002000059234,
+        "authorizationSqlMs": 5.3847,
+        "retrievalMs": 212.137,
+        "evidenceSqlMs": 56.6822,
+        "contextMs": 217.3389,
+        "generationMs": 4166.2898,
+        "firstTokenMs": 626.2712000000001,
+        "finalSqlMs": 55.476
+      },
+      "passed": true
+    },
+    {
+      "question": "What is the role of hemoglobin?",
+      "language": "en",
+      "elapsedMs": 4497.749399990425,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- Hemoglobin is an iron-rich protein in your red blood cells.\n- It carries oxygen from your lungs to the rest of your body. [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.0107,
+        "databaseReadMs": 11.2123,
+        "questionExpansionMs": 0.0006,
+        "preprocessingAndSqlMs": 11.229,
+        "keywordMs": 0.22059999173507094,
+        "embeddingMs": 63.47470000036992,
+        "vectorMs": 72.37310000346042,
+        "rerankMs": 0.03850000211969018,
+        "totalMs": 140.01670001016464,
+        "authorizationSqlMs": 7.6338,
+        "retrievalMs": 192.0488,
+        "evidenceSqlMs": 130.098,
+        "contextMs": 12.578,
+        "generationMs": 4083.9851,
+        "firstTokenMs": 2267.5658000000003,
+        "finalSqlMs": 16.5179
+      },
+      "passed": true
+    },
+    {
+      "question": "What is the facility code?",
+      "language": "en",
+      "elapsedMs": 2553.430900006788,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- The internal facility code is NX-401. [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.0107,
+        "databaseReadMs": 23.2871,
+        "questionExpansionMs": 0.0006,
+        "preprocessingAndSqlMs": 23.3038,
+        "retrievalMs": 1.6038,
+        "evidenceSqlMs": 105.4284,
+        "contextMs": 4.814,
+        "generationMs": 2361.5598,
+        "firstTokenMs": 1640.5511999999999,
+        "finalSqlMs": 18.3667
+      },
+      "passed": true
+    },
+    {
+      "question": "ما رمز المنشأة؟",
+      "language": "ar",
+      "elapsedMs": 2246.799699991243,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- الرمز: NX-401. [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.0103,
+        "databaseReadMs": 5.4097,
+        "questionExpansionMs": 0.0003,
+        "preprocessingAndSqlMs": 5.4267,
+        "retrievalMs": 0.0478,
+        "evidenceSqlMs": 0.9223,
+        "contextMs": 8.2261,
+        "generationMs": 2210.4323,
+        "firstTokenMs": 1458.5728000000001,
+        "finalSqlMs": 4.1535
+      },
+      "passed": true
+    },
+    {
+      "question": "شو الجهاز المستخدم في قسم الدم؟",
+      "language": "ar",
+      "elapsedMs": 1825.0302999949781,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- الجهاز: PrismCount H8.\n- رقم الأصل: FX-512. [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.0131,
+        "databaseReadMs": 7.1166,
+        "questionExpansionMs": 0.0005,
+        "preprocessingAndSqlMs": 7.1332,
+        "retrievalMs": 0.0444,
+        "evidenceSqlMs": 1.0027,
+        "contextMs": 9.6387,
+        "generationMs": 1782.84,
+        "firstTokenMs": 132.2290000000001,
+        "finalSqlMs": 3.5355
+      },
+      "passed": true
+    },
+    {
+      "question": "ما اسم خدمة middleware؟",
+      "language": "ar",
+      "elapsedMs": 2661.99960000813,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- الخدمة الوسيطة: Relay-307. [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.0077,
+        "databaseReadMs": 6.8631,
+        "questionExpansionMs": 0.0005,
+        "preprocessingAndSqlMs": 6.8739,
+        "retrievalMs": 0.0409,
+        "evidenceSqlMs": 0.9833,
+        "contextMs": 9.0182,
+        "generationMs": 2613.4305,
+        "firstTokenMs": 1502.8675000000003,
+        "finalSqlMs": 9.2672
+      },
+      "passed": true
+    },
+    {
+      "question": "When is the quality review meeting?",
+      "language": "en",
+      "elapsedMs": 2794.6441999956733,
+      "factScreenPassed": true,
+      "sourceIdentityPassed": true,
+      "modelGenerated": true,
+      "modelUsed": true,
+      "answer": "- The quality review meeting is held every Wednesday at 11:15 AM. [1]",
+      "generationReason": "",
+      "fallbackReason": "",
+      "timings": {
+        "questionPreprocessingMs": 0.0074,
+        "databaseReadMs": 4.6034,
+        "questionExpansionMs": 0.0003,
+        "preprocessingAndSqlMs": 4.6141,
+        "retrievalMs": 0.039,
+        "evidenceSqlMs": 0.9878,
+        "contextMs": 3.5577,
+        "generationMs": 2764.1355,
+        "firstTokenMs": 1457.0180000000003,
+        "finalSqlMs": 4.1576
+      },
+      "passed": true
+    }
+  ],
+  "labSummary": [
+    {
+      "language": "ar",
+      "elapsedMs": 6280.802500012214,
+      "tablePassed": true,
+      "modelGenerated": true,
+      "checkedMs": 12.0223,
+      "answer": "- ناقش مخزون الحديد مع المختص عند الحاجة.\n- انخفاض الهيموغلوبين وحجم الكرية لا يحدد السبب؛ راجع المختص."
+    },
+    {
+      "language": "en",
+      "elapsedMs": 7066.338099990389,
+      "tablePassed": true,
+      "modelGenerated": true,
+      "checkedMs": 0.5277,
+      "answer": "- Low hemoglobin and cell size do not establish the cause; discuss with a clinician.\n- Discuss iron-store assessment with a clinician when appropriate."
+    }
+  ],
+  "labRuleChecks": [
+    {
+      "name": "below",
+      "passed": true
+    },
+    {
+      "name": "lower-inclusive",
+      "passed": true
+    },
+    {
+      "name": "upper-inclusive",
+      "passed": true
+    },
+    {
+      "name": "above",
+      "passed": true
+    },
+    {
+      "name": "negative",
+      "passed": true
+    },
+    {
+      "name": "negative-low",
+      "passed": true
+    },
+    {
+      "name": "decimal-comma",
+      "passed": true
+    },
+    {
+      "name": "arabic-digits",
+      "passed": true
+    },
+    {
+      "name": "scientific-result",
+      "passed": true
+    },
+    {
+      "name": "exclusive-upper",
+      "passed": true
+    },
+    {
+      "name": "inclusive-upper",
+      "passed": true
+    },
+    {
+      "name": "exclusive-lower",
+      "passed": true
+    },
+    {
+      "name": "censored-provably-low",
+      "passed": true
+    },
+    {
+      "name": "censored-overlap",
+      "passed": true
+    },
+    {
+      "name": "censored-provably-high",
+      "passed": true
+    },
+    {
+      "name": "censored-contained",
+      "passed": true
+    },
+    {
+      "name": "censored-equality",
+      "passed": true
+    },
+    {
+      "name": "wrong-order",
+      "passed": true
+    },
+    {
+      "name": "missing-range",
+      "passed": true
+    },
+    {
+      "name": "invalid-number",
+      "passed": true
+    },
+    {
+      "name": "ambiguous-separator",
+      "passed": true
+    },
+    {
+      "name": "multiple-groups",
+      "passed": true
+    },
+    {
+      "name": "qualitative-match",
+      "passed": true
+    },
+    {
+      "name": "qualitative-mismatch",
+      "passed": true
+    },
+    {
+      "name": "arabic-qualitative",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-0",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-1",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-2",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-3",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-4",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-5",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-6",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-7",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-8",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-9",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-10",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-11",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-12",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-13",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-14",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-15",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-16",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-17",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-18",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-19",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-20",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-21",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-22",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-23",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-24",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-25",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-26",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-27",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-28",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-29",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-30",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-31",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-32",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-33",
+      "passed": true
+    },
+    {
+      "name": "unseen-boundary-34",
+      "passed": true
+    },
+    {
+      "name": "kidney-link-creatinine",
+      "passed": true
+    },
+    {
+      "name": "kidney-link-egfr",
+      "passed": true
+    },
+    {
+      "name": "kidney-followup-context",
+      "passed": true
+    },
+    {
+      "name": "glycemia-link",
+      "passed": true
+    },
+    {
+      "name": "glycemia-followup-context",
+      "passed": true
+    },
+    {
+      "name": "unknown-result-no-clinical-pattern",
+      "passed": true
+    },
+    {
+      "name": "missing-unit",
+      "passed": true
+    },
+    {
+      "name": "unit-mismatch",
+      "passed": true
+    },
+    {
+      "name": "unit-case-space",
+      "passed": true
+    },
+    {
+      "name": "confirmation-required",
+      "passed": true
+    },
+    {
+      "name": "duplicates-not-linked",
+      "passed": true
+    },
+    {
+      "name": "linked-red-cell-findings",
+      "passed": true
+    },
+    {
+      "name": "followup-off-by-default",
+      "passed": true
+    },
+    {
+      "name": "adult-conditional-followup",
+      "passed": true
+    },
+    {
+      "name": "minor-followup-withheld",
+      "passed": true
+    },
+    {
+      "name": "pregnancy-followup-withheld",
+      "passed": true
+    },
+    {
+      "name": "unknown-context-withheld",
+      "passed": true
+    },
+    {
+      "name": "existing-ferritin-not-reordered",
+      "passed": true
+    },
+    {
+      "name": "no-universal-critical-threshold",
+      "passed": true
+    },
+    {
+      "name": "provided-critical-flag",
+      "passed": true
+    },
+    {
+      "name": "unknown-analyte-with-own-range",
+      "passed": true
+    },
+    {
+      "name": "markup-name-rejected",
+      "passed": true
+    },
+    {
+      "name": "instruction-name-rejected",
+      "passed": true
+    },
+    {
+      "name": "oversized-array-rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid-age-rejected",
+      "passed": true
+    },
+    {
+      "name": "csv-preview",
+      "passed": true
+    },
+    {
+      "name": "arabic-preview",
+      "passed": true
+    },
+    {
+      "name": "plain-pdf-flag-column",
+      "passed": true
+    },
+    {
+      "name": "parenthesized-alias",
+      "passed": true
+    },
+    {
+      "name": "plain-pdf-line-preview",
+      "passed": true
+    },
+    {
+      "name": "no-invented-rows",
+      "passed": true
+    },
+    {
+      "name": "anonymous-analysis-denied",
+      "passed": true
+    },
+    {
+      "name": "owner-file-preview",
+      "passed": true
+    },
+    {
+      "name": "other-user-file-denied",
+      "passed": true
+    },
+    {
+      "name": "admin-private-file-denied",
+      "passed": true
+    },
+    {
+      "name": "shared-knowledge-not-personal-report",
+      "passed": true
+    }
+  ],
+  "uiChecks": {
+    "userLogin": true,
+    "generatedDefault": true,
+    "labViewVisible": true,
+    "arabicDefaultRtl": true,
+    "demoNotPreconfirmed": true,
+    "unconfirmedRequiresReview": true,
+    "realPrivateReportUpload": true,
+    "parsedValues": true,
+    "parsedReferences": true,
+    "parsedRequiresConfirmation": true,
+    "checkedTableBeforeNarration": true,
+    "relationAndFollowup": true,
+    "actualModelNarration": true,
+    "referencesLinked": true,
+    "noRootOverflow390": true,
+    "noRootOverflow1365": true,
+    "sidebarSignoutVisible": true,
+    "logoutClearsReport": true,
+    "javascriptExceptions": []
+  },
+  "adminUiChecks": {
+    "signInFormWorks": true,
+    "modelAnswerDefault": true,
+    "modelAnswerRendered": true,
+    "citationsRendered": true,
+    "chatDesktopNoOverflow": true,
+    "chatMobileNoOverflow": true,
+    "adminChartsLoaded": true,
+    "adminNoError": true,
+    "UsersPage": true,
+    "RAG SettingsPage": true,
+    "Knowledge BasePage": true,
+    "System MonitoringPage": true,
+    "adminMobileNoOverflow": true,
+    "rolesUseCards": true,
+    "rolesNoRawJson": true,
+    "rapidNavigationNoStaleOverview": true,
+    "settingsUseLabeledForm": true,
+    "weightsShowPercentages": true,
+    "javascriptExceptions": []
+  },
+  "streamGuards": [
+    {
+      "confirmed": false,
+      "critical": false,
+      "passed": true,
+      "reason": "review-input",
+      "elapsedMs": 28.60079999663867
+    },
+    {
+      "confirmed": true,
+      "critical": true,
+      "passed": true,
+      "reason": "critical-review",
+      "elapsedMs": 15.338299999712035
+    }
+  ],
+  "preservedSharedKnowledge": {
+    "readyDocuments": 209,
+    "chunks": 2292
+  }
+}

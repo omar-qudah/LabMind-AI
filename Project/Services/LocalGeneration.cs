@@ -7,7 +7,7 @@ public static class LocalGeneration{
  var s=raw[start..end];if(escaped)s=s[..^1];
  try{return JsonSerializer.Deserialize<string>("\""+s+"\"")??"";}catch{return "";}
  }
- public static async Task<(string Raw,JsonElement? Timings,double FirstTokenMs)> Run(HttpClient client,object body,Func<string,object,Task>? emit,CancellationToken ct){
+ public static async Task<(string Raw,JsonElement? Timings,double FirstTokenMs)> Run(HttpClient client,object body,Func<string,object,Task>? emit,CancellationToken ct,bool plain=false){
  var sw=Stopwatch.StartNew();using var request=new HttpRequestMessage(HttpMethod.Post,"/v1/chat/completions"){Content=JsonContent.Create(body)};
  using var response=await client.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,ct);response.EnsureSuccessStatusCode();
  using var stream=await response.Content.ReadAsStreamAsync(ct);using var reader=new StreamReader(stream);var raw=new StringBuilder();string visible="";JsonElement? timings=null;double first=0;
@@ -18,7 +18,7 @@ public static class LocalGeneration{
  if(!root.TryGetProperty("choices",out var choices)||choices.GetArrayLength()==0)continue;
  var choice=choices[0];if(!choice.TryGetProperty("delta",out var delta)||!delta.TryGetProperty("content",out var content)||content.ValueKind!=JsonValueKind.String)continue;
  var token=content.GetString();if(string.IsNullOrEmpty(token))continue;if(first==0)first=sw.Elapsed.TotalMilliseconds;raw.Append(token);
- var answer=PartialAnswer(raw.ToString());if(answer.Length>visible.Length&&answer.StartsWith(visible,StringComparison.Ordinal)){var added=answer[visible.Length..];visible=answer;if(emit!=null)await emit("token",new{text=added,provisional=true});}
+ var answer=plain?raw.ToString():PartialAnswer(raw.ToString());if(answer.Length>visible.Length&&answer.StartsWith(visible,StringComparison.Ordinal)){var added=answer[visible.Length..];visible=answer;if(emit!=null)await emit("token",new{text=added,provisional=true});}
  }
  return(raw.ToString(),timings,first);
  }

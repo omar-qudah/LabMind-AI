@@ -34,4 +34,6 @@ try{
  $warmConnection.Open();$warmCommand=$warmConnection.CreateCommand();$warmCommand.CommandText="SELECT Id FROM Documents WHERE IsKnowledgeBase=1 AND Deleted=0 AND Active=1 AND Status='Ready'";$warmReader=$warmCommand.ExecuteReader();$publicIds=New-Object 'System.Collections.Generic.List[int]';while($warmReader.Read()){$publicIds.Add($warmReader.GetInt32(0))};$warmReader.Close()
  if($publicIds.Count -gt 0){$body=@{question='laboratory test';userId=0;publicScope=$true;allowedIds=$publicIds.ToArray();settings=@{mode='hybrid';keywordWeight=0.5;candidates=24}}|ConvertTo-Json -Depth 5;Invoke-RestMethod http://127.0.0.1:5113/hybrid -Method Post -ContentType 'application/json' -Body $body -Headers @{'X-Worker-Key'=$config.WorkerToken} -TimeoutSec 90 | Out-Null}
 }finally{$warmConnection.Dispose()}
+# Warm the actual model/prompt prefix; not a fake user request or answer cache.
+try{& D:\LabMind\Tools\warm-generation.ps1}catch{Write-Warning 'Generation warm-up did not finish; the first generated reply may take longer.'}
 Write-Output 'LabMind AI ready. Open http://localhost:5103 in your browser.'
