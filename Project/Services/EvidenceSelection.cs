@@ -27,7 +27,8 @@ public static class EvidenceSelection{
   // Without a recognized topic, incidental body-text words are insufficient for shared-KB answers.
   // Require a genuine topic in the source title/section (with bounded typo tolerance).
   candidates=candidates.Where(e=>!e.Chunk.Document.IsKnowledgeBase||scoped||known||TopicEvidence.Supports(question,e.Chunk,anchors)).ToList();
-  var ordered=candidates.OrderByDescending(e=>Section(e.Chunk)+e.Score+EvidenceContext.SentenceIntegrity(e.Chunk.Text)).ToList();
+  candidates=candidates.Where(e=>e.Chunk.Document.IsKnowledgeBase||profile.Aspect is "summary" or "comparison"||DocumentFields.Extract(e.Chunk.Text,question,true)!=null).ToList();
+  var ordered=candidates.OrderByDescending(e=>(!e.Chunk.Document.IsKnowledgeBase||Regex.IsMatch(e.Chunk.Section,@"^Page\s+\d+$",RegexOptions.IgnoreCase))?(DocumentFacts.Find(e.Chunk.Text,question)?.Score??0)+e.Score:Section(e.Chunk)+e.Score+EvidenceContext.SentenceIntegrity(e.Chunk.Text)).ToList();
   if(profile.Aspect=="summary")return ordered.GroupBy(e=>e.Chunk.DocumentId).Select(g=>g.First()).Take(options.TopK).ToList();
   if(profile.Aspect!="comparison")return ordered.Take(options.TopK).ToList();
   var chosen=new List<(DocumentChunk Chunk,double Score)>();

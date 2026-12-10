@@ -71,7 +71,7 @@ public class SourceAnswerService(WorkerClient worker){
  var rendered=new List<string>();foreach(var name in names){if(ar&&ArabicTerms.TryGetValue(name,out var arabic)){rendered.Add(arabic);continue;}var term=await Localize(name,c);rendered.Add(term);}
  blocks.Add((ar?"يقيس هذا الفحص المؤشرات الآتية":"This test measures the following indicators")+$" [{i+1}]:\n\n"+string.Join("\n",rendered.Select(x=>"- "+x)));citations.Add(i+1);continue;
  }
- var span=Focus(c.Text,question,anchors);var value=await Localize(span,c);blocks.Add("**"+(ar?TopicOntology.Label(c.Document.Title):c.Document.Title)+"**\n\n"+value+$" [{i+1}]");citations.Add(i+1);
+ var proseDocument=!c.Document.IsKnowledgeBase||Regex.IsMatch(c.Section,@"^Page\s+\d+$",RegexOptions.IgnoreCase);var span=proseDocument?DocumentFields.Extract(c.Text,question,true)??Focus(c.Text,question,anchors):Focus(c.Text,question,anchors);var fieldArabic=ar&&proseDocument?DocumentFacts.ArabicField(span,question):null;var value=fieldArabic??await Localize(span,c);if(fieldArabic!=null)translated=true;blocks.Add("**"+(ar?TopicOntology.Label(c.Document.Title):c.Document.Title)+"**\n\n"+value+$" [{i+1}]");citations.Add(i+1);
  }
  if(conflict)blocks.Insert(0,ar?"تتضمن المقاطع المختارة قيماً مختلفة للحقل نفسه. لا أستطيع ترجيح قيمة دون معرفة النسخة والسياق؛ راجع المصدرين أدناه.":"The selected passages report different values for the same field. A value cannot be chosen without version and context checks; review both sources below.");
  var note=translated?(ar?"\n\n*ترجمة آلية محلية لمقتطف من المصدر؛ النص الأصلي متاح ضمن المصادر أدناه.*":"\n\n*Locally translated source excerpt; the original passage is available in the sources below.*"):"";

@@ -18,8 +18,15 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  var owned=await db.Documents.Where(d=>d.OwnerId==uid&&!d.IsKnowledgeBase&&d.Active&&!d.Deleted&&d.Status=="Ready").Select(d=>d.Id).Take(3).ToArrayAsync(ct);
  if(owned.Length is >0 and <=2)req=req with{DocumentIds=owned};else if(owned.Length>2)ambiguousDocument=true;
  }
+ // Small private libraries can be inspected directly with strict sentence evidence.
+ // Explicitly chosen files and shared knowledge retain their existing scope.
+ if(style=="evidence"&&req.Mode=="uploads"&&(req.DocumentIds==null||req.DocumentIds.Length==0)&&!overview){
+  var owned=await db.Documents.AsNoTracking().Where(d=>d.OwnerId==uid&&!d.IsKnowledgeBase&&d.Active&&!d.Deleted&&d.Status=="Ready").Select(d=>d.Id).Take(9).ToArrayAsync(ct);
+  if(owned.Length is >0 and <=8)req=req with{DocumentIds=owned};
+ }
  bool directOverview=overview&&req.DocumentIds?.Length>0;
- bool directField=!overview&&req.DocumentIds?.Length>0&&DocumentFields.Supported(q);
+ bool selectedPrivate=style=="evidence"&&req.DocumentIds?.Length>0&&await db.Documents.AnyAsync(d=>req.DocumentIds.Contains(d.Id)&&!d.IsKnowledgeBase&&d.OwnerId==uid&&!d.Deleted&&d.Active&&d.Status=="Ready",ct);
+ bool directField=!overview&&QuestionProfile.Read(q).Aspect!="comparison"&&req.DocumentIds?.Length>0&&(DocumentFields.Supported(q)||selectedPrivate);
  bool directDocument=directOverview||directField;
  var scope=string.Join(",",(req.DocumentIds??[]).Order())+"|"+req.CategoryId;
  var previous=await db.ChatMessages.Where(x=>x.ChatSessionId==session.Id&&x.Role=="assistant"&&x.Mode==req.Mode&&x.Scope==scope).OrderByDescending(x=>x.Id).FirstOrDefaultAsync(ct);
@@ -45,7 +52,7 @@ public class RagService(LabDb db,IHttpClientFactory factory,RetrievalService ret
  if(req.CategoryId.HasValue)allowed=allowed.Where(x=>x.Document.CategoryId==req.CategoryId);
  var byId=(await allowed.ToListAsync(ct)).ToDictionary(x=>x.VectorId);stages["evidenceSqlMs"]=sourceSqlWatch.Elapsed.TotalMilliseconds;
  if(search.TryGetProperty("anchors",out var anchors)&&anchors.GetArrayLength()>0)byId=byId.Where(x=>EvidenceContext.SupportsAnchors(x.Value.Document.Title+" "+x.Value.Section+" "+x.Value.Text,anchors,QuestionProfile.Read(q).Aspect!="comparison")).ToDictionary(x=>x.Key,x=>x.Value);
- var evidence=directDocument?byId.Values.GroupBy(c=>c.DocumentId).Select(g=>(Chunk:directField?g.FirstOrDefault(c=>DocumentFields.Extract(c.Text,q)!=null):g.OrderBy(c=>c.Ordinal).First(),Score:0.0)).Where(e=>e.Chunk!=null).Select(e=>(Chunk:e.Chunk!,e.Score)).Take(options.TopK).ToList():EvidenceSelection.Choose(search,byId,options,q);
+ var evidence=directDocument?byId.Values.GroupBy(c=>c.DocumentId).Select(g=>(Chunk:directField?g.Where(c=>DocumentFields.Extract(c.Text,q,!c.Document.IsKnowledgeBase)!=null).OrderByDescending(c=>DocumentFacts.Find(c.Text,q)?.Score??0).ThenBy(c=>c.Ordinal).FirstOrDefault():g.OrderBy(c=>c.Ordinal).First(),Score:0.0)).Where(e=>e.Chunk!=null).Select(e=>(Chunk:e.Chunk!,e.Score)).Take(options.TopK).ToList():EvidenceSelection.Choose(search,byId,options,q);
  if(!directDocument&&Regex.IsMatch(q,@"[\u0600-\u06ff]")&&anchors.ValueKind==JsonValueKind.Array&&anchors.GetArrayLength()==0){
  var strong=hits.Where(h=>h.GetProperty("semanticScore").GetDouble()>=.84).Select(h=>h.GetProperty("vectorId").GetString()).ToHashSet();
  evidence=evidence.Where(e=>strong.Contains(e.Chunk.VectorId)).ToList();

@@ -1,0 +1,610 @@
+{
+  "release": "LabMind 2.3",
+  "date": "2026-12-10",
+  "methodology": "Actual API assertions for expected facts and original citation identity; test screens, not an independent universal/clinical accuracy estimate. No question or answer values are imported as knowledge. Private source passages are omitted from this public artifact.",
+  "tests": {
+    "originalPdfAndUnseenProse": {
+      "passed": 57,
+      "total": 57
+    },
+    "genericDomainSixFormats": {
+      "passed": 18,
+      "total": 18
+    },
+    "previousBilingualFileFieldsAndIsolation": {
+      "passed": 40,
+      "total": 40
+    },
+    "samePassageDifferentSubjects": {
+      "passed": 6,
+      "total": 6
+    },
+    "existingKnowledge20": {
+      "passed": 20,
+      "total": 20
+    },
+    "unrelatedQuestions": {
+      "passed": 10,
+      "total": 10
+    },
+    "mainRegressionScreen": {
+      "passed": 160,
+      "total": 200
+    },
+    "realBrowserUpload": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "latency": {
+    "fiveReportedQuestions": {
+      "requests": 5,
+      "meanMs": 424.77708000224084,
+      "medianMs": 293.50680000789,
+      "p95Ms": 1071.113099998911,
+      "maximumMs": 1071.113099998911
+    },
+    "documentRequests": {
+      "requests": 57,
+      "meanMs": 181.66134385989463,
+      "medianMs": 140.17080000485294,
+      "p95Ms": 294.43959999480285,
+      "maximumMs": 1071.113099998911
+    },
+    "genericFormats": {
+      "requests": 18,
+      "meanMs": 50.59795555361133,
+      "medianMs": 42.50994999165414,
+      "p95Ms": 195.84739999845624,
+      "maximumMs": 195.84739999845624
+    },
+    "existingKnowledgeBenchmark": {
+      "before": {
+        "n": 20,
+        "meanMs": 1126.417374999619,
+        "medianMs": 600.2662499995495,
+        "p95Ms": 3042.1070999982476,
+        "maxMs": 3955.7707000021765
+      },
+      "after": {
+        "n": 20,
+        "meanMs": 653.4743350006465,
+        "medianMs": 367.5230500011821,
+        "p95Ms": 2098.837099998491,
+        "maxMs": 2288.15300000133
+      },
+      "firstPass": {
+        "n": 10,
+        "meanMs": 859.7407099994598,
+        "medianMs": 443.51805000042077,
+        "p95Ms": 2288.15300000133,
+        "maxMs": 2288.15300000133
+      },
+      "repeated": {
+        "n": 10,
+        "meanMs": 447.20796000183327,
+        "medianMs": 312.15795000025537,
+        "p95Ms": 2098.837099998491,
+        "maxMs": 2098.837099998491
+      }
+    }
+  },
+  "snapshot": {
+    "health": {
+      "sql": true,
+      "embedding": true,
+      "llm": true,
+      "ready": true,
+      "model": "Qwen3-1.7B Q4_K_M - local CPU, resident models",
+      "version": "LabMind 2.3"
+    },
+    "activeReadySharedDocuments": 209,
+    "sharedVectors": 2292,
+    "totalVectors": 2297,
+    "pendingJobs": 0
+  },
+  "proseCases": [
+    {
+      "id": "pdf-en-1",
+      "passed": true,
+      "elapsedMs": 1071.113099998911,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-2",
+      "passed": true,
+      "elapsedMs": 294.43959999480285,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-3",
+      "passed": true,
+      "elapsedMs": 267.1600000030594,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-4",
+      "passed": true,
+      "elapsedMs": 197.66590000654105,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-5",
+      "passed": true,
+      "elapsedMs": 293.50680000789,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-6",
+      "passed": true,
+      "elapsedMs": 216.034099998069,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-7",
+      "passed": true,
+      "elapsedMs": 219.73810000054073,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-8",
+      "passed": true,
+      "elapsedMs": 274.79300000413787,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-9",
+      "passed": true,
+      "elapsedMs": 268.4997000033036,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-10",
+      "passed": true,
+      "elapsedMs": 271.3313999993261,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-11",
+      "passed": true,
+      "elapsedMs": 223.29969999555033,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-12",
+      "passed": true,
+      "elapsedMs": 119.43520000204444,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-13",
+      "passed": true,
+      "elapsedMs": 121.94559999625199,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-14",
+      "passed": true,
+      "elapsedMs": 256.44159999501426,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-15",
+      "passed": true,
+      "elapsedMs": 283.92400000302587,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-16",
+      "passed": true,
+      "elapsedMs": 132.71399999212008,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-17",
+      "passed": true,
+      "elapsedMs": 141.8011000059778,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-18",
+      "passed": true,
+      "elapsedMs": 144.21529999526683,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-19",
+      "passed": true,
+      "elapsedMs": 260.96440000401344,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-en-20",
+      "passed": true,
+      "elapsedMs": 250.33410001196899,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-ar-1",
+      "passed": true,
+      "elapsedMs": 336.68589999433607,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-ar-2",
+      "passed": true,
+      "elapsedMs": 250.651000009384,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-ar-3",
+      "passed": true,
+      "elapsedMs": 110.65610000514425,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-ar-4",
+      "passed": true,
+      "elapsedMs": 170.20590000902303,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-ar-5",
+      "passed": true,
+      "elapsedMs": 133.64260000525974,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-ar-6",
+      "passed": true,
+      "elapsedMs": 106.48609999043401,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-ar-7",
+      "passed": true,
+      "elapsedMs": 117.14200000278652,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-ar-8",
+      "passed": true,
+      "elapsedMs": 284.4511000002967,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-absent-28",
+      "passed": true,
+      "elapsedMs": 253.97890000022016,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-absent-29",
+      "passed": true,
+      "elapsedMs": 92.22469999804161,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-absent-30",
+      "passed": true,
+      "elapsedMs": 58.95970000710804,
+      "sourceIdentity": true
+    },
+    {
+      "id": "pdf-absent-31",
+      "passed": true,
+      "elapsedMs": 173.54669999622274,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-1",
+      "passed": true,
+      "elapsedMs": 214.8791999934474,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-2",
+      "passed": true,
+      "elapsedMs": 124.11319999955595,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-3",
+      "passed": true,
+      "elapsedMs": 124.43740000890102,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-4",
+      "passed": true,
+      "elapsedMs": 109.48900000948925,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-5",
+      "passed": true,
+      "elapsedMs": 82.7936999994563,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-6",
+      "passed": true,
+      "elapsedMs": 127.61300000420306,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-7",
+      "passed": true,
+      "elapsedMs": 102.51959999732208,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-8",
+      "passed": true,
+      "elapsedMs": 135.2545999980066,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-en-9",
+      "passed": true,
+      "elapsedMs": 126.63109999266453,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-unselected-1",
+      "passed": true,
+      "elapsedMs": 254.20110000413842,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-unselected-2",
+      "passed": true,
+      "elapsedMs": 225.59879999607801,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-unselected-3",
+      "passed": true,
+      "elapsedMs": 115.0162999983877,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-unselected-4",
+      "passed": true,
+      "elapsedMs": 67.5238999974681,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-unselected-5",
+      "passed": true,
+      "elapsedMs": 70.8773999940604,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-unselected-6",
+      "passed": true,
+      "elapsedMs": 140.17080000485294,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-unselected-7",
+      "passed": true,
+      "elapsedMs": 119.19049998687115,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-ar-1",
+      "passed": true,
+      "elapsedMs": 211.96929999860004,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-ar-2",
+      "passed": true,
+      "elapsedMs": 125.50290000217501,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-ar-3",
+      "passed": true,
+      "elapsedMs": 57.40249999507796,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-ar-4",
+      "passed": true,
+      "elapsedMs": 108.19759999867529,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-absent-52",
+      "passed": true,
+      "elapsedMs": 69.19090000155848,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-absent-53",
+      "passed": true,
+      "elapsedMs": 34.341499995207414,
+      "sourceIdentity": true
+    },
+    {
+      "id": "random-absent-54",
+      "passed": true,
+      "elapsedMs": 22.825600011856295,
+      "sourceIdentity": true
+    },
+    {
+      "id": "other-owner-selection",
+      "passed": true,
+      "elapsedMs": 19.1725999902701,
+      "sourceIdentity": true
+    },
+    {
+      "id": "kb-excludes-private",
+      "passed": true,
+      "elapsedMs": 167.7966999995988,
+      "sourceIdentity": true
+    }
+  ],
+  "genericSyntheticCases": [
+    {
+      "format": "txt",
+      "question": "How many sculptures does the Zephyr gallery house?",
+      "answer": "**generic-museum.txt**\n\nThe Zephyr gallery houses 65 sculptures. [1]",
+      "passed": true,
+      "elapsedMs": 195.84739999845624
+    },
+    {
+      "format": "txt",
+      "question": "How often is the sculpture inventory reviewed?",
+      "answer": "**generic-museum.txt**\n\nThe sculpture inventory is reviewed every 25 days. [1]",
+      "passed": true,
+      "elapsedMs": 44.84119999688119
+    },
+    {
+      "format": "txt",
+      "question": "Who is the archive curator?",
+      "answer": "**generic-museum.txt**\n\nThe archive curator is Maya Rami. [1]",
+      "passed": true,
+      "elapsedMs": 48.71459999412764
+    },
+    {
+      "format": "md",
+      "question": "How many sculptures does the Zephyr gallery house?",
+      "answer": "**generic-museum.md**\n\nThe Zephyr gallery houses 65 sculptures. [1]",
+      "passed": true,
+      "elapsedMs": 26.89029999601189
+    },
+    {
+      "format": "md",
+      "question": "How often is the sculpture inventory reviewed?",
+      "answer": "**generic-museum.md**\n\nThe sculpture inventory is reviewed every 25 days. [1]",
+      "passed": true,
+      "elapsedMs": 24.59850000741426
+    },
+    {
+      "format": "md",
+      "question": "Who is the archive curator?",
+      "answer": "**generic-museum.md**\n\nThe archive curator is Maya Rami. [1]",
+      "passed": true,
+      "elapsedMs": 49.93839999951888
+    },
+    {
+      "format": "html",
+      "question": "How many sculptures does the Zephyr gallery house?",
+      "answer": "**generic-museum.html**\n\nThe Zephyr gallery houses 65 sculptures. [1]",
+      "passed": true,
+      "elapsedMs": 40.17869998642709
+    },
+    {
+      "format": "html",
+      "question": "How often is the sculpture inventory reviewed?",
+      "answer": "**generic-museum.html**\n\nThe sculpture inventory is reviewed every 25 days. [1]",
+      "passed": true,
+      "elapsedMs": 37.64860000228509
+    },
+    {
+      "format": "html",
+      "question": "Who is the archive curator?",
+      "answer": "**generic-museum.html**\n\nThe archive curator is Maya Rami. [1]",
+      "passed": true,
+      "elapsedMs": 59.063499997137114
+    },
+    {
+      "format": "docx",
+      "question": "How many sculptures does the Zephyr gallery house?",
+      "answer": "**generic-museum.docx**\n\nThe Zephyr gallery houses 65 sculptures. [1]",
+      "passed": true,
+      "elapsedMs": 45.9190999972634
+    },
+    {
+      "format": "docx",
+      "question": "How often is the sculpture inventory reviewed?",
+      "answer": "**generic-museum.docx**\n\nThe sculpture inventory is reviewed every 25 days. [1]",
+      "passed": true,
+      "elapsedMs": 39.450600001146086
+    },
+    {
+      "format": "docx",
+      "question": "Who is the archive curator?",
+      "answer": "**generic-museum.docx**\n\nThe archive curator is Maya Rami. [1]",
+      "passed": true,
+      "elapsedMs": 58.615100002498366
+    },
+    {
+      "format": "xlsx",
+      "question": "How many sculptures does the Zephyr gallery house?",
+      "answer": "**generic-museum.xlsx**\n\nThe Zephyr gallery houses 65 sculptures. [1]",
+      "passed": true,
+      "elapsedMs": 38.62339998886455
+    },
+    {
+      "format": "xlsx",
+      "question": "How often is the sculpture inventory reviewed?",
+      "answer": "**generic-museum.xlsx**\n\nThe sculpture inventory is reviewed every 25 days. [1]",
+      "passed": true,
+      "elapsedMs": 47.25479999615345
+    },
+    {
+      "format": "xlsx",
+      "question": "Who is the archive curator?",
+      "answer": "**generic-museum.xlsx**\n\nThe archive curator is Maya Rami. [1]",
+      "passed": true,
+      "elapsedMs": 71.71850001031999
+    },
+    {
+      "format": "pdf",
+      "question": "How many sculptures does the Zephyr gallery house?",
+      "answer": "**generic-museum.pdf**\n\nThe Zephyr gallery houses 65 sculptures. [1]",
+      "passed": true,
+      "elapsedMs": 26.72909999091644
+    },
+    {
+      "format": "pdf",
+      "question": "How often is the sculpture inventory reviewed?",
+      "answer": "**generic-museum.pdf**\n\nThe sculpture inventory is reviewed every 25 days. [1]",
+      "passed": true,
+      "elapsedMs": 23.34759999939706
+    },
+    {
+      "format": "pdf",
+      "question": "Who is the archive curator?",
+      "answer": "**generic-museum.pdf**\n\nThe archive curator is Maya Rami. [1]",
+      "passed": true,
+      "elapsedMs": 31.383800000185147
+    }
+  ],
+  "subjectSyntheticCases": [
+    {
+      "question": "What does the microscope do?",
+      "answer": "**two-subjects.txt**\n\nA microscope magnifies small objects. [1]",
+      "passed": true
+    },
+    {
+      "question": "Explain the microscope's function.",
+      "answer": "**two-subjects.txt**\n\nA microscope magnifies small objects. [1]",
+      "passed": true
+    },
+    {
+      "question": "What does hemoglobin do?",
+      "answer": "**two-subjects.txt**\n\nHemoglobin transports oxygen in red blood cells. [1]",
+      "passed": true
+    },
+    {
+      "question": "Describe the role of hemoglobin in this document.",
+      "answer": "**two-subjects.txt**\n\nHemoglobin transports oxygen in red blood cells. [1]",
+      "passed": true
+    },
+    {
+      "question": "شو بيعمل المجهر حسب الملف؟",
+      "answer": "**two-subjects.txt**\n\nالمجهر يضخم الأشياء الصغيرة [1]\n\n*ترجمة آلية محلية لمقتطف من المصدر؛ النص الأصلي متاح ضمن المصادر أدناه.*",
+      "passed": true
+    },
+    {
+      "question": "شو وظيفة الهيموغلوبين حسب الملف؟",
+      "answer": "**two-subjects.txt**\n\nالهيموغلوبين ينقل الأكسجين في كريات الدم الحمراء. [1]\n\n*ترجمة آلية محلية لمقتطف من المصدر؛ النص الأصلي متاح ضمن المصادر أدناه.*",
+      "passed": true
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # LabMind AI
 
+## General document-answer repair — v2.3, 10 December 2026
+
+Repaired prose sentence selection for uploaded files and shared page documents, preserving source citations and the existing local models. The five reported PDF questions now select the actual facts instead of headings or empty field matches. This is general source extraction; no handbook answers were hardcoded.
+
+Original/unseen prose checks: **57/57**; another domain across six formats: **18/18**; existing bilingual file checks: **40/40**. Reported-question mean: **0.42s**. These tests do not guarantee universal correctness.
+
+See [the current document repair report](DOCUMENT-ANSWER-REPORT.md) and [actual results](DOCUMENT-ANSWER-RESULTS.json). Running on the second PC in D:\LabMind at http://localhost:5103. Use Ctrl+F5; footer v2.3.
+
 ## Answer quality update — v2.2, 7 December 2026
 
 Implemented on the second PC in D:\LabMind. Open **http://localhost:5103** and use Ctrl+F5. Original models, ports, UI and database knowledge remain.
