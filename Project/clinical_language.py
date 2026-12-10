@@ -4,7 +4,7 @@ Unrecognized structures return None and use the local translation model.
 import re
 TERMS={
 'kidney stone analysis':'تحليل حصوة الكلى','occult':'خفي','fecal':'برازي','calprotectin':'الكالبروتكتين','ceruloplasmin':'السيرولوبلازمين','c-peptide':'الببتيد C','c peptide':'الببتيد C',
-'alpha-1 antitrypsin':'ألفا-1 أنتيتريبسين','antitrypsin':'أنتيتريبسين','acetaminophen':'الأسيتامينوفين','paracetamol':'الباراسيتامول',
+'alanine transaminase':'ناقلة أمين الألانين','aspartate transaminase':'ناقلة أمين الأسبارتات','thyrotropin':'ثيروتروبين','electrolyte':'كهرل','electrolytes':'الكهارل','over-the-counter':'تصرف بدون وصفة طبية','prescription medicines':'أدوية بوصفة طبية','alpha-1 antitrypsin':'ألفا-1 أنتيتريبسين','antitrypsin':'أنتيتريبسين','acetaminophen':'الأسيتامينوفين','paracetamol':'الباراسيتامول',
 'hemoglobin':'الهيموغلوبين','haemoglobin':'الهيموغلوبين','hemoglobin a1c':'الهيموغلوبين السكري','hba1c':'HbA1c',
 'red blood cells':'كريات الدم الحمراء','red blood cell':'كرية دم حمراء','white blood cells':'كريات الدم البيضاء','white blood cell':'كرية دم بيضاء',
 'platelets':'الصفائح الدموية','hematocrit':'الهيماتوكريت','reticulocytes':'الخلايا الشبكية','reticulocyte':'خلية شبكية',
@@ -77,10 +77,26 @@ PHRASES.update({
 })
 PHRASES.update({'one or more B vitamins':'واحد أو أكثر من فيتامينات ب','B vitamins':'فيتامينات ب','vitamin B':'فيتامين ب','vitamin D':'فيتامين د','in response to':'استجابة لـ','two':'اثنان','three':'ثلاثة','four':'أربعة','five':'خمسة'})
 PHRASES.update({'in some cases':'في بعض الحالات','lung tissue':'نسيج الرئة','very little':'كمية ضئيلة جدا','flushing it out of your body in urine':'إخراجه من الجسم عبر البول'})
+
+# General laboratory vocabulary and transparent noun phrases, not stored answers.
+PHRASES.update({
+'Gram-positive':'إيجابية الغرام','Gram-negative':'سلبية الغرام','urinary tract infection':'عدوى المسالك البولية','small':'صغيرة','also known as':'المعروفة أيضًا باسم','thrombocytes':'الصفيحات الدموية','essential for':'ضرورية لـ','digestive enzyme':'إنزيم هضمي','fats':'الدهون','fat':'الدهون','bones':'العظام','teeth':'الأسنان','strong':'قوية','energy':'الطاقة','gram stain':'صبغة غرام','color':'اللون','bacterial infection':'عدوى بكتيرية','part of':'جزء من','leukocytes':'كريات الدم البيضاء','acid-fast bacillus':'العصيات المقاومة للحمض','acid-fast bacilli':'العصيات المقاومة للحمض','thyroid stimulating hormone':'الهرمون المنبه للغدة الدرقية','a protein fragment':'جزء من بروتين','protein fragment':'جزء من بروتين','blood clot':'خثرة دموية','blood clots':'خثرات دموية','fibrin':'الفيبرين','process':'عملية','risk assessment':'تقييم المخاطر','quality control plan':'خطة ضبط الجودة','quality assessment':'تقييم الجودة','calibration verification':'التحقق من المعايرة','calibration':'المعايرة','reportable range':'مجال القياس القابل للإبلاغ','fast':'الصيام','fasting':'الصيام','external support desk':'مكتب الدعم الخارجي','support desk':'مكتب الدعم','external':'الخارجي','laboratory professional':'مختص المختبر','health care professional':'المختص الصحي',
+'microscope':'المجهر','slide':'الشريحة','blood sample':'عينة الدم','in your blood sample':'في عينة الدم',
+'under':'تحت','the size, shape, and number of cells':'حجم وشكل وعدد الخلايا',
+'still developing':'لا تزال في طور النمو','immature (still developing)':'غير ناضجة (لا تزال في طور النمو)',
+'red blood cells (RBCs)':'كريات الدم الحمراء (RBCs)',
+'reticulocyte count':'عدّ الخلايا الشبكية','retic count':'عدّ الخلايا الشبكية',
+'mean platelet volume':'متوسط حجم الصفائح','platelet volume':'حجم الصفائح الدموية',
+'platelet':'صفيحة دموية','a percentage':'نسبة مئوية','percentage':'نسبة مئوية',
+'amount (percent)':'كمية (نسبة مئوية)','a liquid':'سائل','plasma':'البلازما'
+})
+
 MAP={k.lower():v for k,v in {**PHRASES,**TERMS}.items()}
 PATTERN=re.compile(r'(?<![A-Za-z])('+'|'.join(re.escape(k) for k in sorted(MAP,key=len,reverse=True))+r')(?![A-Za-z])',re.I)
 def noun(text,extra=None):
  text=text.strip().rstrip('.')
+ process=re.fullmatch(r'(?:[Tt]he )?([A-Z][A-Z0-9-]{1,12}) process',text)
+ if process:return 'عملية '+process[1]
  if text.lower() in MAP:return MAP[text.lower()]
  subject_test=re.fullmatch(r'(?:a |an |the )?([a-z0-9() -]{2,45}) tests?',text,re.I)
  if subject_test and not re.search(r'\b(of|in|with|from)\b',subject_test[1],re.I):
@@ -102,6 +118,36 @@ def controlled(text,extra=None):
  t=re.sub(r'\s*\(the building blocks of proteins\)','',t,flags=re.I)
  direct=noun(t,extra)
  if direct:return direct
+ storage=re.fullmatch(r'(.+?) stores almost all of (?:its|the) (.+?) in (.+?) to keep (?:them|it) (.+)',t,re.I)
+ if storage:
+  values=[noun(x,extra) for x in storage.groups()]
+  if all(values):return values[0]+' يخزن تقريبًا كل '+values[1]+' في '+values[2]+' للحفاظ عليها '+values[3]+'.'
+ movement=re.fullmatch(r'(.+?) helps (.+?) move from (.+?) into (.+?), where it can be used for (.+)',t,re.I)
+ if movement:
+  values=[noun(x,extra) for x in movement.groups()]
+  if all(values):return values[0]+' يساعد '+values[1]+' على الانتقال من '+values[2]+' إلى '+values[3]+'، حيث يمكن استخدامه لـ '+values[4]+'.'
+ digestion=re.fullmatch(r'(.+?) helps (?:your body|you) digest (.+)',t,re.I)
+ if digestion:
+  subject=noun(digestion[1],extra);obj=noun(digestion[2],extra)
+  if subject and obj:return subject+' يساعد على هضم '+obj+'.'
+ grouped=re.fullmatch(r'(.+?) will group (.+?) by (.+?) to help determine which kind of (.+?) is causing (.+)',t,re.I)
+ if grouped:
+  values=[noun(x,extra) for x in grouped.groups()]
+  if all(values):return values[0]+' يصنف '+values[1]+' حسب '+values[2]+' للمساعدة في تحديد نوع '+values[3]+' المسبب لـ '+values[4]+'.'
+ determines=re.fullmatch(r'.+? can determine if you have (.+?) and, if so, which type of (.+?) is causing it',t,re.I)
+ if determines:
+  condition=noun(determines[1],extra);agent=noun(determines[2],extra)
+  if condition and agent:return 'يمكن لهذا الفحص تحديد ما إذا كانت لديك '+condition+'، وإن وجدت، تحديد نوع '+agent+' المسبب لها.'
+ passive=re.fullmatch(r'(.+?) is (.+?) (?:made|produced) by (.+)',t,re.I)
+ if passive:
+  subject,kind,agent=[noun(x,extra) for x in passive.groups()]
+  if subject and kind and agent:return subject+' هو '+kind+' ينتجه '+agent+'.'
+ # Source syntax: an actor inspects an object with an instrument and a stated purpose.
+ # Each slot must independently render; otherwise defer to the existing translator.
+ inspected=re.fullmatch(r'(?:Then )?(.+?) looks at (.+?) under (.+?) to check (.+)',t,re.I)
+ if inspected:
+  values=[noun(x,extra) for x in inspected.groups()]
+  if all(values):return values[0]+' يفحص '+values[1]+' تحت '+values[2]+' للتحقق من '+values[3]+'.'
  # Split a source relative clause without changing who produces whom.
  m=re.fullmatch(r'Normally, (.+?) contains very little or no (.+)',t,re.I)
  if m:
@@ -153,22 +199,23 @@ def controlled(text,extra=None):
  if m:
   s,p,agent,verb,tail=m.groups();one=controlled(s+' is '+p,extra);two=controlled(agent+' '+verb+' '+s+(' '+tail if tail else ''),extra)
   if one and two:return one+' '+two
- m=re.fullmatch(r'(?:A |An |The )?.+?(?:test|tests|count|analysis|screen|screening)(?:\s*\([A-Za-z0-9/-]+\))?\s+(measures?|checks for|looks? for|counts?|detects?)\s+(.+)',t,re.I)
+ m=re.fullmatch(r'(?:A |An |The )?.+?(?:test|tests|count|analysis|screen|screening)(?:\s*\([A-Za-z0-9/ -]+\))?\s+(measures?|checks for|looks? for|counts?|detects?)\s+(.+)',t,re.I)
  if m:
   obj=noun(m.group(2),extra)
   if obj:return ('يكشف هذا الفحص عن ' if m.group(1).lower() in ['checks for','looks for','look for','detects','detect'] else 'يقيس هذا الفحص ')+obj+'.'
  verbs={
- 'are also called':'تسمى أيضا','are called':'تسمى','is called':'يسمى','binds to':'يرتبط بـ','looks at':'يفحص','enter':'يدخلان إلى','enters':'يدخل إلى','stays in':'يبقى في','carries':'يحمل','carry':'تحمل','transports':'ينقل','transport':'تنقل','stores':'يخزن','store':'تخزن',
+ 'includes':'يتضمن','consists of':'يتكون من','closes at':'يغلق الساعة','opens at':'يفتح الساعة','are also called':'تسمى أيضا','are called':'تسمى','is called':'يسمى','binds to':'يرتبط بـ','looks at':'يفحص','enter':'يدخلان إلى','enters':'يدخل إلى','stays in':'يبقى في','carries':'يحمل','carry':'تحمل','transports':'ينقل','transport':'تنقل','stores':'يخزن','store':'تخزن',
  'helps':'يساعد','help':'تساعد','protects':'يحمي','protect':'تحمي','makes':'ينتج','produces':'ينتج',
  'releases':'يطلق','contains':'يحتوي على','regulates':'ينظم','controls':'ينظم',
  'is found in':'يوجد في','are found in':'توجد في','is made in':'يُنتج في','is made by':'يُنتج بواسطة',
  'is also called':'يسمى أيضا','stands for':'اختصار لـ','means':'يعني','is':'هو','are':'هي'}
- pattern=r'(.+?)\s+('+'|'.join(re.escape(k) for k in sorted(verbs,key=len,reverse=True))+r')\s+(.+)'
+ pattern=r'(.+?)\s+('+'|'.join(re.escape(k) for k in sorted(verbs,key=len,reverse=True))+r')\s*:?\s+(.+)'
  m=re.fullmatch(pattern,t,re.I)
  if m:
   sub,verb,obj=m.groups();subn=noun(sub,extra);objn=noun(obj,extra)
   if not (subn and objn):return None
   copula=verbs[verb.lower()]
+  if verb.lower()=='includes' and subn.startswith('عملية '):copula='تتضمن'
   if verb.lower()=='is' and (subn.endswith('ة') or subn.startswith(('فترة','كمية','درجة','نسبة','سلسلة','الخلايا','كريات','الصفائح'))):copula='هي'
   return subn+' '+copula+' '+objn+'.'
  return None

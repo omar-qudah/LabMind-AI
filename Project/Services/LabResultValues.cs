@@ -8,20 +8,25 @@ public record LabAssessment(List<LabValueResult> Results,List<LabAdvice> Relatio
 public static class LabResultValues{
  public static string Digits(string s)=>new(s.Select(c=>char.IsDigit(c)?(char)('0'+char.GetNumericValue(c)):c).ToArray());
  public static string Norm(string s)=>QuestionProfile.Normalize(Digits(s)).Trim();
- static string Unit(string s)=>Regex.Replace(Norm(s.Replace("10⁹","10^9").Replace("10³","10^3")).Replace("µ","u").Replace("μ","u").Replace("×","x"),@"\s+","");
+ static string Unit(string s){
+  // SI prefixes are case-sensitive: mIU and MIU must never be treated as equal.
+  var unit=Regex.Replace(s.Replace("10⁹","10^9").Replace("10³","10^3").Replace("µ","u").Replace("μ","u").Replace("×","x").Normalize(System.Text.NormalizationForm.FormKC),@"\s+","");
+  return Regex.Replace(unit,@"/(?<prefix>[pnufmdcM]?)l(?=$|[^\p{L}])",m=>"/"+m.Groups["prefix"].Value+"L");
+ }
+ const string Numeric=@"[+-]?(?:\d+(?:[.,٫]\d*)?|[.,٫]\d+)(?:[eE][+-]?\d{1,2})?";
  record Bound(decimal V,bool Inclusive);
  record Interval(Bound Low,Bound High);
  static bool Number(string raw,out decimal v){
   raw=Digits(raw).Trim().Replace('٫','.').Replace('−','-');v=0;
   if(Regex.IsMatch(raw,@"^\d{1,3},\d{3}$"))return false;
   if(raw.Count(c=>c==',')==1&&!raw.Contains('.'))raw=raw.Replace(',','.');
-  return Regex.IsMatch(raw,@"^[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d{1,2})?$")&&decimal.TryParse(raw,NumberStyles.Float,CultureInfo.InvariantCulture,out v);
+  return Regex.IsMatch(raw,@"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,2})?$")&&decimal.TryParse(raw,NumberStyles.Float,CultureInfo.InvariantCulture,out v);
  }
  static Interval? Parse(string raw){
   raw=Digits(raw).Trim().Replace('−','-').Replace('–','-').Replace('—','-').Replace("≤","<=").Replace("≥",">=");
-  var pair=Regex.Match(raw,@"^(?<a>[+-]?\d+(?:[.,٫]\d+)?)\s*(?:-|to|إلى|الى)\s*(?<b>[+-]?\d+(?:[.,٫]\d+)?)$",RegexOptions.IgnoreCase);
+  var pair=Regex.Match(raw,@"^(?<a>"+Numeric+@")\s*(?:-|to|إلى|الى)\s*(?<b>"+Numeric+@")$",RegexOptions.IgnoreCase);
   if(pair.Success&&Number(pair.Groups["a"].Value,out var lo)&&Number(pair.Groups["b"].Value,out var hi)&&lo<=hi)return new(new(lo,true),new(hi,true));
-  var m=Regex.Match(raw,@"^(?<op><=|>=|<|>|=)?\s*(?<v>[+-]?\d+(?:[.,٫]\d+)?(?:[eE][+-]?\d{1,2})?)$");
+  var m=Regex.Match(raw,@"^(?<op><=|>=|<|>|=)?\s*(?<v>"+Numeric+@")$");
   if(!m.Success||!Number(m.Groups["v"].Value,out var v))return null;
   return m.Groups["op"].Value switch{
    "<"=>new(new(decimal.MinValue,false),new(v,false)),"<="=>new(new(decimal.MinValue,false),new(v,true)),

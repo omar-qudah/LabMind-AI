@@ -33,8 +33,13 @@ public class GroundedComposer(IHttpClientFactory factory){
   }
   if(clauses.Length==0)return new("",false,"clause-exceeds-token-budget",watch.Elapsed.TotalMilliseconds,0,0,false);
   var facts=string.Join("\n",clauses);
-  var output=await LocalGeneration.Run(client,new{messages=new[]{new{role="system",content=SystemPrompt+" /no_think"},new{role="user",content="APPROVED CLAUSES:\n"+facts+"\nQUESTION: "+question[..Math.Min(question.Length,350)]+"\nLANGUAGE: "+(ar?"Arabic":"English")+" /no_think"}},temperature=0,max_tokens=budget,stream=true,cache_prompt=true,grammar=Grammar(clauses),chat_template_kwargs=new{enable_thinking=false}},emit,ct,true);
-  var answer=output.Raw.Trim();bool valid=Validate(answer,clauses);double rate=0;
+  // The model makes the same bounded ordering decision as the full-clause grammar,
+  // but returns a compact index. Rendering approved clauses avoids re-decoding their
+  // full text, preserves every number/negation, and is explicitly disclosed as organization.
+  var planGrammar="root ::= "+string.Join(" | ",Enumerable.Range(0,clauses.Length).Select(i=>JsonSerializer.Serialize(i.ToString())))+"\n";
+  var output=await LocalGeneration.Run(client,new{messages=new[]{new{role="system",content=SystemPrompt+" /no_think"},new{role="user",content="APPROVED CLAUSES (zero-based):\n"+string.Join("\n",clauses.Select((c,i)=>i+": "+c))+"\nQUESTION: "+question[..Math.Min(question.Length,350)]+"\nLANGUAGE: "+(ar?"Arabic":"English")+"\nReturn only the zero-based index of the clause that should come first; all other clauses follow in cyclic source order. /no_think"}},temperature=0,max_tokens=8,stream=true,cache_prompt=true,grammar=planGrammar,chat_template_kwargs=new{enable_thinking=false}},null,ct,true);
+  bool valid=int.TryParse(output.Raw.Trim(),out var start)&&start>=0&&start<clauses.Length;
+  var answer=valid?Variants(clauses)[start]:"";double rate=0;
   if(output.Timings is {} timings&&timings.TryGetProperty("predicted_per_second",out var r))rate=r.GetDouble();
   return new(answer,valid,valid?"":"no-complete-approved-clause",watch.Elapsed.TotalMilliseconds,output.FirstTokenMs,rate);
  }

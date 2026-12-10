@@ -1,6 +1,6 @@
 using System.Text.Json;using System.Text.RegularExpressions;
 namespace LabMind;
-public record TopicEntry(string Title,string[] Aliases,string ArabicLabel,string Url);
+public record TopicEntry(string Title,string[] Aliases,string ArabicLabel,string Url,string? Scope=null);
 public record TopicResolution(int[] DocumentIds,string Query,object[] Anchors,bool Exact);
 public static class TopicOntology{
  static readonly TopicEntry[] Entries=JsonSerializer.Deserialize<TopicEntry[]>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"topic-ontology.json")),new JsonSerializerOptions{PropertyNameCaseInsensitive=true})!;
@@ -15,13 +15,15 @@ public static class TopicOntology{
  public static TopicResolution Resolve(string question,IEnumerable<(int Id,string Title)> available){
   var q=Norm(question);var found=new List<(TopicEntry e,int start,int length)>();
   var padded=" "+q+" ";
-  foreach(var name in Names){
+  bool testSpecific=Regex.IsMatch(q,@"\b(tests?|testing|screen|analysis|serum|urine)\b|فحص|تحليل|بول",RegexOptions.IgnoreCase);
+  var eligibleNames=Names.Where(n=>n.Entry.Scope!="nutrition"||!testSpecific).ToArray();
+  foreach(var name in eligibleNames){
    int position=padded.IndexOf(" "+name.Alias+" ",StringComparison.Ordinal);
    if(position>=0)found.Add((name.Entry,position,name.Alias.Length));
   }
   // Match multiword topic names across ordinary intervening question words.
   var tokens=q.Split(' ').ToHashSet();
-  foreach(var name in Names){
+  foreach(var name in eligibleNames){
    var parts=name.Alias.Split(' ').Where(w=>w.Length>=3&&(!Generic.Contains(w)||new[]{"blood","urine","دم","بول"}.Contains(w))&&!new[]{"ما","من","في","الدم","الفحص","فحص","تحليل","كيف","with","cope"}.Contains(w)).Distinct().ToArray();
    if(parts.Length<2||!parts.All(tokens.Contains))continue;
    var positions=parts.Select(w=>padded.IndexOf(" "+w+" ",StringComparison.Ordinal)).ToArray();
@@ -36,7 +38,16 @@ public static class TopicOntology{
    spans.Add(choice);
   }
   bool compare=QuestionProfile.Read(question).Aspect=="comparison";
-  var selected=spans.OrderBy(x=>x.start).Take(compare?2:1).Select(x=>x.e).Distinct().ToArray();
+  double Specificity(TopicEntry entry){
+  double score=0;
+  foreach(var alias in entry.Aliases){
+   var n=Norm(alias);if(!(" "+q+" ").Contains(" "+n+" ",StringComparison.Ordinal))continue;
+   if(Regex.IsMatch(alias,@"^[A-Z][A-Z0-9-]{1,9}$"))score=Math.Max(score,100);
+   if(Regex.IsMatch(q,@"(?:^|\s)(?:test|testing|فحص|تحليل|اختبار)\s+(?:for\s+)?"+Regex.Escape(n)+@"(?:\s|$)|(?:^|\s)"+Regex.Escape(n)+@"\s+(?:tests?|testing)(?:\s|$)",RegexOptions.IgnoreCase))score=Math.Max(score,80);
+  }
+  return score;
+ }
+ var selected=(compare?spans.OrderBy(x=>x.start):spans.OrderByDescending(x=>Specificity(x.e)).ThenByDescending(x=>x.length).ThenBy(x=>x.start)).Take(compare?2:1).Select(x=>x.e).Distinct().ToArray();
   if(selected.Length==0)return new([],question,[],false);
   var titles=selected.Select(e=>e.Title).ToHashSet(StringComparer.OrdinalIgnoreCase);
   var ids=available.Where(d=>titles.Contains(d.Title)).Select(d=>d.Id).ToArray();

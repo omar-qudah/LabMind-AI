@@ -17,6 +17,7 @@ MEDICAL_AR.update({'urine':'البول','saliva':'اللعاب','sputum':'الب
 
 # Common grammatical nouns do not need placeholder protection; excessive placeholders reduced reliable decoding.
 MEDICAL_AR.update(CLINICAL_TERMS)
+MEDICAL_AR.update({'fast':'الصيام','risk assessment':'تقييم المخاطر','quality control plan':'خطة ضبط الجودة','quality assessment':'تقييم الجودة','calibration verification':'التحقق من المعايرة'})
 for _term in ['protein','proteins','tissue','tissues']:
  MEDICAL_AR.pop(_term,None)
 

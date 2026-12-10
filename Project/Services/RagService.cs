@@ -6,7 +6,7 @@ public class RagService(LabDb db,RetrievalService retrieval,SourceAnswerService 
  public async Task<object> Ask(int uid,AskRequest req,CancellationToken ct,Func<string,object,Task>? emit=null){var requestWatch=Stopwatch.StartNew();var opts=await retrieval.Options(ct);bool locked=(req.AnswerStyle??opts.AnswerStyle)=="generated";if(locked){if(emit!=null)await emit("status",new{stage="queued",message="Waiting for the local model"});await GenerationGate.WaitAsync(ct);}try{return await AskCore(uid,req,ct,emit,opts);}catch{try{db.RequestMetrics.Add(new RequestMetric{UserId=uid,Mode=req.Mode,Failed=true,TotalMs=requestWatch.Elapsed.TotalMilliseconds});await db.SaveChangesAsync(CancellationToken.None);}catch{}throw;}finally{if(locked)GenerationGate.Release();}}
 
  async Task<object> AskCore(int uid,AskRequest req,CancellationToken ct,Func<string,object,Task>? emit,RagOptions options){
- var watch=Stopwatch.StartNew();var stages=new Dictionary<string,double>();double firstTokenMs=0,generationMs=0,tokensPerSecond=0;string generationReason="";var q=req.Question.Trim();var style=req.AnswerStyle??options.AnswerStyle;if(style is not ("evidence" or "generated"))throw new ArgumentException("Invalid answer style.");using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(options.TimeoutSeconds));ct=timeout.Token;
+ var watch=Stopwatch.StartNew();var stages=new Dictionary<string,double>();double firstTokenMs=0,generationMs=0,tokensPerSecond=0;string generationReason="";bool modelUsed=false;var q=req.Question.Trim();var style=req.AnswerStyle??options.AnswerStyle;if(style is not ("evidence" or "generated"))throw new ArgumentException("Invalid answer style.");using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(options.TimeoutSeconds));ct=timeout.Token;
  if(q.Length<2||q.Length>2000)throw new ArgumentException("Question must contain 2–2000 characters.");
  if(req.Mode is not ("kb" or "uploads" or "all"))throw new ArgumentException("Invalid knowledge mode.");
  stages["questionPreprocessingMs"]=watch.Elapsed.TotalMilliseconds;var dbReadWatch=Stopwatch.StartNew();
@@ -75,6 +75,12 @@ public class RagService(LabDb db,RetrievalService retrieval,SourceAnswerService 
 
  bool clinical=Regex.IsMatch(q,@"(\b(dose|dosage)\b.*\b(i|me|my|take|need)\b|(جرعة|جرع|دواء|علاج).*(الي|إلي|آخذ|اخذ|اتناول|أخذ|حالي)|diagnose me|what disease do i have|prescribe|what medicine should i|how much.*(antibiotic|medicine|medication).*(take|use)|what dose.*(take|need)|which dose.*(take|need)|كم.*جرع.*(اخذ|آخذ)|شو.*(دوا|دواء).*(آخذ|اخذ)|شخص مرضي|شخّص|شخص حالتي|شخّص حالتي|شو مرضي|شو الدوا|وصف.*دواء|هل أنا مصاب|هل انا مصاب|اكتب تشخيص|which (antibiotic|medicine|medication|drug) should i take)",RegexOptions.IgnoreCase);
  if(clinical){answer=ar?"لا أستطيع تشخيص حالتك أو وصف علاج. راجع مختصًا صحيًا؛ يمكنني شرح معلومات مختبرية تعليمية من الوثائق.":"I cannot diagnose your condition or prescribe treatment. Consult a healthcare professional; I can explain laboratory information from the selected documents.";insufficient=true;fallbackReason="clinical-policy";evidence.Clear();}
+ // Shared educational sources cannot establish a user's historical result value.
+ bool personalResult=Regex.IsMatch(q,@"\bmy\b.*\b(results?|values?|readings?|levels?|last|yesterday|today)\b|\bwhat (was|were) my\b|نتيجتي|نتائجي|فحوصاتي|(?:قديش|كم|نتيجة).*عندي",RegexOptions.IgnoreCase);
+ if(!clinical&&!privacyRequest&&personalResult&&!evidence.Any(e=>!e.Chunk.Document.IsKnowledgeBase)){
+  answer=ar?"لا أملك نتيجة شخصية موثقة لك ضمن المصادر المحددة. ارفع تقريرك أو اختر ملفك الخاص، ثم أكد القيم والوحدات والمراجع في شاشة تحليل النتائج.":"The selected sources do not contain your personal result. Upload or select your private report, then review its values, units and references in Laboratory results.";
+  insufficient=true;fallbackReason="personal-result-needs-document";evidence.Clear();
+ }
  if(!insufficient){
  if(emit!=null)await emit("status",new{stage="context",message="Preparing source context"});
  var contextWatch=Stopwatch.StartNew();
@@ -102,7 +108,10 @@ public class RagService(LabDb db,RetrievalService retrieval,SourceAnswerService 
  else{
   if(emit!=null)await emit("status",new{stage="generating",message=ar?"الموديل يصيغ الإجابة من الحقائق الموثقة…":"The model is composing an answer from verified source facts…"});
   stages["contextMs"]=contextWatch.Elapsed.TotalMilliseconds;
-  var composed=await composer.Compose(q,approved,ar,options.MaxResponseTokens,ct,options.Streaming?emit:null);
+  ComposedAnswer composed;
+  try{composed=await composer.Compose(q,approved,ar,options.MaxResponseTokens,ct,options.Streaming?emit:null);}
+  catch(Exception ex) when(ex is HttpRequestException or InvalidOperationException){composed=new("",false,"model-unavailable",0,0,0,false);}
+  modelUsed=composed.ModelUsed;
   generationReason=composed.Reason;generationMs=composed.GenerationMs;tokensPerSecond=composed.TokensPerSecond;firstTokenMs=composed.FirstTokenMs>0?watch.Elapsed.TotalMilliseconds-generationMs+composed.FirstTokenMs:0;
   stages["generationMs"]=generationMs;stages["firstTokenMs"]=firstTokenMs;
   usedCitations=checkedSource.Citations;
@@ -119,6 +128,6 @@ public class RagService(LabDb db,RetrievalService retrieval,SourceAnswerService 
  var sources=evidence.Select((e,i)=>new MessageSource{ChatMessageId=msg.Id,DocumentChunkId=e.Chunk.Id,Score=e.Score,CitationNumber=i+1}).Where(x=>usedCitations.Contains(x.CitationNumber)).ToList();db.MessageSources.AddRange(sources);await db.SaveChangesAsync(ct);
  stages["finalSqlMs"]=sqlWatch.Elapsed.TotalMilliseconds;
  db.RequestMetrics.Add(new RequestMetric{UserId=uid,Mode=req.Mode,Language=ar?"ar":"en",CategoryId=req.CategoryId,Answered=!insufficient,TotalMs=watch.Elapsed.TotalMilliseconds,FirstTokenMs=firstTokenMs,GenerationMs=generationMs,RetrievalMs=stages.GetValueOrDefault("retrievalMs"),TokensPerSecond=tokensPerSecond,StagesJson=JsonSerializer.Serialize(stages)});await db.SaveChangesAsync(ct);
- return new{generationReason,modelUsed=generationMs>0,modelGenerated=style=="generated"&&generationMs>0,generationValidationFallback=stages.ContainsKey("generatedValidationFallback"),answerStyle=style,timings=stages,firstTokenMs,tokensPerSecond,sessionId=session.Id,messageId=msg.Id,answer,insufficient,fallbackReason,elapsedMs=msg.ElapsedMs,sources=evidence.Select((e,i)=>new{number=i+1,documentId=e.Chunk.DocumentId,title=e.Chunk.Document.Title,organization=e.Chunk.Document.Source?.Organization??"User document",url=e.Chunk.Document.Source?.Url,license=(e.Chunk.Document.Source?.License??"")+(ar&&e.Chunk.Document.Source?.Organization=="WHO"?" · This Arabic adaptation was not created by WHO. WHO is not responsible for its accuracy; the original English edition is authoritative.":""),page=e.Chunk.Page,section=e.Chunk.Section,passage=e.Chunk.Text,score=e.Score}).Where(x=>usedCitations.Contains(x.number))};
+ return new{generationMode="model-ordered-evidence",generationReason,modelUsed,modelOrganized=style=="generated"&&modelUsed,modelGenerated=style=="generated"&&modelUsed,generationValidationFallback=stages.ContainsKey("generatedValidationFallback"),answerStyle=style,timings=stages,firstTokenMs,tokensPerSecond,sessionId=session.Id,messageId=msg.Id,answer,insufficient,fallbackReason,elapsedMs=msg.ElapsedMs,sources=evidence.Select((e,i)=>new{number=i+1,documentId=e.Chunk.DocumentId,title=e.Chunk.Document.Title,organization=e.Chunk.Document.Source?.Organization??"User document",url=e.Chunk.Document.Source?.Url,license=(e.Chunk.Document.Source?.License??"")+(ar&&e.Chunk.Document.Source?.Organization=="WHO"?" · This Arabic adaptation was not created by WHO. WHO is not responsible for its accuracy; the original English edition is authoritative.":""),page=e.Chunk.Page,section=e.Chunk.Section,passage=e.Chunk.Text,score=e.Score}).Where(x=>usedCitations.Contains(x.number))};
  }
 }

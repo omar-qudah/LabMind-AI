@@ -33,7 +33,7 @@ public class LabResultsController(LabDb db,GroundedComposer composer):Controller
    using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(120));
    await RagService.GenerationGate.WaitAsync(timeout.Token);locked=true;
    var generated=await composer.Compose(assessment.Arabic?"اشرح النتائج المعتمدة وربطها باختصار دون إضافة استنتاجات.":"Explain the approved findings and relationships without adding conclusions.",LabResultsService.Facts(assessment),assessment.Arabic,160,timeout.Token);
-   await Emit("done",new{modelGenerated=generated.Accepted,modelUsed=generated.ModelUsed,answer=generated.Accepted?generated.Answer:"",reason=generated.Reason,checkedMs,firstTokenMs=generated.FirstTokenMs,generationMs=generated.GenerationMs,elapsedMs=watch.Elapsed.TotalMilliseconds});
+   await Emit("done",new{generationMode="model-ordered-evidence",modelOrganized=generated.Accepted,modelGenerated=generated.Accepted,modelUsed=generated.ModelUsed,answer=generated.Accepted?generated.Answer:"",reason=generated.Reason,checkedMs,firstTokenMs=generated.FirstTokenMs,generationMs=generated.GenerationMs,elapsedMs=watch.Elapsed.TotalMilliseconds});
   }catch(OperationCanceledException){if(!ct.IsCancellationRequested)await Emit("done",new{modelGenerated=false,modelUsed=true,reason="model-timeout",checkedMs,elapsedMs=watch.Elapsed.TotalMilliseconds});}
   catch(Exception ex) when(ex is HttpRequestException or InvalidOperationException){await Emit("done",new{modelGenerated=false,modelUsed=true,reason="model-unavailable",checkedMs,elapsedMs=watch.Elapsed.TotalMilliseconds});}
   finally{if(locked)RagService.GenerationGate.Release();}

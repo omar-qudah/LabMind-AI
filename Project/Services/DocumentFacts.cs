@@ -7,7 +7,7 @@ public static class DocumentFacts{
  "function role describe work works time period called named standard many much number total current exact tell please give show explain name used use uses using uploaded attached according document file handbook laboratory lab department internal simulated simulation fictional demonstration demo " +
  "مرفوع مرفقة مرفق ملف وثيقة هاظ هاي هذا هذه ما ماذا هو هي هل كيف متي متى وين اين شو اي من في علي على عن الي الى بدي اريد حسب الملف الوثيقة اسم مختبر المختبر قسم القسم يستخدم المستخدمة المستخدم مستخدم مستخدمة كم قديش بيعمل وظيفة دور").Split(' ').ToHashSet();
  static readonly Dictionary<string,string> Synonyms=new(){
- ["messaging"]="message",["messages"]="message",["قوارير"]="vial",["قارورة"]="vial",["تعليمية"]="training",["تدريب"]="training",["عدد"]="count",["كمية"]="count",["مجهر"]="microscope",["هيموغلوبين"]="hemoglobin",["ارشيف"]="archive",["استمارات"]="form",["استمارة"]="form",["facility"]="facility",["institution"]="facility",["site"]="facility",["منشاة"]="facility",["منشأه"]="facility",
+ ["يغلق"]="close",["اغلاق"]="close",["يفتح"]="open",["خارجي"]="external",["مكتب"]="desk",["messaging"]="message",["messages"]="message",["قوارير"]="vial",["قارورة"]="vial",["تعليمية"]="training",["تدريب"]="training",["عدد"]="count",["كمية"]="count",["مجهر"]="microscope",["هيموغلوبين"]="hemoglobin",["ارشيف"]="archive",["استمارات"]="form",["استمارة"]="form",["facility"]="facility",["institution"]="facility",["site"]="facility",["منشاة"]="facility",["منشأه"]="facility",
  ["code"]="code",["identifier"]="code",["رمز"]="code",["كود"]="code",["معرف"]="code",
  ["analyzer"]="analyzer",["analyser"]="analyzer",["جهاز"]="analyzer",["محلل"]="analyzer",
  ["hematology"]="hematology",["haematology"]="hematology",["دم"]="hematology",
@@ -40,7 +40,7 @@ public static class DocumentFacts{
   // Preserve PDF paragraph breaks, but join wrapped lines before sentence splitting.
   text=Regex.Replace(text.Replace("\r",""),@"(?<!\n)\n(?!\n)"," ");
   var parts=Regex.Split(text,@"\n\s*\n|(?<=[.!?؟])\s+(?=[\p{Lu}\u0621-\u064a])");
-  return parts.Select(s=>Regex.Replace(s,@"\s+"," ").Trim()).Where(s=>s.Length>=10&&!Regex.IsMatch(s,@"^[A-Z][A-Z /_-]+$")&&!Regex.IsMatch(s,@"^\d{1,2}\s+\p{Lu}[^.!?:]*$")).ToList();
+  return parts.Select(s=>Regex.Replace(s,@"\s+"," ").Trim()).Where(s=>s.Length>=10&&!Regex.IsMatch(s,@"^(?:\d+\s+)?(?:what|how|why|when|where|who|which|is there|are there)\b[^?]*\?$",RegexOptions.IgnoreCase)&&!Regex.IsMatch(s,@"^[A-Z][A-Z /_-]+$")&&!Regex.IsMatch(s,@"^\d{1,2}\s+\p{Lu}[^.!?:]*$")).ToList();
  }
  public static DocumentFact? Find(string text,string question){
   if(QuestionProfile.Read(question).Aspect is "summary" or "comparison")return null;

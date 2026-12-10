@@ -16,9 +16,9 @@ public static class EvidenceSelection{
   var profile=QuestionProfile.Read(question);
   double Section(DocumentChunk c){
    var tier=profile.Section(c.Section);
-   bool introduction=Regex.IsMatch(c.Section,@"^what (is|are)|introduction|overview",RegexOptions.IgnoreCase)&&!Regex.IsMatch(c.Section,@"used for|results|risk|prepare",RegexOptions.IgnoreCase);
+   bool structuredRoot=Regex.IsMatch(c.Section,@"\bResource\s+(?!Content\b).+?-\s*Content\b",RegexOptions.IgnoreCase);bool introduction=(structuredRoot||Regex.IsMatch(c.Section,@"^what (is|are)|introduction|overview",RegexOptions.IgnoreCase))&&!Regex.IsMatch(c.Section,@"used for|results|risk|prepare",RegexOptions.IgnoreCase);
    int first=chunks.Values.Where(v=>v.DocumentId==c.DocumentId&&v.Section==c.Section).Min(v=>v.Ordinal);
-   return tier-(introduction?Math.Min(20,c.Ordinal-first)*2:0);
+   return tier-(introduction?Math.Min(20,c.Ordinal-first)*(structuredRoot?4:2):0);
   }
   var candidates=hits.Where(h=>Eligible(h)&&chunks.ContainsKey(h.GetProperty("vectorId").GetString()!)).Select(h=>(Chunk:chunks[h.GetProperty("vectorId").GetString()!],Score:h.GetProperty("score").GetDouble())).ToList();
   // A trusted exact-topic document can supply its real introductory/purpose sections.
@@ -28,7 +28,16 @@ public static class EvidenceSelection{
   // Require a genuine topic in the source title/section (with bounded typo tolerance).
   candidates=candidates.Where(e=>!e.Chunk.Document.IsKnowledgeBase||scoped||known||TopicEvidence.Supports(question,e.Chunk,anchors)).ToList();
   candidates=candidates.Where(e=>e.Chunk.Document.IsKnowledgeBase||profile.Aspect is "summary" or "comparison"||DocumentFields.Extract(e.Chunk.Text,question,true)!=null).ToList();
-  var ordered=candidates.OrderByDescending(e=>(!e.Chunk.Document.IsKnowledgeBase||Regex.IsMatch(e.Chunk.Section,@"^Page\s+\d+$",RegexOptions.IgnoreCase))?(DocumentFacts.Find(e.Chunk.Text,question)?.Score??0)+e.Score:Section(e.Chunk)+e.Score+EvidenceContext.SentenceIntegrity(e.Chunk.Text)).ToList();
+  double Heading(DocumentChunk c){
+   if(!Regex.IsMatch(c.Section,@"^Page\s+\d+$",RegexOptions.IgnoreCase))return 0;
+   var lines=c.Text.Split('\n').Select(l=>l.Trim()).Where(l=>l.Length is >3 and <180).ToArray();
+   var heading=lines.FirstOrDefault()??"";
+   if(Regex.IsMatch(heading,@"^(what|how|why|when)\b",RegexOptions.IgnoreCase)&&!heading.EndsWith('?')&&lines.Length>1)heading+=" "+lines[1];
+   var header=QuestionProfile.Normalize(heading);
+   return Math.Min(3,profile.Words.Count(w=>Regex.IsMatch(header,@"(?<![\p{L}\d])"+Regex.Escape(w)+@"(?:s|es)?(?![\p{L}\d])")))*1.5;
+  }
+  double Purpose(DocumentChunk c)=>Math.Min(5,QuestionProfile.Sentences(c.Text).Select(profile.Sentence).DefaultIfEmpty(0).Max())*.65;
+  var ordered=candidates.OrderByDescending(e=>(!e.Chunk.Document.IsKnowledgeBase||Regex.IsMatch(e.Chunk.Section,@"^Page\s+\d+$",RegexOptions.IgnoreCase))?(DocumentFacts.Find(e.Chunk.Text,question)?.Score??0)+e.Score+Purpose(e.Chunk)+Heading(e.Chunk):Section(e.Chunk)+e.Score+Purpose(e.Chunk)+EvidenceContext.SentenceIntegrity(e.Chunk.Text)).ToList();
   if(profile.Aspect=="summary")return ordered.GroupBy(e=>e.Chunk.DocumentId).Select(g=>g.First()).Take(options.TopK).ToList();
   if(profile.Aspect!="comparison")return ordered.Take(options.TopK).ToList();
   var chosen=new List<(DocumentChunk Chunk,double Score)>();

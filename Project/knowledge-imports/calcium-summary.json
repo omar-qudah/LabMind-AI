@@ -1,0 +1,22 @@
+{
+  "sourceUrl": "https://medlineplus.gov/calcium.html",
+  "title": "Calcium: MedlinePlus Health Topic Summary",
+  "organization": "MedlinePlus, National Library of Medicine / NIH",
+  "license": "Public domain U.S. federal government health-topic summary; third-party link collections and images excluded",
+  "licenseUrl": "https://medlineplus.gov/about/using/usingcontent/",
+  "retrieved": "2026-12-10",
+  "originalDownloadedBytes": 100138,
+  "originalSha256": "6975c62335b00f577ceb371731724ee267e1d39a31dc60a84ba6db7512787302",
+  "importedSummaryBytes": 4412,
+  "importedSha256": "6d2a3ba0ddb9c545b79145e996a22ac4b40f9421593716d79969e40e7d2e3397",
+  "originalSummaryRecords": 1,
+  "importedDocuments": 1,
+  "rejectedSummaryRecords": 0,
+  "excluded": "Third-party article/link collections, images, logos, scripts and linked pages; no evaluation questions or answers imported.",
+  "documentId": 475,
+  "indexedChunks": 4,
+  "importApiResult": {
+    "added": 1,
+    "duplicates": 0
+  }
+}

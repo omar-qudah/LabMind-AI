@@ -37,7 +37,7 @@ check('glycemia-followup-context',lambda:any(x['id']=='glycemia-pattern' for x i
 check('unknown-result-no-clinical-pattern',lambda:not assess([value('17','5-10')])['relationships'])
 check('missing-unit',lambda:assess([value('7','5-10','')])['results'][0]['status']=='unassessed')
 check('unit-mismatch',lambda:assess([value('7','5-10',referenceUnit='mmol/L')])['results'][0]['status']=='unassessed')
-check('unit-case-space',lambda:assess([value('7','5-10','MG / dL',referenceUnit='mg/dL')])['results'][0]['status']=='within')
+check('unit-case-space',lambda:assess([value('7','5-10','mg / dl',referenceUnit='mg/dL')])['results'][0]['status']=='within')
 check('confirmation-required',lambda:assess([value('7','5-10')],confirmed=False)['results'][0]['status']=='unassessed')
 hb={'name':'Hb','value':'9.8','unit':'g/dL','reference':'12-16'};mcv={'name':'MCV','value':'72','unit':'fL','reference':'80-100'}
 check('duplicates-not-linked',lambda:all(x['status']=='unassessed' for x in assess([hb,dict(hb,name='hemoglobin')])['results']))

@@ -1,6 +1,19 @@
 # LabMind AI
 
-## Current release — v3.0, 10 December 2026
+## Current release — v3.1, 10 December 2026
+
+Running on the second computer in D:\LabMind at http://localhost:5103. Use Ctrl+F5; footer v3.1.
+
+Reviewed knowledge completeness improved from **61/100 to 95/100** in the development/regression set. Four cases remain partial and one Arabic comparison has no accepted translation. **24/24** answerable file questions, **111/111** laboratory arithmetic/parser/ownership checks and **6/6** actual private report workflows passed. These are specific tests, not clinical validation or a universal accuracy guarantee.
+
+The local model organizes approved evidence through a compact constrained decision; the server renders source clauses and citations. It does not freely invent medical prose. Mean measured knowledge-answer time was **3.94s**, file answers **1.99s**, and laboratory overviews **3.77s**. Cold translation can exceed ten seconds.
+
+All 209 original shared documents remain Ready. One public-domain MedlinePlus nutrition summary was added: **210 shared documents** now. Original source files, models and ports remain.
+
+Read [the comprehensive report](COMPREHENSIVE-REPORT.md), [actual results](COMPREHENSIVE-RESULTS.json), and [case index](COMPREHENSIVE-CASES.md). Initial novel-question failures are reported separately from post-fix retests. Historical reports below describe earlier versions.
+
+
+## Historical release — v3.0, 10 December 2026
 
 Runs on the second computer in D:\LabMind at http://localhost:5103. Use Ctrl+F5; footer v3.0.
 

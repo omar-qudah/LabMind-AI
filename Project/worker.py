@@ -63,7 +63,9 @@ def extract(path):
   from pypdf import PdfReader
   reader=PdfReader(io.BytesIO(raw));pages=len(reader.pages)
   for n,page in enumerate(reader.pages,1):
-   text=page.extract_text(extraction_mode='layout') or ''
+   # Native text order preserves prose columns/paragraphs better than a rendered
+   # whitespace grid, which previously merged unrelated columns into sentences.
+   text=page.extract_text(extraction_mode='plain') or ''
    if text.strip():segments.append({'text':text,'page':n,'section':'Page '+str(n)})
   if not segments:raise ValueError('Scanned PDF: no text layer. OCR unavailable; use a searchable PDF.')
  elif ext in ['.docx','.xlsx']:
@@ -101,6 +103,7 @@ def extract(path):
    for el in main.find_all(['h1','h2','h3','p','li','table','dt','pre']):
     if el.name in ['p','li'] and el.find_parent(['li','table']):continue
     val=el.get_text(' ',strip=True)
+    if el.name=='li' and val and not re.search(r'[.!?؟:]$',val):val+='.'
     if el.name.startswith('h'):
      if buf:segments.append({'text':'\n'.join(buf),'page':None,'section':section});buf=[]
      section=val

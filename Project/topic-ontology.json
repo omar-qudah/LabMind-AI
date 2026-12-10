@@ -47,7 +47,12 @@
       "WHO Laboratory biosafety manual fourth edition",
       "السلامة الحيوية",
       "المخاطر الحيوية",
-      "السلامة بالمختبر"
+      "السلامة بالمختبر",
+      "laboratory risk assessment",
+      "lab risk assessment",
+      "biosafety risk assessment",
+      "laboratory biosafety",
+      "تقييم المخاطر قبل العمل في المختبر"
     ],
     "arabicLabel": "السلامة الحيوية",
     "url": "https://www.who.int/publications/i/item/9789240011311"
@@ -183,7 +188,6 @@
       "الهرمون المنبه للدرقية",
       "الهرمون المحفز للدرقية",
       "TSH",
-      "الغدة الدرقية",
       "الهرمون المنبه للغدة الدرقية"
     ],
     "arabicLabel": "الهرمون المنبه للدرقية",
@@ -758,7 +762,11 @@
       "Insulin in",
       "الإنسولين",
       "الانسولين",
-      "الأنسولين"
+      "الأنسولين",
+      "insulin",
+      "blood insulin",
+      "أنسولين",
+      "انسولين"
     ],
     "arabicLabel": "الإنسولين",
     "url": "https://medlineplus.gov/lab-tests/insulin-in-blood-test/"
@@ -780,12 +788,9 @@
     "aliases": [
       "IGF-1 (Insulin-like Growth Factor 1) Test",
       "IGF-1",
-      "عامل النمو الشبيه بالإنسولين",
-      "الإنسولين",
-      "الانسولين",
-      "الأنسولين"
+      "عامل النمو الشبيه بالإنسولين"
     ],
-    "arabicLabel": "الإنسولين",
+    "arabicLabel": "عامل النمو الشبيه بالإنسولين 1",
     "url": "https://medlineplus.gov/lab-tests/igf-1-insulin-like-growth-factor-1-test/"
   },
   {
@@ -1700,8 +1705,8 @@
       "Bilirubin in Urine",
       "بيليروبين البول",
       "البيليروبين في البول",
-      "البيليروبين",
-      "البول"
+      "البول",
+      "urinary bilirubin"
     ],
     "arabicLabel": "بيليروبين البول",
     "url": "https://medlineplus.gov/lab-tests/bilirubin-in-urine/"
@@ -2046,7 +2051,9 @@
       "Gram Stain",
       "صبغة غرام",
       "صبغة جرام",
-      "فحص غرام"
+      "فحص غرام",
+      "Gram staining",
+      "Gram-stained"
     ],
     "arabicLabel": "صبغة غرام",
     "url": "https://medlineplus.gov/lab-tests/gram-stain/"
@@ -2058,7 +2065,11 @@
       "Bacteria Culture",
       "زراعة البكتيريا",
       "مزرعة البكتيريا",
-      "زراعة بكتيرية"
+      "زراعة بكتيرية",
+      "bacterial culture",
+      "bacterial cultures",
+      "bacteria cultures",
+      "مزرعة بكتيرية"
     ],
     "arabicLabel": "زراعة البكتيريا",
     "url": "https://medlineplus.gov/lab-tests/bacteria-culture-test/"
@@ -2071,7 +2082,9 @@
       "حساسية المضادات الحيوية",
       "حساسية المضادات",
       "اختبار الحساسية للمضادات",
-      "مضاد حيوي"
+      "مضاد حيوي",
+      "antibiotic susceptibility",
+      "antimicrobial susceptibility"
     ],
     "arabicLabel": "حساسية المضادات الحيوية",
     "url": "https://medlineplus.gov/lab-tests/antibiotic-sensitivity-test/"
@@ -2083,7 +2096,12 @@
       "How to Prepare for a Lab",
       "التحضير للفحص",
       "التحضير للتحليل",
-      "تعليمات التحضير"
+      "تعليمات التحضير",
+      "lab test preparation",
+      "laboratory preparation",
+      "preparation instructions",
+      "blood test preparation",
+      "preparing for lab tests"
     ],
     "arabicLabel": "التحضير للفحص",
     "url": "https://medlineplus.gov/lab-tests/how-to-prepare-for-a-lab-test/"
@@ -2104,7 +2122,10 @@
     "aliases": [
       "CLIA calibration and calibration verification brochure",
       "المعايرة",
-      "التحقق من المعايرة"
+      "التحقق من المعايرة",
+      "calibration verification",
+      "instrument calibration",
+      "calibration"
     ],
     "arabicLabel": "المعايرة",
     "url": "https://www.cms.gov/Regulations-and-Guidance/Legislation/CLIA/Downloads/6065bk.pdf"
@@ -2132,9 +2153,9 @@
     "title": "10.8  Resource Specimen - Content",
     "aliases": [
       "10.8  Resource Specimen - Content",
-      "Specimen",
       "FHIR Specimen",
-      "مورد العينة"
+      "مورد العينة",
+      "Specimen resource"
     ],
     "arabicLabel": "مورد العينة",
     "url": "https://hl7.org/fhir/R5/specimen.html"
@@ -2154,9 +2175,9 @@
     "title": "10.1  Resource Observation - Content",
     "aliases": [
       "10.1  Resource Observation - Content",
-      "Observation",
       "FHIR Observation",
-      "مورد الملاحظة"
+      "مورد الملاحظة",
+      "Observation resource"
     ],
     "arabicLabel": "مورد الملاحظة",
     "url": "https://hl7.org/fhir/R5/observation.html"
@@ -2185,7 +2206,11 @@
       "فهم نتائج التحاليل",
       "المجال المرجعي",
       "المدى المرجعي",
-      "المجالات المرجعية"
+      "المجالات المرجعية",
+      "reference range",
+      "reference ranges",
+      "laboratory reference intervals",
+      "lab reference interval"
     ],
     "arabicLabel": "قراءة نتائج المختبر",
     "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
@@ -2407,5 +2432,23 @@
     ],
     "arabicLabel": "تعداد الدم الكامل",
     "url": "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+  },
+  {
+    "title": "Calcium: MedlinePlus Health Topic Summary",
+    "aliases": [
+      "calcium nutrition",
+      "dietary calcium",
+      "calcium bones",
+      "calcium teeth",
+      "الكالسيوم للعظام",
+      "كالسيوم العظام",
+      "كالسيوم الاسنان",
+      "فوائد الكالسيوم",
+      "احتياج الكالسيوم",
+      "الكالسيوم والتغذية"
+    ],
+    "arabicLabel": "الكالسيوم والتغذية",
+    "url": "https://medlineplus.gov/calcium.html",
+    "scope": "nutrition"
   }
 ]
