@@ -11,6 +11,18 @@ public class LabResultsController(LabDb db,GroundedComposer composer):Controller
    if(doc==null)return NotFound();
    var chunks=await db.DocumentChunks.AsNoTracking().Where(c=>c.DocumentId==doc.Id).OrderBy(c=>c.Ordinal).Select(c=>c.Text).ToListAsync(ct);
    text=string.Join("\n",chunks);title=doc.Title;
+   if(System.IO.Path.GetExtension(doc.Path).Equals(".pdf",StringComparison.OrdinalIgnoreCase)){
+    var start=new ProcessStartInfo(@"D:\LabMind\Python\python.exe"){RedirectStandardOutput=true,RedirectStandardError=true,UseShellExecute=false,CreateNoWindow=true,StandardOutputEncoding=System.Text.Encoding.UTF8};
+    start.ArgumentList.Add("-X");start.ArgumentList.Add("utf8");start.ArgumentList.Add(@"D:\LabMind\Project\lab_report_text.py");start.ArgumentList.Add(doc.Path);
+    using var proc=Process.Start(start)??throw new InvalidOperationException("Cannot read private report.");
+    using var limit=CancellationTokenSource.CreateLinkedTokenSource(ct);limit.CancelAfter(TimeSpan.FromSeconds(20));
+    try{
+     var output=proc.StandardOutput.ReadToEndAsync(limit.Token);var error=proc.StandardError.ReadToEndAsync(limit.Token);
+     await proc.WaitForExitAsync(limit.Token);var json=await output;await error;
+     if(proc.ExitCode!=0)throw new ArgumentException("Cannot read this PDF safely. Use a searchable PDF or enter and verify the results.");
+     using var data=JsonDocument.Parse(json);text=data.RootElement.GetProperty("text").GetString()??"";
+    }catch(OperationCanceledException){if(!proc.HasExited)proc.Kill(true);throw;}
+   }
   }
   if(string.IsNullOrWhiteSpace(text))return BadRequest(new{error="Paste results or choose your own Ready private report."});
   return Ok(new{preview=LabReportParser.Parse(text),title});
@@ -32,7 +44,7 @@ public class LabResultsController(LabDb db,GroundedComposer composer):Controller
   try{
    using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(120));
    await RagService.GenerationGate.WaitAsync(timeout.Token);locked=true;
-   var generated=await composer.Compose(assessment.Arabic?"اشرح النتائج المعتمدة وربطها باختصار دون إضافة استنتاجات.":"Explain the approved findings and relationships without adding conclusions.",LabResultsService.Facts(assessment),assessment.Arabic,160,timeout.Token);
+   var generated=await composer.Compose(assessment.Arabic?"اشرح النتائج المعتمدة وربطها باختصار دون إضافة استنتاجات.":"Explain the approved findings and relationships without adding conclusions.",LabResultsService.Facts(assessment),assessment.Arabic,300,timeout.Token);
    await Emit("done",new{generationMode="model-ordered-evidence",modelOrganized=generated.Accepted,modelGenerated=generated.Accepted,modelUsed=generated.ModelUsed,answer=generated.Accepted?generated.Answer:"",reason=generated.Reason,checkedMs,firstTokenMs=generated.FirstTokenMs,generationMs=generated.GenerationMs,elapsedMs=watch.Elapsed.TotalMilliseconds});
   }catch(OperationCanceledException){if(!ct.IsCancellationRequested)await Emit("done",new{modelGenerated=false,modelUsed=true,reason="model-timeout",checkedMs,elapsedMs=watch.Elapsed.TotalMilliseconds});}
   catch(Exception ex) when(ex is HttpRequestException or InvalidOperationException){await Emit("done",new{modelGenerated=false,modelUsed=true,reason="model-unavailable",checkedMs,elapsedMs=watch.Elapsed.TotalMilliseconds});}

@@ -1,10 +1,10 @@
 using System.Globalization;using System.Text.RegularExpressions;
 namespace LabMind;
-public record LabValueInput(string Name="",string Value="",string Unit="",string Reference="",string? ReferenceUnit=null,bool Critical=false);
+public record LabValueInput(string Name="",string Value="",string Unit="",string Reference="",string? ReferenceUnit=null,bool Critical=false,string? ReferenceNotes=null);
 public record LabAnalysisRequest(LabValueInput[] Rows,bool Confirmed=false,int? Age=null,string? Sex=null,bool? Pregnant=null,string Language="ar",bool SuggestTests=false);
-public record LabValueResult(string Name,string Value,string Unit,string Reference,string Status,string Reason,string Key,bool Critical,string? ReferenceUnit=null);
+public record LabValueResult(string Name,string Value,string Unit,string Reference,string Status,string Reason,string Key,bool Critical,string? ReferenceUnit=null,string? ReferenceNotes=null);
 public record LabAdvice(string Id,string Text,string Url);
-public record LabAssessment(List<LabValueResult> Results,List<LabAdvice> Relationships,List<LabAdvice> FollowUp,string[] Warnings,string[] Urgent,bool Arabic);
+public record LabAssessment(List<LabValueResult> Results,List<LabAdvice> Relationships,List<LabAdvice> FollowUp,string[] Warnings,string[] Urgent,bool Arabic,List<LabAdvice>? Details=null);
 public static class LabResultValues{
  public static string Digits(string s)=>new(s.Select(c=>char.IsDigit(c)?(char)('0'+char.GetNumericValue(c)):c).ToArray());
  public static string Norm(string s)=>QuestionProfile.Normalize(Digits(s)).Trim();
